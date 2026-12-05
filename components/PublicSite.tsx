@@ -292,7 +292,10 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
       <main id="main-content">
         {/* Hero: clear employer and candidate paths */}
         <section className="relative overflow-hidden bg-brand-950 text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(135deg,#07182E_0%,#0B2440_52%,#0B2440_100%)]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/business-meeting.webp" alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-35" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(100deg,rgba(7,24,46,0.96)_0%,rgba(7,24,46,0.88)_48%,rgba(11,36,64,0.62)_100%)]" />
           <GlobalWallpaper />
           <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
@@ -418,6 +421,15 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Manpower for the industries that build, produce and serve.</h2>
               <p className="mt-4 leading-7 text-slate-600">Share your job order and required skills. Candidates are screened and shortlisted against your actual vacancy — not sent at random.</p>
             </div>
+            <figure className="relative mt-9 overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/construction-workers.webp" alt="Construction workers in safety helmets and vests at a building site" loading="lazy"
+                className="aspect-[16/10] w-full object-cover object-top sm:aspect-[21/9]" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/45 to-transparent p-6 pt-16 text-white sm:p-8 sm:pt-20">
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Skilled & General Workforce</p>
+                <p className="mt-1 max-w-xl text-lg font-black sm:text-xl">Workers prepared for construction, manufacturing, hospitality and more.</p>
+              </figcaption>
+            </figure>
             <div className="mt-9 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
               <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
                 <div className="bg-brand-950 p-5 text-white sm:p-7" role="tablist" aria-label="Workforce sector explorer">
@@ -521,7 +533,16 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 To become a trusted bridge between international employers and Pakistan’s skilled workforce — known for transparency, professionalism and dependable manpower solutions.
               </p>
             </div>
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            <figure className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-gold/40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/vision-mission.webp" alt="Professionals reviewing a world map while planning international recruitment" loading="lazy"
+                className="aspect-[16/10] w-full object-cover object-center sm:aspect-[21/9]" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent p-6 pt-16 text-left sm:p-8 sm:pt-20">
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Vision · Mission · Values</p>
+                <p className="mt-1 max-w-2xl text-lg font-black sm:text-xl">Connecting Pakistan’s workforce with employers around the world.</p>
+              </figcaption>
+            </figure>
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
               <article className="rounded-[2rem] border border-white/15 bg-white/[0.08] p-7 shadow-premium backdrop-blur">
                 <span className="text-3xl" aria-hidden="true">🎯</span>
                 <h3 className="mt-4 text-xl font-black">Our Mission</h3>
@@ -583,10 +604,21 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         {/* Why PRG */}
         <section id="why-prg" className="scroll-mt-32 bg-mist py-16 text-charcoal lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <p className="eyebrow">Why Companies Choose PRG</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Professional coordination, visible progress, confident decisions.</h2>
-              <p className="mt-4 leading-7 text-slate-600">PRG combines structured recruitment operations with AI-assisted matching and secure tracking, so employers can focus on selecting the right people.</p>
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.9fr]">
+              <div className="max-w-3xl">
+                <p className="eyebrow">Why Companies Choose PRG</p>
+                <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Professional coordination, visible progress, confident decisions.</h2>
+                <p className="mt-4 leading-7 text-slate-600">PRG combines structured recruitment operations with AI-assisted matching and secure tracking, so employers can focus on selecting the right people.</p>
+              </div>
+              <figure className="relative overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/workforce.webp" alt="Workers from manufacturing and hospitality sectors in professional uniforms" loading="lazy"
+                  className="aspect-[16/10] w-full object-cover object-left-top sm:aspect-[16/9]" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/35 to-transparent p-5 pt-14 text-white">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-goldlight">People Ready To Work</p>
+                  <p className="mt-1 font-black">Screened candidates, coordinated with care.</p>
+                </figcaption>
+              </figure>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {WHY.map(([title, text]) => (
