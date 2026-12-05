@@ -1,12 +1,24 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DB, Rec, seed, uid, today, money, STAGES, COUNTRIES, TRADES, DOC_TYPES } from "@/lib/data";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { emptyDb, loadFromSupabase, syncToSupabase } from "@/lib/supabaseData";
+import {
+  CandidateInquiry,
+  EmployerInquiry,
+  InquiryKind,
+  InquiryStatus,
+  candidateRecordFromInquiry,
+  employerRecordsFromInquiry,
+  loadInquiries,
+  updateInquiryStatus,
+} from "@/lib/inquiries";
 import PublicSite from "@/components/PublicSite";
+import InquiryInbox from "@/components/Inboxes";
 
 const NAV = [
-  ["dashboard","🏠 Dashboard"],["employers","🏢 Employers"],["demands","📋 Demands / Job Orders"],
+  ["dashboard","🏠 Dashboard"],["demandInbox","📥 Demand Inbox"],["candidateInbox","🧑‍🏭 Candidate Inbox"],
+  ["employers","🏢 Employers"],["demands","📋 Demands / Job Orders"],
   ["vacancies","💼 Vacancies"],["candidates","👷 Candidates"],["pipeline","🔀 Pipeline & Applications"],
   ["interviews","🎤 Interviews"],["documents","🗂️ Documents"],["medical","🩺 Medical & Visa"],
   ["agents","🤝 Agents"],["payments","💰 Payments & Accounts"],["messages","💬 Communication"],
@@ -48,11 +60,29 @@ export default function App() {
   const [authReady, setAuthReady] = useState(!supabaseConfigured);
   const [loaded, setLoaded] = useState(false);
   const [syncError, setSyncError] = useState("");
+  const [employerInquiries, setEmployerInquiries] = useState<EmployerInquiry[]>([]);
+  const [candidateInquiries, setCandidateInquiries] = useState<CandidateInquiry[]>([]);
+  const [inboxLoading, setInboxLoading] = useState(false);
+  const [inboxError, setInboxError] = useState("");
   const [showPublic, setShowPublic] = useState(false);
   const [quickAdd, setQuickAdd] = useState<{ view: View; nonce: number } | null>(null);
   const lastSynced = useRef<DB | null>(null);
   const docIds = useRef<Map<string,string>>(new Map());
   const syncTimer = useRef<any>(null);
+
+  const refreshInquiries = useCallback(async () => {
+    if (!sb || !session) return;
+    setInboxLoading(true);
+    try {
+      const result = await loadInquiries(sb);
+      setEmployerInquiries(result.employerInquiries);
+      setCandidateInquiries(result.candidateInquiries);
+      setInboxError(result.errors.join("; "));
+      if (result.errors.length) throw new Error(result.errors.join("; "));
+    } finally {
+      setInboxLoading(false);
+    }
+  }, [session?.user?.id]);
 
   // Demo mode (no Supabase env vars): localStorage + sample data, as before.
   useEffect(() => {
@@ -72,18 +102,31 @@ export default function App() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  // Supabase mode + logged in: load real data once per session.
+  // Supabase mode + logged in: load real data and website inboxes once per session.
   useEffect(() => {
-    if (!sb || !session) { setLoaded(false); return; }
+    if (!sb || !session) {
+      setLoaded(false);
+      setEmployerInquiries([]);
+      setCandidateInquiries([]);
+      setInboxError("");
+      return;
+    }
     let cancelled = false;
-    loadFromSupabase(sb).then(({ db: loadedDb, docIds: ids, errors }) => {
-      if (cancelled) return;
-      docIds.current = ids;
-      lastSynced.current = loadedDb;
-      setDb(loadedDb);
-      setSyncError(errors.length ? "Some tables could not load: " + errors.join("; ") : "");
-      setLoaded(true);
-    });
+    setInboxLoading(true);
+    Promise.all([loadFromSupabase(sb), loadInquiries(sb)]).then(
+      ([{ db: loadedDb, docIds: ids, errors }, inquiries]) => {
+        if (cancelled) return;
+        docIds.current = ids;
+        lastSynced.current = loadedDb;
+        setDb(loadedDb);
+        setEmployerInquiries(inquiries.employerInquiries);
+        setCandidateInquiries(inquiries.candidateInquiries);
+        setInboxError(inquiries.errors.join("; "));
+        setInboxLoading(false);
+        setSyncError(errors.length ? "Some tables could not load: " + errors.join("; ") : "");
+        setLoaded(true);
+      },
+    );
     return () => { cancelled = true; };
   }, [session?.user?.id]);
 
@@ -123,6 +166,66 @@ export default function App() {
 
   const goAdd = (target: View) => { setView(target); setMenu(false); setQuickAdd({ view: target, nonce: Date.now() }); };
 
+  const newDemandCount = employerInquiries.filter(item => item.status === "New").length;
+  const newCandidateCount = candidateInquiries.filter(item => item.status === "New").length;
+  const inboxBadge = (viewKey: View) =>
+    viewKey === "demandInbox" ? newDemandCount :
+    viewKey === "candidateInbox" ? newCandidateCount : 0;
+
+  const handleInquiryStatus = async (kind: InquiryKind, id: string, status: InquiryStatus) => {
+    if (!sb || !session) throw new Error("Staff login is required to update inquiries.");
+    const error = await updateInquiryStatus(sb, kind, id, status);
+    if (error) throw new Error(`Status could not be saved: ${error}`);
+    if (kind === "employer")
+      setEmployerInquiries(prev => prev.map(item => item.id === id ? { ...item, status } : item));
+    else
+      setCandidateInquiries(prev => prev.map(item => item.id === id ? { ...item, status } : item));
+  };
+
+  const handleInquiryConvert = async (
+    kind: InquiryKind,
+    inquiry: EmployerInquiry | CandidateInquiry,
+  ) => {
+    if (!sb || !session) throw new Error("Staff login is required to convert inquiries.");
+    if (inquiry.status === "Converted") return;
+
+    const alreadyConverted =
+      kind === "employer"
+        ? [...db.employers, ...db.demands].some(record =>
+            JSON.stringify(record).includes(inquiry.id))
+        : db.candidates.some(record => JSON.stringify(record).includes(inquiry.id));
+
+    if (!alreadyConverted) {
+      if (kind === "employer") {
+        const { employer, demand } = employerRecordsFromInquiry(inquiry as EmployerInquiry);
+        setDb(prev => log({
+          ...prev,
+          employers: [employer, ...prev.employers],
+          demands: [demand, ...prev.demands],
+        }, `Website demand from ${(inquiry as EmployerInquiry).company_name} converted to Employer + Demand`));
+      } else {
+        const candidate = candidateRecordFromInquiry(inquiry as CandidateInquiry);
+        setDb(prev => log({
+          ...prev,
+          candidates: [candidate, ...prev.candidates],
+        }, `Website registration from ${(inquiry as CandidateInquiry).full_name} converted to Candidate`));
+      }
+    }
+
+    const error = await updateInquiryStatus(sb, kind, inquiry.id, "Converted");
+    if (error) {
+      throw new Error(
+        alreadyConverted
+          ? `Converted record already exists, but inquiry status could not be saved: ${error}`
+          : `Record created, but inquiry status could not be saved: ${error}. Use Convert again to retry marking it Converted without creating a duplicate.`,
+      );
+    }
+    if (kind === "employer")
+      setEmployerInquiries(prev => prev.map(item => item.id === inquiry.id ? { ...item, status: "Converted" } : item));
+    else
+      setCandidateInquiries(prev => prev.map(item => item.id === inquiry.id ? { ...item, status: "Converted" } : item));
+  };
+
   return (
     <div className="min-h-screen bg-slate-100 lg:flex">
       {/* Sidebar */}
@@ -140,7 +243,14 @@ export default function App() {
         <nav className="p-3 space-y-1">
           {NAV.map(([k, label]) => (
             <button key={k} onClick={() => { setView(k); setMenu(false); }}
-              className={`flex min-h-[44px] w-full items-center rounded-xl px-3 py-2.5 text-left text-sm font-bold ${view === k ? "bg-white text-brand-950 shadow-md ring-1 ring-gold/60" : "text-slate-200 hover:bg-white/10 hover:text-white"}`}>{label}</button>
+              className={`flex min-h-[44px] w-full items-center rounded-xl px-3 py-2.5 text-left text-sm font-bold ${view === k ? "bg-white text-brand-950 shadow-md ring-1 ring-gold/60" : "text-slate-200 hover:bg-white/10 hover:text-white"}`}>
+              <span className="min-w-0 flex-1">{label}</span>
+              {supabaseConfigured && inboxBadge(k) > 0 && (
+                <span className="ml-2 inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-goldlight to-golddark px-1.5 py-0.5 text-[11px] font-black text-brand-950" aria-label={`${inboxBadge(k)} new`}>
+                  {inboxBadge(k)}
+                </span>
+              )}
+            </button>
           ))}
         </nav>
         <div className="m-3 rounded-2xl bg-white/[0.07] p-4 text-xs leading-5 text-slate-300 ring-1 ring-white/10">
@@ -163,7 +273,7 @@ export default function App() {
             )}
             {supabaseConfigured ? (
               <button className="btn-navy"
-                onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); lastSynced.current = null; }}>Sign out</button>
+                onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); setEmployerInquiries([]); setCandidateInquiries([]); lastSynced.current = null; }}>Sign out</button>
             ) : (
               <button className="btn-outline" title="Restore sample data"
                 onClick={() => { if (confirm("Reset all data to sample data?")) setDb(seed); }}>Reset demo</button>
@@ -172,7 +282,41 @@ export default function App() {
         </header>
         <div className="p-4 lg:p-8 space-y-6">
           {syncError && <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 shadow-sm">{syncError}</div>}
-          {view === "dashboard" && <Dashboard db={db} go={setView} goAdd={goAdd} />}
+          {view === "dashboard" && (
+            <Dashboard
+              db={db}
+              go={setView}
+              goAdd={goAdd}
+              newDemandCount={newDemandCount}
+              newCandidateCount={newCandidateCount}
+              inboxLoading={inboxLoading}
+              demoMode={!supabaseConfigured}
+            />
+          )}
+          {view === "demandInbox" && (
+            <InquiryInbox
+              kind="employer"
+              inquiries={employerInquiries}
+              loading={inboxLoading}
+              error={inboxError}
+              demoMode={!supabaseConfigured}
+              onRefresh={refreshInquiries}
+              onStatus={handleInquiryStatus}
+              onConvert={handleInquiryConvert}
+            />
+          )}
+          {view === "candidateInbox" && (
+            <InquiryInbox
+              kind="candidate"
+              inquiries={candidateInquiries}
+              loading={inboxLoading}
+              error={inboxError}
+              demoMode={!supabaseConfigured}
+              onRefresh={refreshInquiries}
+              onStatus={handleInquiryStatus}
+              onConvert={handleInquiryConvert}
+            />
+          )}
           {view === "employers" && <Crud db={db} coll="employers" title="Employer" autoAdd={quickAdd?.view === "employers" ? quickAdd.nonce : 0} save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"company",label:"Company",required:true},{key:"country",label:"Country",type:"select",options:COUNTRIES},{key:"contact",label:"Contact Person"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"industry",label:"Industry",type:"select",options:["Construction","Manufacturing","Hospitality","Healthcare","Transport","Other"]},{key:"agreement",label:"Agreement",type:"select",options:["Signed","Pending","Expired"]},{key:"status",label:"Status",type:"select",options:["Active","Inactive"]}]}
             cols={["company","country","contact","industry","agreement","status"]} />}
@@ -208,7 +352,7 @@ export default function App() {
   );
 }
 
-function Dashboard({ db, go, goAdd }: any) {
+function Dashboard({ db, go, goAdd, newDemandCount = 0, newCandidateCount = 0, inboxLoading = false, demoMode = false }: any) {
   const outstanding = db.payments.reduce((s:number,p:Rec)=>s+Math.max(0,(+p.amount||0)-(+p.paid||0)),0);
   const stageCounts = STAGES.map(s=>[s, db.applications.filter((a:Rec)=>a.stage===s).length] as const);
   const max = Math.max(1, ...stageCounts.map(x=>x[1]));
@@ -232,6 +376,58 @@ function Dashboard({ db, go, goAdd }: any) {
         </div>
       </div>
     </section>
+    <div className="grid gap-4 md:grid-cols-2">
+      <button
+        type="button"
+        onClick={() => go("demandInbox")}
+        className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-premium"
+      >
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-golddark via-gold to-goldlight" />
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wide text-golddark">📥 Demand Inbox</p>
+            <div className="mt-2 text-3xl font-black tracking-tight text-brand-950">
+              {demoMode ? "—" : inboxLoading ? "…" : newDemandCount}
+            </div>
+            <p className="mt-1 text-sm font-medium text-slate-500">
+              {demoMode
+                ? "Website demands appear here after Supabase staff login."
+                : newDemandCount
+                  ? `New employer demand${newDemandCount === 1 ? "" : "s"} waiting for review.`
+                  : "No new employer demands waiting."}
+            </p>
+          </div>
+          <span className="rounded-full bg-[#FBF8F1] px-3 py-1.5 text-xs font-extrabold text-golddark ring-1 ring-gold/30 group-hover:bg-brand-950 group-hover:text-white">
+            Open Inbox →
+          </span>
+        </div>
+      </button>
+      <button
+        type="button"
+        onClick={() => go("candidateInbox")}
+        className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-premium"
+      >
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-golddark via-gold to-goldlight" />
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wide text-golddark">🧑‍🏭 Candidate Inbox</p>
+            <div className="mt-2 text-3xl font-black tracking-tight text-brand-950">
+              {demoMode ? "—" : inboxLoading ? "…" : newCandidateCount}
+            </div>
+            <p className="mt-1 text-sm font-medium text-slate-500">
+              {demoMode
+                ? "Website registrations appear here after Supabase staff login."
+                : newCandidateCount
+                  ? `New candidate registration${newCandidateCount === 1 ? "" : "s"} waiting for review.`
+                  : "No new candidate registrations waiting."}
+            </p>
+          </div>
+          <span className="rounded-full bg-[#FBF8F1] px-3 py-1.5 text-xs font-extrabold text-golddark ring-1 ring-gold/30 group-hover:bg-brand-950 group-hover:text-white">
+            Open Inbox →
+          </span>
+        </div>
+      </button>
+    </div>
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <Card icon="🏢" title="Employers" value={db.employers.length} sub={`${openDemands} open demands`} />
       <Card icon="👷" title="Candidates" value={db.candidates.length} sub={`${db.candidates.filter((c:Rec)=>c.status==="Selected").length} selected`} />

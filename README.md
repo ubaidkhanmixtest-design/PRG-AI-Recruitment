@@ -13,6 +13,7 @@ Live website: https://prg-ai-recruitment.netlify.app — public Prime Recruitmen
 - **Candidate registration form:** full name, phone/WhatsApp, optional email, trade/category, experience years, preferred country, passport status and message. It inserts into Supabase table `candidate_inquiries` (anonymous INSERT only; staff-only read), with validation, a honeypot anti-spam field, demo-mode “not sent” messaging, and a clear note that registration does not guarantee selection.
 - **Demo mode:** no Supabase env vars → fictional sample data in browser localStorage, no login. Use **Company Profile** in the staff header to preview the public page; its employer/candidate forms clearly say demo submissions are not sent. Do not enter real confidential data in demo mode.
 - **Supabase staff mode:** `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` set and signed in → premium staff dashboard/modules, data loads from and saves to the live Supabase database, sign-out in the header. Row Level Security protects staff data.
+- **Demand & Candidate Inboxes:** signed-in staff see **Demand Inbox** and **Candidate Inbox** in the sidebar with New-count badges, plus dashboard summary cards. Inquiries load newest-first from `employer_inquiries` / `candidate_inquiries`, with search, status filters, detail view, refresh, and status updates (New, Contacted, Qualified, Converted, Rejected). An employer inquiry can be converted into linked Employer + Demand records; a candidate inquiry can be converted into a Candidate record. Converted inquiries are marked Converted and conversion is guarded against obvious duplicates. Demo mode shows a clear empty state and invents no inquiries.
 
 ## Run it locally (Windows / any computer)
 
@@ -47,7 +48,7 @@ The existing project is **PRG-AI-Recruitment** at `https://opoknurudummifziivdm.
 
 ## Modules
 
-Dashboard (live stats) • Employers • Demands / Job Orders • Vacancies • Candidates • Pipeline & Applications (visual board + history) • Interviews • Documents checklist • Medical & Visa tracking • Agents • Payments & Accounts • Communication log • Reports + CSV export • AI Recruitment (smart matching scores, duplicate detection, smart search) • Settings & Roles.
+Dashboard (live stats + inbox alerts) • Demand Inbox • Candidate Inbox • Employers • Demands / Job Orders • Vacancies • Candidates • Pipeline & Applications (visual board + history) • Interviews • Documents checklist • Medical & Visa tracking • Agents • Payments & Accounts • Communication log • Reports + CSV export • AI Recruitment (smart matching scores, duplicate detection, smart search) • Settings & Roles.
 
 ## Supabase mapping
 
@@ -68,8 +69,8 @@ Current AI Recruitment page uses honest rule-based smart matching (trade + skill
 - ✅ Phase 2–4 core modules: employers, demands, vacancies, candidates, pipeline, interviews, documents, medical/visa, agents, payments, communication, reports.
 - ✅ Supabase integration in code: login/sign-up, load/save all modules, RLS authenticated-only, employers public policies removed in schema.
 - ✅ Live: Netlify deployment, Supabase Auth/data, first staff login verified.
-- ✅ `employer_inquiries` SQL run in live Supabase; employer demand submissions save.
-- ⏳ Run the new `candidate_inquiries` SQL in live Supabase so candidate registrations save.
+- ✅ `employer_inquiries` and `candidate_inquiries` SQL run in live Supabase; website submissions save with anonymous INSERT only and authenticated staff read/update.
+- ✅ Staff Demand Inbox and Candidate Inbox with New badges, search/filter/detail/status workflow and conversion into Employer + Demand / Candidate records.
 - ⏳ Phase 1 hardening: per-role RLS, private document storage, backups.
 - ⏳ Phase 5: AI CV parsing / recommendations.
 
