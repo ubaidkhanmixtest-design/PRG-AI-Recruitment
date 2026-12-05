@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
 import { COUNTRIES, TRADES } from "@/lib/data";
+import Logo from "@/components/Logo";
 
 const SERVICES = [
   {
     id: "bulk-manpower",
-    icon: "👥",
+    icon: "01",
     title: "Bulk Manpower Supply",
     summary: "Structured hiring for project, factory, hospitality and general workforce requirements.",
     detail: "Share the trade, quantity, salary, benefits and joining timeline. PRG organises the demand into a clear recruitment pipeline so screening, interviews and deployment preparation stay connected.",
@@ -13,7 +14,7 @@ const SERVICES = [
   },
   {
     id: "screening",
-    icon: "🔎",
+    icon: "02",
     title: "Screening & Trade Testing",
     summary: "Candidates are checked against the actual vacancy before employer review.",
     detail: "PRG reviews trade background, experience and job fit, then prepares a focused shortlist. Where a role needs practical verification, trade-testing requirements can be coordinated as part of the selection process.",
@@ -21,7 +22,7 @@ const SERVICES = [
   },
   {
     id: "interviews",
-    icon: "🎥",
+    icon: "03",
     title: "Interview Coordination",
     summary: "Employer-led selection with organised candidate scheduling and feedback.",
     detail: "Your company keeps final selection control. PRG coordinates candidate availability, interview order and result follow-up so decision-making is faster and clearer.",
@@ -29,7 +30,7 @@ const SERVICES = [
   },
   {
     id: "documentation",
-    icon: "🗂️",
+    icon: "04",
     title: "Documentation, Medical & Visa Support",
     summary: "Selected candidates move through required checks with visible status tracking.",
     detail: "Document collection, medical progress, visa steps and protector processing are monitored in one workflow, helping employers and candidates understand what is complete and what remains.",
@@ -37,7 +38,7 @@ const SERVICES = [
   },
   {
     id: "deployment",
-    icon: "✈️",
+    icon: "05",
     title: "Deployment Support",
     summary: "Ticketing and joining preparation coordinated after selection and approvals.",
     detail: "Once the required stages are complete, travel preparation and deployment updates are coordinated so employers can plan receiving workers with fewer surprises.",
@@ -47,28 +48,28 @@ const SERVICES = [
 
 const SECTORS = [
   {
-    icon: "🏗️",
+    icon: "◆",
     title: "Construction",
     text: "Site-ready trades and general workforce for building, infrastructure and project-based hiring.",
     roles: ["Mason", "Steel Fixer", "Carpenter", "Welder", "Electrician", "Helper"],
     focus: "Trade experience, site readiness, safety awareness and physical job fit.",
   },
   {
-    icon: "🏭",
+    icon: "⬢",
     title: "Manufacturing",
     text: "Production, machine-operation and factory support workers screened for role fit and reliability.",
     roles: ["Machine Operator", "Production Worker", "Packer", "Quality Helper", "Technician", "Cleaner"],
     focus: "Machine familiarity, shift readiness, consistency and workplace discipline.",
   },
   {
-    icon: "🏨",
+    icon: "✦",
     title: "Hospitality",
     text: "Service-focused staff for hotels, restaurants and guest-facing operations.",
     roles: ["Waiter", "Cook", "Kitchen Helper", "Housekeeping", "Cleaner", "Service Staff"],
     focus: "Customer service, presentation, communication and service experience.",
   },
   {
-    icon: "👷",
+    icon: "⬣",
     title: "Skilled & General Workforce",
     text: "A broad candidate pool across trades, experience levels and employer requirements.",
     roles: ["Driver", "Plumber", "Painter", "HVAC Technician", "General Worker", "Helper"],
@@ -105,28 +106,28 @@ const WHY = [
 const RESOURCES = [
   {
     audience: "For Employers",
-    icon: "🏢",
+    icon: "◆",
     title: "Hiring manpower from Pakistan: demand checklist",
     summary: "Prepare a clear job order before screening begins.",
     points: ["Trade or job title and number of workers", "Salary, overtime and working hours", "Accommodation, food, transport and medical benefits", "Contract duration and expected joining timeline", "Experience, skills, language or trade-test requirements"],
   },
   {
     audience: "For Candidates",
-    icon: "🪪",
+    icon: "⬢",
     title: "Candidate document checklist",
     summary: "Keep your basic documents ready before an interview or selection stage.",
     points: ["Valid passport, or clear passport-application status", "CNIC and updated CV", "Experience or trade certificates where available", "Recent photograph and correct contact number", "Copies kept safely; share originals only through verified official channels"],
   },
   {
     audience: "For Candidates",
-    icon: "🎤",
+    icon: "✦",
     title: "Interview preparation guide",
     summary: "Present your real experience clearly and confidently.",
     points: ["Explain your trade, tools and previous work honestly", "Be ready to discuss experience years and job duties", "Keep documents and contact details consistent", "Ask about salary, hours, accommodation and contract terms", "Do not promise skills you cannot demonstrate"],
   },
   {
     audience: "Safety Guide",
-    icon: "🛡️",
+    icon: "⬣",
     title: "Avoiding recruitment scams",
     summary: "Verify every job, document request and payment request before acting.",
     points: ["Apply only through official PRG channels", "Verify the employer, job title, country and terms", "Be careful with personal documents and OTP codes", "Ask for clear written details before paying anyone", "Report suspicious messages using the name of PRG"],
@@ -145,21 +146,6 @@ const TEAM_MEMBERS: { name: string; designation: string; photo: string; role?: s
   // { name: "Real Name", designation: "Designation", photo: "/team/staff-1.jpg", role: "Short role line" },
 ];
 
-function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <a href="#top" className="flex items-center gap-3" aria-label="Prime Recruitment Group home">
-      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold via-brand-700 to-brand-950 text-sm font-black tracking-tight text-white shadow-lg ring-1 ring-white/30">
-        PRG
-        <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-brand-950" />
-      </span>
-      <span className="leading-tight">
-        <span className={`block text-sm font-black tracking-wide sm:text-base ${light ? "text-white" : "text-brand-950"}`}>PRIME RECRUITMENT GROUP</span>
-        <span className={`block text-[11px] font-bold uppercase tracking-[0.22em] ${light ? "text-goldlight" : "text-golddark"}`}>Overseas Manpower Recruitment</span>
-      </span>
-    </a>
-  );
-}
-
 type MenuKey = "services" | "sectors" | "countries" | "resources" | null;
 
 export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: any; demoMode?: boolean; onOpenDemo?: () => void }) {
@@ -167,6 +153,13 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
   const [activeService, setActiveService] = useState(0);
+  const [activeSector, setActiveSector] = useState(0);
+  const [activeMarket, setActiveMarket] = useState(0);
+  const [activeStage, setActiveStage] = useState(0);
+  const [resourceFilter, setResourceFilter] = useState("All");
+  const [readiness, setReadiness] = useState<string[]>([]);
+  const toggleReadiness = (item: string) =>
+    setReadiness((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
   const openLogin = () => { setMobileOpen(false); setOpenMenu(null); setLoginOpen(true); };
   const closeMenus = () => { setMobileOpen(false); setOpenMenu(null); };
 
@@ -201,7 +194,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
 
   return (
     <div id="top" className="min-h-screen bg-mist pb-[76px] text-slate-800 lg:pb-0">
-      <header className="sticky top-0 z-40 shadow-lg" onMouseLeave={() => setOpenMenu(null)}>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:font-extrabold focus:text-brand-950 focus:shadow-premium">Skip to main content</a>
+      <header className="sticky top-0 z-40 shadow-[0_18px_45px_rgba(7,24,46,0.22)]" onMouseLeave={() => setOpenMenu(null)} onKeyDown={(e) => { if (e.key === "Escape") closeMenus(); }}>
         <div className="bg-brand-900 text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] font-bold sm:px-6 sm:text-xs lg:px-8">
             <span className="truncate">Overseas Manpower Recruitment from Pakistan</span>
@@ -216,7 +210,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
 
         <div className="relative border-b border-white/10 bg-brand-950/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <Logo light />
+            <a href="#top" className="shrink-0" aria-label="Prime Recruitment Group home"><Logo tone="light" size="compact" /></a>
             <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
               {menus.map((menu) => (
                 <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
@@ -295,7 +289,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* Hero: clear employer and candidate paths */}
         <section className="relative overflow-hidden bg-brand-950 text-white">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(135deg,#07182E_0%,#0B2440_52%,#0B2440_100%)]" />
@@ -334,15 +328,25 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   </div>
                   <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-[#EFE7D8] ring-1 ring-gold/40">6 clear stages</span>
                 </div>
-                <ol className="mt-6 space-y-3">
+                <div className="mt-6 grid grid-cols-3 gap-2" role="tablist" aria-label="Employer journey stages">
                   {PROCESS.map(([title], i) => (
-                    <li key={title} className="flex items-center gap-3 rounded-2xl bg-brand-950/45 p-3 ring-1 ring-white/10">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-goldlight to-golddark font-black text-white">{i + 1}</span>
-                      <span className="font-bold text-slate-50">{title}</span>
-                      {i < PROCESS.length - 1 && <span className="ml-auto text-goldlight">↓</span>}
-                    </li>
+                    <button key={title} type="button" role="tab" aria-selected={activeStage === i} onClick={() => setActiveStage(i)}
+                      className={`min-h-[52px] rounded-2xl px-2 py-2 text-left ring-1 transition ${activeStage === i ? "bg-white text-brand-950 ring-gold" : "bg-brand-950/45 text-slate-100 ring-white/10 hover:bg-white/10"}`}>
+                      <span className={`flex h-6 w-6 items-center justify-center rounded-lg text-xs font-black ${activeStage === i ? "bg-gold text-brand-950" : "bg-white/10 text-goldlight"}`}>{i + 1}</span>
+                      <span className="mt-1 block text-[11px] font-extrabold leading-4">{title}</span>
+                    </button>
                   ))}
-                </ol>
+                </div>
+                <div className="mt-4 rounded-2xl bg-white p-5 text-brand-950 shadow-card" role="tabpanel" aria-live="polite">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-black">{PROCESS[activeStage][0]}</h3>
+                    <span className="rounded-full bg-[#FBF8F1] px-3 py-1 text-xs font-extrabold text-golddark ring-1 ring-gold/30">Stage {activeStage + 1} of 6</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{PROCESS[activeStage][1]}</p>
+                  <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+                    <div className="h-full rounded-full bg-gradient-to-r from-golddark to-goldlight transition-all duration-500" style={{ width: `${((activeStage + 1) / PROCESS.length) * 100}%` }} />
+                  </div>
+                </div>
                 <a href="#demand" className="btn-primary mt-6 w-full bg-gold text-base hover:bg-gold">Start With Your Demand</a>
                 <p className="mt-3 text-center text-xs leading-5 text-slate-300">Tell us the trade, quantity and terms. PRG will review the requirement and coordinate the next step.</p>
               </aside>
@@ -414,22 +418,39 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Manpower for the industries that build, produce and serve.</h2>
               <p className="mt-4 leading-7 text-slate-600">Share your job order and required skills. Candidates are screened and shortlisted against your actual vacancy — not sent at random.</p>
             </div>
-            <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {SECTORS.map((sector) => (
-                <article key={sector.title} className="group flex flex-col rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-card transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white hover:shadow-premium">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-900 to-golddark text-2xl shadow-md">{sector.icon}</div>
-                  <h3 className="mt-5 text-xl font-black text-brand-950">{sector.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{sector.text}</p>
-                  <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Typical roles</p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {sector.roles.map((role) => <li key={role} className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-900 ring-1 ring-slate-200">{role}</li>)}
-                  </ul>
-                  <div className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">
-                    <strong>Screening focus:</strong> {sector.focus}
+            <div className="mt-9 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
+              <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
+                <div className="bg-brand-950 p-5 text-white sm:p-7" role="tablist" aria-label="Workforce sector explorer">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Sector Explorer</p>
+                  <h3 className="mt-3 text-2xl font-black">Choose your workforce sector</h3>
+                  <div className="mt-6 grid gap-2">
+                    {SECTORS.map((sector, i) => (
+                      <button key={sector.title} type="button" role="tab" aria-selected={activeSector === i} onClick={() => setActiveSector(i)}
+                        className={`flex min-h-[56px] items-center gap-3 rounded-2xl px-4 py-3 text-left font-extrabold ring-1 transition ${activeSector === i ? "bg-white text-brand-950 ring-gold" : "bg-white/[0.06] text-slate-100 ring-white/10 hover:bg-white/10"}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${activeSector === i ? "bg-gold text-brand-950" : "bg-white/10 text-goldlight"}`} aria-hidden="true">{sector.icon}</span>
+                        <span className="flex-1">{sector.title}</span><span aria-hidden="true">→</span>
+                      </button>
+                    ))}
                   </div>
-                  <a href="#demand" className="mt-auto inline-flex pt-6 font-extrabold text-golddark group-hover:text-golddark">Request this workforce →</a>
-                </article>
-              ))}
+                </div>
+                <div className="relative overflow-hidden p-7 sm:p-10" role="tabpanel" aria-live="polite">
+                  <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/10" aria-hidden="true" />
+                  <div className="relative">
+                    <p className="eyebrow">Selected Sector</p>
+                    <h3 className="mt-3 text-3xl font-black tracking-tight text-brand-950">{SECTORS[activeSector].title}</h3>
+                    <p className="mt-4 max-w-2xl leading-8 text-slate-600">{SECTORS[activeSector].text}</p>
+                    <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Typical roles</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {SECTORS[activeSector].roles.map((role) => <li key={role} className="rounded-full bg-mist px-4 py-2 text-sm font-bold text-brand-900 ring-1 ring-slate-200">{role}</li>)}
+                    </ul>
+                    <div className="mt-7 grid gap-4 rounded-3xl bg-[#FBF8F1] p-5 ring-1 ring-gold/25 sm:grid-cols-[auto_1fr] sm:items-center">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-950 font-black text-goldlight">✓</span>
+                      <p className="text-sm leading-6 text-brand-950"><strong>Screening focus:</strong> {SECTORS[activeSector].focus}</p>
+                    </div>
+                    <a href="#demand" className="btn-gold mt-7 px-7">Request {SECTORS[activeSector].title} Workforce →</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -443,16 +464,36 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <p className="leading-7 text-slate-600">PRG reviews each manpower requirement against the destination country, trade, salary and terms in the job order. No requirement is treated as a generic request.</p>
           </div>
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
-            {MARKETS.map((market, i) => (
-              <article key={market.name} className={`relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 transition hover:-translate-y-1 hover:shadow-premium ${i === MARKETS.length - 1 ? "bg-gradient-to-br from-brand-900 to-brand-950 text-white ring-gold/40 sm:col-span-2 xl:col-span-1" : "bg-white ring-slate-200"}`}>
-                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-black ${i === MARKETS.length - 1 ? "bg-white/12 text-goldlight ring-1 ring-white/20" : "bg-brand-950 text-goldlight"}`} aria-hidden="true">◎</span>
-                <p className={`mt-5 text-xs font-extrabold uppercase tracking-[0.16em] ${i === MARKETS.length - 1 ? "text-goldlight" : "text-golddark"}`}>{market.region}</p>
-                <h3 className={`mt-2 text-xl font-black ${i === MARKETS.length - 1 ? "text-white" : "text-brand-950"}`}>{market.name}</h3>
-                <p className={`mt-3 text-sm leading-6 ${i === MARKETS.length - 1 ? "text-slate-200" : "text-slate-600"}`}>{market.text}</p>
-                <a href="#demand" className={`mt-5 inline-flex font-extrabold ${i === MARKETS.length - 1 ? "text-goldlight hover:text-white" : "text-golddark hover:text-golddark"}`}>Submit demand →</a>
-              </article>
-            ))}
+          <div className="mt-9 grid overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="relative min-h-[360px] overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
+              <GlobalWallpaper />
+              <div className="relative flex h-full flex-col justify-between gap-10">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Country Explorer</p>
+                  <h3 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{MARKETS[activeMarket].name}</h3>
+                  <p className="mt-3 font-bold text-goldlight">{MARKETS[activeMarket].region}</p>
+                  <p className="mt-5 max-w-xl leading-8 text-slate-200">{MARKETS[activeMarket].text}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a href="#demand" className="btn-gold px-7">Submit Demand for {MARKETS[activeMarket].name} →</a>
+                  <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-extrabold ring-1 ring-white/15">Pakistan → {MARKETS[activeMarket].name}</span>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white p-5 sm:p-7" role="tablist" aria-label="Destination country explorer">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500">Select destination</p>
+              <div className="mt-4 grid gap-2">
+                {MARKETS.map((market, i) => (
+                  <button key={market.name} type="button" role="tab" aria-selected={activeMarket === i} onClick={() => setActiveMarket(i)}
+                    className={`flex min-h-[58px] items-center gap-3 rounded-2xl px-4 py-3 text-left ring-1 transition ${activeMarket === i ? "bg-brand-950 text-white ring-gold" : "bg-mist text-brand-950 ring-slate-200 hover:border-gold/60 hover:bg-[#FBF8F1]"}`}>
+                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-black ${activeMarket === i ? "bg-gold text-brand-950" : "bg-white text-golddark ring-1 ring-slate-200"}`} aria-hidden="true">◎</span>
+                    <span className="flex-1"><span className="block font-extrabold">{market.name}</span><span className={`block text-xs font-semibold ${activeMarket === i ? "text-slate-300" : "text-slate-500"}`}>{market.region}</span></span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">Every requirement is reviewed against the actual country, trade, salary and terms in the job order.</p>
+            </div>
           </div>
           <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-9">
             <GlobalWallpaper subtle />
@@ -511,15 +552,31 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">You approve the workers. PRG coordinates the journey.</h2>
             <p className="mt-4 leading-7 text-slate-600">A clear six-step process keeps employers informed and candidates moving toward deployment.</p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {PROCESS.map(([title, text], i) => (
-              <article key={title} className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
-                <span className="absolute -right-2 -top-5 text-7xl font-black text-slate-100">{i + 1}</span>
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-900 font-black text-white shadow-md">{i + 1}</span>
-                <h3 className="relative mt-5 text-lg font-black text-brand-950">{title}</h3>
-                <p className="relative mt-2 text-sm leading-6 text-slate-600">{text}</p>
-              </article>
-            ))}
+          <div className="mt-10 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
+            <div className="grid grid-cols-2 border-b border-slate-200 bg-slate-50 sm:grid-cols-3 xl:grid-cols-6" role="tablist" aria-label="Recruitment process stages">
+              {PROCESS.map(([title], i) => (
+                <button key={title} type="button" role="tab" aria-selected={activeStage === i} onClick={() => setActiveStage(i)}
+                  className={`min-h-[76px] border-b border-r border-slate-200 px-3 py-3 text-left transition xl:border-b-0 ${activeStage === i ? "bg-brand-950 text-white" : "text-brand-950 hover:bg-[#FBF8F1]"}`}>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-black ${activeStage === i ? "bg-gold text-brand-950" : "bg-white text-golddark ring-1 ring-slate-200"}`}>{i + 1}</span>
+                  <span className="mt-2 block text-xs font-extrabold leading-4">{title}</span>
+                </button>
+              ))}
+            </div>
+            <div className="grid items-center gap-6 p-7 sm:p-10 lg:grid-cols-[auto_1fr_auto]" role="tabpanel" aria-live="polite">
+              <span className="flex h-20 w-20 items-center justify-center rounded-[1.6rem] bg-gradient-to-br from-brand-900 to-golddark text-3xl font-black text-white shadow-premium">{activeStage + 1}</span>
+              <div>
+                <p className="eyebrow">Stage {activeStage + 1} of 6</p>
+                <h3 className="mt-2 text-2xl font-black text-brand-950">{PROCESS[activeStage][0]}</h3>
+                <p className="mt-2 max-w-2xl leading-7 text-slate-600">{PROCESS[activeStage][1]}</p>
+                <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true"><div className="h-full rounded-full bg-gradient-to-r from-golddark to-goldlight transition-all duration-500" style={{ width: `${((activeStage + 1) / PROCESS.length) * 100}%` }} /></div>
+              </div>
+              <div className="flex gap-2 lg:flex-col">
+                <button type="button" disabled={activeStage === 0} onClick={() => setActiveStage(activeStage - 1)} className="btn-outline disabled:cursor-not-allowed disabled:opacity-40">← Previous</button>
+                {activeStage < PROCESS.length - 1
+                  ? <button type="button" onClick={() => setActiveStage(activeStage + 1)} className="btn-gold">Next Stage →</button>
+                  : <a href="#demand" className="btn-gold">Start Demand →</a>}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -628,6 +685,39 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <CandidateForm sb={sb} demoMode={demoMode} />
           </div>
+
+          <div className="mt-8 grid overflow-hidden rounded-[2rem] bg-mist shadow-card ring-1 ring-slate-200 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="p-7 sm:p-9">
+              <p className="eyebrow">Candidate Readiness Check</p>
+              <h3 className="mt-3 text-2xl font-black tracking-tight text-brand-950">Are you ready to register?</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">Tick what you already have. This is only a helpful checklist — registration does not guarantee a job or selection.</p>
+              <div className="mt-6 flex items-end gap-2">
+                <span className="text-5xl font-black text-brand-950">{Math.round((readiness.length / 5) * 100)}%</span>
+                <span className="pb-1 text-sm font-bold text-slate-500">ready</span>
+              </div>
+              <div className="mt-3 h-3 overflow-hidden rounded-full bg-white ring-1 ring-slate-200" aria-hidden="true">
+                <div className="h-full rounded-full bg-gradient-to-r from-golddark to-goldlight transition-all duration-500" style={{ width: `${(readiness.length / 5) * 100}%` }} />
+              </div>
+              <p className="mt-4 text-sm font-semibold leading-6 text-brand-950" aria-live="polite">
+                {readiness.length === 5 ? "Excellent — your basic profile is ready to register." : readiness.length >= 3 ? "Good progress — register now and keep preparing the remaining items." : "Start with your passport status, CV and correct contact number."}
+              </p>
+            </div>
+            <fieldset className="bg-white p-7 sm:p-9">
+              <legend className="sr-only">Candidate readiness checklist</legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {["Valid passport or clear passport status", "Updated CV with trade experience", "CNIC and correct phone / WhatsApp", "Experience or trade certificates", "Recent photograph"].map((item) => {
+                  const checked = readiness.includes(item);
+                  return (
+                    <label key={item} className={`flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl p-4 text-sm font-bold normal-case tracking-normal ring-1 transition ${checked ? "bg-brand-950 text-white ring-gold" : "bg-mist text-brand-950 ring-slate-200 hover:border-gold/60"}`}>
+                      <input type="checkbox" checked={checked} onChange={() => toggleReadiness(item)} className="h-5 w-5 shrink-0 accent-[#B08D57]" />
+                      <span>{item}</span>
+                    </label>
+                  );
+                })}
+                <a href="#candidateFullName" className="btn-gold min-h-[64px] w-full px-4 text-center">Continue Registration ↑</a>
+              </div>
+            </fieldset>
+          </div>
         </section>
 
         {/* Resources / insights */}
@@ -640,8 +730,14 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               </div>
               <p className="leading-7 text-slate-600">Original PRG checklists for employers and candidates. Open any guide to see the key points; final job terms always depend on the confirmed employer demand and official process.</p>
             </div>
-            <div className="mt-9 grid gap-5 md:grid-cols-2">
-              {RESOURCES.map((resource) => (
+            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter resources by audience">
+              {["All", "For Employers", "For Candidates", "Safety Guide"].map((filter) => (
+                <button key={filter} type="button" aria-pressed={resourceFilter === filter} onClick={() => setResourceFilter(filter)}
+                  className={`min-h-[44px] rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${resourceFilter === filter ? "bg-brand-950 text-white ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60"}`}>{filter}</button>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {RESOURCES.filter((resource) => resourceFilter === "All" || resource.audience === resourceFilter).map((resource) => (
                 <details key={resource.title} className="group rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-card transition open:border-gold/60 open:bg-white open:shadow-premium">
                   <summary className="cursor-pointer list-none">
                     <span className="flex items-start justify-between gap-4">
@@ -650,7 +746,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                         <span className="mt-4 block text-xl font-black leading-snug text-brand-950">{resource.title}</span>
                         <span className="mt-2 block text-sm leading-6 text-slate-600">{resource.summary}</span>
                       </span>
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-950 text-2xl shadow-md" aria-hidden="true">{resource.icon}</span>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-950 text-xl font-black text-goldlight shadow-md" aria-hidden="true">{resource.icon}</span>
                     </span>
                     <span className="mt-5 inline-flex font-extrabold text-golddark group-open:hidden">Read guide ↓</span>
                     <span className="mt-5 hidden font-extrabold text-golddark group-open:inline-flex">Close guide ↑</span>
@@ -730,7 +826,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
       <footer className="bg-brand-950 text-slate-300">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:px-8">
           <div>
-            <Logo light />
+            <a href="#top" className="inline-block" aria-label="Prime Recruitment Group home"><Logo tone="light" /></a>
             <p className="mt-5 max-w-sm text-sm leading-7">Overseas manpower recruitment from Pakistan with a transparent process from demand to deployment.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#demand" className="btn-gold">Hire Workforce</a>
@@ -1138,7 +1234,7 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
           <GlobalWallpaper subtle />
           <button type="button" onClick={close} aria-label="Close staff login" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white hover:bg-white/20">×</button>
           <div className="relative">
-            <Logo light />
+            <Logo tone="light" size="compact" />
             <h2 className="mt-6 text-2xl font-black">{mode === "in" ? "Welcome back" : "Create staff account"}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">Secure access for authorized PRG staff managing employers, candidates and deployments.</p>
           </div>

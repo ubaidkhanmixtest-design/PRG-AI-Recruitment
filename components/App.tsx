@@ -15,6 +15,7 @@ import {
 } from "@/lib/inquiries";
 import PublicSite from "@/components/PublicSite";
 import InquiryInbox from "@/components/Inboxes";
+import Logo from "@/components/Logo";
 
 const NAV = [
   ["dashboard","🏠 Dashboard"],["demandInbox","📥 Demand Inbox"],["candidateInbox","🧑‍🏭 Candidate Inbox"],
@@ -231,12 +232,9 @@ export default function App() {
       {/* Sidebar */}
       <aside className={`${menu ? "block" : "hidden"} w-72 shrink-0 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white shadow-premium lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto`}>
         <div className="border-b border-white/10 p-5">
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold via-brand-700 to-brand-950 text-sm font-black text-white ring-1 ring-white/30">PRG<span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-brand-950" /></span>
-            <div className="leading-tight">
-              <div className="text-sm font-black tracking-wide">PRIME RECRUITMENT GROUP</div>
-              <div className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-goldlight">Staff System</div>
-            </div>
+          <div>
+            <Logo tone="light" size="compact" />
+            <div className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-goldlight">Staff System</div>
           </div>
           <div className="mt-4 rounded-2xl bg-white/[0.07] p-3 text-xs leading-5 text-slate-300 ring-1 ring-white/10">Demand → screening → interview → medical → visa → deployment</div>
         </div>

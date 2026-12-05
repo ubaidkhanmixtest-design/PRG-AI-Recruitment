@@ -28,3 +28,14 @@ button:focus-visible, a:focus-visible { @apply outline-none ring-4 ring-gold/30 
   .eyebrow { @apply text-xs font-extrabold uppercase tracking-[0.22em] text-golddark; }
   .nav-link { @apply rounded-full px-3 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white; }
 }
+
+/* Premium public-site polish */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+details > summary::-webkit-details-marker { display: none; }
