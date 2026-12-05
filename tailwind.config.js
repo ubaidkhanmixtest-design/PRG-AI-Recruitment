@@ -4,8 +4,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        brand: {50:"#eef7ff",100:"#d9ecff",200:"#b9dcff",500:"#0b6bcb",600:"#0959ad",700:"#0a4a8a",800:"#0a3563",900:"#0b2a4a",950:"#061a30"},
-        gold: "#c9a227",
+        brand: {50:"#EEF3F8",100:"#DCE6F0",200:"#B9CBDE",500:"#2C5F8F",600:"#1D4A73",700:"#14365C",800:"#0E2C4C",900:"#0B2440",950:"#07182E"},
+        gold: "#B08D57",
+        goldlight: "#D6B25E",
+        golddark: "#8C6A2F",
+        mist: "#F4F6F8",
+        charcoal: "#17202A",
       },
       boxShadow: {
         premium: "0 24px 60px rgba(6,26,48,0.16)",

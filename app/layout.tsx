@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 
 export const viewport: Viewport = {
-  themeColor: "#061a30",
+  themeColor: "#07182E",
   width: "device-width",
   initialScale: 1,
 };

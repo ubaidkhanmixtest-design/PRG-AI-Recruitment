@@ -109,6 +109,31 @@ drop policy if exists "authenticated full access employer inquiries" on public.e
 create policy "authenticated full access employer inquiries"
   on public.employer_inquiries for all to authenticated using (true) with check (true);
 
+-- Public website candidate registrations. Anonymous visitors may INSERT a
+-- registration only; they cannot read, update, or delete registrations.
+-- Signed-in PRG staff have full access so they can review candidates.
+create table if not exists public.candidate_inquiries (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  phone text not null,
+  email text,
+  trade text not null,
+  experience_years int check (experience_years is null or (experience_years >= 0 and experience_years <= 60)),
+  preferred_country text not null,
+  passport_status text not null,
+  message text,
+  status text not null default 'New',
+  source text not null default 'website',
+  created_at timestamptz default now()
+);
+alter table public.candidate_inquiries enable row level security;
+drop policy if exists "anon can submit candidate inquiry" on public.candidate_inquiries;
+create policy "anon can submit candidate inquiry"
+  on public.candidate_inquiries for insert to anon with check (true);
+drop policy if exists "authenticated full access candidate inquiries" on public.candidate_inquiries;
+create policy "authenticated full access candidate inquiries"
+  on public.candidate_inquiries for all to authenticated using (true) with check (true);
+
 -- ===== Security: RLS on, authenticated staff only, no anonymous access =====
 -- Remove the old public policies on employers (anyone could view/add).
 drop policy if exists "Allow public employer insert" on public.employers;
@@ -135,4 +160,5 @@ end $$;
 
 -- Note: per-role policies (Admin/Recruiter/Accounts) are a later hardening
 -- step; for now any signed-in staff user has full access. The only anonymous
--- access is INSERT into employer_inquiries for the public demand form.
+-- access is INSERT into employer_inquiries and candidate_inquiries for the
+-- public website forms.

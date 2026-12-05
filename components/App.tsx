@@ -15,16 +15,16 @@ const NAV = [
 type View = typeof NAV[number][0];
 
 const badge = (s: string) => {
-  const c: Record<string,string> = { Active:"bg-emerald-100 text-emerald-700", Open:"bg-emerald-100 text-emerald-700", Selected:"bg-emerald-100 text-emerald-700", Deployed:"bg-emerald-600 text-white", Fit:"bg-emerald-100 text-emerald-700", Issued:"bg-emerald-100 text-emerald-700", Received:"bg-emerald-100 text-emerald-700", Passed:"bg-emerald-100 text-emerald-700", Signed:"bg-emerald-100 text-emerald-700",
-    Pending:"bg-amber-100 text-amber-700", Interview:"bg-blue-100 text-blue-700", Medical:"bg-purple-100 text-purple-700", Visa:"bg-indigo-100 text-indigo-700", Rejected:"bg-red-100 text-red-700", Closed:"bg-slate-200 text-slate-600", Failed:"bg-red-100 text-red-700" };
+  const c: Record<string,string> = { Active:"bg-[#EFE7D8] text-golddark", Open:"bg-[#EFE7D8] text-golddark", Selected:"bg-[#EFE7D8] text-golddark", Deployed:"bg-golddark text-white", Fit:"bg-[#EFE7D8] text-golddark", Issued:"bg-[#EFE7D8] text-golddark", Received:"bg-[#EFE7D8] text-golddark", Passed:"bg-[#EFE7D8] text-golddark", Signed:"bg-[#EFE7D8] text-golddark",
+    Pending:"bg-[#EFE7D8] text-brand-900", Interview:"bg-blue-100 text-blue-700", Medical:"bg-purple-100 text-purple-700", Visa:"bg-indigo-100 text-indigo-700", Rejected:"bg-red-100 text-red-700", Closed:"bg-slate-200 text-slate-600", Failed:"bg-red-100 text-red-700" };
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${c[s] || "bg-slate-100 text-slate-700"}`}>{s || "—"}</span>;
 };
 const Card = ({ title, value, sub, icon }: any) => (
   <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-premium">
-    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-600 via-brand-500 to-gold" />
+    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-golddark via-brand-500 to-gold" />
     <div className="flex items-start justify-between gap-3">
       <div className="text-xs font-extrabold uppercase tracking-wide text-slate-500">{title}</div>
-      {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-lg ring-1 ring-teal-100">{icon}</span>}
+      {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FBF8F1] text-lg ring-1 ring-gold/25">{icon}</span>}
     </div>
     <div className="mt-1 text-3xl font-black tracking-tight text-brand-950">{value}</div>
     {sub && <div className="mt-1 text-sm font-medium text-slate-500">{sub}</div>}
@@ -32,7 +32,7 @@ const Card = ({ title, value, sub, icon }: any) => (
 );
 const Bar = ({ label, value, max }: any) => (
   <div className="flex items-center gap-3 text-sm"><div className="w-28 shrink-0 text-slate-600">{label}</div>
-    <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><div className="h-3 rounded-full bg-gradient-to-r from-teal-600 to-brand-500 transition-all" style={{ width: `${max ? Math.max(4, (value/max)*100) : 0}%` }} /></div>
+    <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><div className="h-3 rounded-full bg-gradient-to-r from-golddark to-brand-500 transition-all" style={{ width: `${max ? Math.max(4, (value/max)*100) : 0}%` }} /></div>
     <div className="w-8 text-right font-semibold">{value}</div></div>
 );
 
@@ -126,13 +126,13 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-100 lg:flex">
       {/* Sidebar */}
-      <aside className={`${menu ? "block" : "hidden"} w-72 shrink-0 bg-gradient-to-b from-brand-950 via-brand-900 to-teal-950 text-white shadow-premium lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto`}>
+      <aside className={`${menu ? "block" : "hidden"} w-72 shrink-0 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-white shadow-premium lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto`}>
         <div className="border-b border-white/10 p-5">
           <div className="flex items-center gap-3">
-            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 via-brand-700 to-brand-950 text-sm font-black text-white ring-1 ring-white/30">PRG<span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-brand-950" /></span>
+            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold via-brand-700 to-brand-950 text-sm font-black text-white ring-1 ring-white/30">PRG<span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-brand-950" /></span>
             <div className="leading-tight">
               <div className="text-sm font-black tracking-wide">PRIME RECRUITMENT GROUP</div>
-              <div className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-teal-200">Staff System</div>
+              <div className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-goldlight">Staff System</div>
             </div>
           </div>
           <div className="mt-4 rounded-2xl bg-white/[0.07] p-3 text-xs leading-5 text-slate-300 ring-1 ring-white/10">Demand → screening → interview → medical → visa → deployment</div>
@@ -171,7 +171,7 @@ export default function App() {
           </div>
         </header>
         <div className="p-4 lg:p-8 space-y-6">
-          {syncError && <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 shadow-sm">⚠️ {syncError}</div>}
+          {syncError && <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 shadow-sm">{syncError}</div>}
           {view === "dashboard" && <Dashboard db={db} go={setView} goAdd={goAdd} />}
           {view === "employers" && <Crud db={db} coll="employers" title="Employer" autoAdd={quickAdd?.view === "employers" ? quickAdd.nonce : 0} save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"company",label:"Company",required:true},{key:"country",label:"Country",type:"select",options:COUNTRIES},{key:"contact",label:"Contact Person"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"industry",label:"Industry",type:"select",options:["Construction","Manufacturing","Hospitality","Healthcare","Transport","Other"]},{key:"agreement",label:"Agreement",type:"select",options:["Signed","Pending","Expired"]},{key:"status",label:"Status",type:"select",options:["Active","Inactive"]}]}
@@ -217,10 +217,10 @@ function Dashboard({ db, go, goAdd }: any) {
   const pendingInterviews = db.interviews.filter((i:Rec)=>i.result==="Pending");
   return (<>
     <section className="relative overflow-hidden rounded-[2rem] bg-brand-950 p-6 text-white shadow-premium sm:p-8">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(20,184,166,.42),transparent_36%),radial-gradient(circle_at_92%_100%,rgba(201,162,39,.32),transparent_34%),linear-gradient(135deg,#061a30,#0b2a4a_58%,#064e4a)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(176,141,87,.42),transparent_36%),radial-gradient(circle_at_92%_100%,rgba(176,141,87,.32),transparent_34%),linear-gradient(135deg,#07182E,#0B2440_58%,#0B2440)]" />
       <div className="relative flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">Executive Summary</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Executive Summary</p>
           <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">PRG recruitment at a glance</h2>
           <p className="mt-2 leading-7 text-slate-300">{openDemands} open demand{openDemands === 1 ? "" : "s"}, {db.candidates.length} candidate{db.candidates.length === 1 ? "" : "s"} in the system, and {deployed} worker{deployed === 1 ? "" : "s"} deployed. Keep every stage moving from demand to deployment.</p>
         </div>
@@ -228,7 +228,7 @@ function Dashboard({ db, go, goAdd }: any) {
           <button onClick={()=>goAdd("employers")} className="btn-gold">+ Add Employer</button>
           <button onClick={()=>goAdd("demands")} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20">+ Add Demand</button>
           <button onClick={()=>goAdd("candidates")} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20">+ Add Candidate</button>
-          <button onClick={()=>go("pipeline")} className="btn-primary bg-teal-500 hover:bg-teal-400">View Pipeline →</button>
+          <button onClick={()=>go("pipeline")} className="btn-primary bg-gold hover:bg-gold">View Pipeline →</button>
         </div>
       </div>
     </section>
@@ -242,7 +242,7 @@ function Dashboard({ db, go, goAdd }: any) {
       <section className="panel">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div><h2 className="text-lg font-black text-brand-950">Recruitment Pipeline</h2><p className="text-sm text-slate-500">Candidates by current stage</p></div>
-          <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-800 ring-1 ring-teal-100">{db.applications.length} applications</span>
+          <span className="rounded-full bg-[#FBF8F1] px-3 py-1 text-xs font-extrabold text-golddark ring-1 ring-gold/25">{db.applications.length} applications</span>
         </div>
         <div className="space-y-2.5">{stageCounts.map(([s,n])=><Bar key={s} label={s} value={n} max={max} />)}</div>
         <button onClick={()=>go("pipeline")} className="btn-primary mt-5">Open Pipeline →</button>
@@ -436,7 +436,7 @@ function Payments({ db, save, remove, nameOf }: any) {
         {key:"amount",label:"Total Amount (PKR)",type:"number"},{key:"paid",label:"Paid (PKR)",type:"number"},
         {key:"receipt",label:"Receipt No."},{key:"date",label:"Date",type:"date"}]}
       cols={["date","partyType","party","type","amount","paid","receipt"]}
-      extra={(r:Rec)=>(<span className="text-xs font-semibold text-amber-700">Balance: {money((+r.amount||0)-(+r.paid||0))}</span>)} />
+      extra={(r:Rec)=>(<span className="text-xs font-semibold text-slate-600">Balance: {money((+r.amount||0)-(+r.paid||0))}</span>)} />
   </>);
 }
 
@@ -519,7 +519,7 @@ function AI({ db, nameOf }: any) {
       </select>
       <div className="mt-4 space-y-3">{ranked.map(({c,score,why}:any)=>(
         <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-100 p-3">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-full font-bold text-white ${score>=70?"bg-emerald-500":score>=45?"bg-amber-500":"bg-slate-400"}`}>{score}%</div>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-full font-bold text-white ${score>=70?"bg-gold":score>=45?"bg-brand-700":"bg-slate-400"}`}>{score}%</div>
           <div className="min-w-[200px]"><div className="font-semibold">{c.name}</div>
             <div className="text-xs text-slate-500">{c.trade} • {c.experience} yrs • {c.city} → {c.country}</div></div>
           <div className="text-xs text-slate-500">{why.join(" • ") || "Low match"}</div>
@@ -533,9 +533,9 @@ function AI({ db, nameOf }: any) {
         {q && smart.length===0 && <li className="text-slate-400">No candidates match “{q}”.</li>}</ul>
       </section>
       <section className="panel">
-        <h2 className="mb-3 font-bold text-brand-900">⚠️ Duplicate Detection</h2>
+        <h2 className="mb-3 font-bold text-brand-900">Duplicate Detection</h2>
         {dupes.length ? <ul className="space-y-2 text-sm text-red-700">{dupes.map((d,i)=><li key={i}>{d}</li>)}</ul>
-          : <p className="text-sm text-emerald-700">✅ No duplicate candidates found (checked passport, CNIC, name + phone).</p>}
+          : <p className="text-sm text-golddark">No duplicate candidates found (checked passport, CNIC, name + phone).</p>}
       </section>
     </div>
   </>);

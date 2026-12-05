@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PRG">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f766e"/>
-      <stop offset="0.52" stop-color="#0b2a4a"/>
-      <stop offset="1" stop-color="#061a30"/>
+      <stop offset="0" stop-color="#8C6A2F"/>
+      <stop offset="0.52" stop-color="#0B2440"/>
+      <stop offset="1" stop-color="#07182E"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="6"/>
-  <circle cx="414" cy="98" r="34" fill="#c9a227"/>
+  <circle cx="414" cy="98" r="34" fill="#B08D57"/>
   <text x="256" y="292" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="900" letter-spacing="-8" fill="#ffffff">PRG</text>
-  <rect x="146" y="338" width="220" height="14" rx="7" fill="#c9a227"/>
-  <text x="256" y="405" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="8" fill="#99f6e4">RECRUITMENT</text>
+  <rect x="146" y="338" width="220" height="14" rx="7" fill="#B08D57"/>
+  <text x="256" y="405" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="8" fill="#E8DCC3">RECRUITMENT</text>
 </svg>

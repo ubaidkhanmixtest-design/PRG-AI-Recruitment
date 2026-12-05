@@ -2,14 +2,87 @@
 import { useState } from "react";
 import { COUNTRIES, TRADES } from "@/lib/data";
 
-const SECTORS = [
-  { icon: "🏗️", title: "Construction", text: "Site-ready trades and general workforce for building, infrastructure and project-based hiring." },
-  { icon: "🏭", title: "Manufacturing", text: "Production, machine-operation and factory support workers screened for role fit and reliability." },
-  { icon: "🏨", title: "Hospitality", text: "Service-focused staff for hotels, restaurants and guest-facing operations." },
-  { icon: "👷", title: "Skilled & General Workforce", text: "A broad candidate pool across trades, experience levels and employer requirements." },
-];
+const SERVICES = [
+  {
+    id: "bulk-manpower",
+    icon: "👥",
+    title: "Bulk Manpower Supply",
+    summary: "Structured hiring for project, factory, hospitality and general workforce requirements.",
+    detail: "Share the trade, quantity, salary, benefits and joining timeline. PRG organises the demand into a clear recruitment pipeline so screening, interviews and deployment preparation stay connected.",
+    checklist: ["Demand and job-order review", "Trade and quantity planning", "Shortlist coordination", "Stage-by-stage progress visibility"],
+  },
+  {
+    id: "screening",
+    icon: "🔎",
+    title: "Screening & Trade Testing",
+    summary: "Candidates are checked against the actual vacancy before employer review.",
+    detail: "PRG reviews trade background, experience and job fit, then prepares a focused shortlist. Where a role needs practical verification, trade-testing requirements can be coordinated as part of the selection process.",
+    checklist: ["Experience and skills review", "AI-assisted vacancy matching", "Document-readiness check", "Focused employer shortlist"],
+  },
+  {
+    id: "interviews",
+    icon: "🎥",
+    title: "Interview Coordination",
+    summary: "Employer-led selection with organised candidate scheduling and feedback.",
+    detail: "Your company keeps final selection control. PRG coordinates candidate availability, interview order and result follow-up so decision-making is faster and clearer.",
+    checklist: ["Candidate scheduling", "Online or in-person coordination", "Selection result tracking", "Next-step guidance for selected workers"],
+  },
+  {
+    id: "documentation",
+    icon: "🗂️",
+    title: "Documentation, Medical & Visa Support",
+    summary: "Selected candidates move through required checks with visible status tracking.",
+    detail: "Document collection, medical progress, visa steps and protector processing are monitored in one workflow, helping employers and candidates understand what is complete and what remains.",
+    checklist: ["Candidate document checklist", "Medical status tracking", "Visa-stage coordination", "Protector-process monitoring"],
+  },
+  {
+    id: "deployment",
+    icon: "✈️",
+    title: "Deployment Support",
+    summary: "Ticketing and joining preparation coordinated after selection and approvals.",
+    detail: "Once the required stages are complete, travel preparation and deployment updates are coordinated so employers can plan receiving workers with fewer surprises.",
+    checklist: ["Ticketing-stage tracking", "Joining-date coordination", "Candidate travel guidance", "Deployment status visibility"],
+  },
+] as const;
 
-const MARKETS = ["Saudi Arabia", "Bulgaria", "Serbia", "Turkey", "Other international markets"];
+const SECTORS = [
+  {
+    icon: "🏗️",
+    title: "Construction",
+    text: "Site-ready trades and general workforce for building, infrastructure and project-based hiring.",
+    roles: ["Mason", "Steel Fixer", "Carpenter", "Welder", "Electrician", "Helper"],
+    focus: "Trade experience, site readiness, safety awareness and physical job fit.",
+  },
+  {
+    icon: "🏭",
+    title: "Manufacturing",
+    text: "Production, machine-operation and factory support workers screened for role fit and reliability.",
+    roles: ["Machine Operator", "Production Worker", "Packer", "Quality Helper", "Technician", "Cleaner"],
+    focus: "Machine familiarity, shift readiness, consistency and workplace discipline.",
+  },
+  {
+    icon: "🏨",
+    title: "Hospitality",
+    text: "Service-focused staff for hotels, restaurants and guest-facing operations.",
+    roles: ["Waiter", "Cook", "Kitchen Helper", "Housekeeping", "Cleaner", "Service Staff"],
+    focus: "Customer service, presentation, communication and service experience.",
+  },
+  {
+    icon: "👷",
+    title: "Skilled & General Workforce",
+    text: "A broad candidate pool across trades, experience levels and employer requirements.",
+    roles: ["Driver", "Plumber", "Painter", "HVAC Technician", "General Worker", "Helper"],
+    focus: "Verified experience, adaptability, document readiness and employer requirements.",
+  },
+] as const;
+
+const MARKETS = [
+  { name: "Saudi Arabia", region: "Gulf employer market", text: "Manpower demand coordination for construction, operations, hospitality and general workforce roles." },
+  { name: "Bulgaria", region: "European employer market", text: "Structured candidate screening and deployment preparation for Bulgarian employer requirements." },
+  { name: "Serbia", region: "European employer market", text: "Trade-focused recruitment coordination for Serbian projects and operating businesses." },
+  { name: "Turkey", region: "Regional employer market", text: "Workforce coordination for hospitality, manufacturing, construction and service requirements." },
+  { name: "Other International Markets", region: "Employer-led requirements", text: "Tell PRG your country, trade and terms. Each requirement is reviewed against the actual job order." },
+] as const;
 
 const PROCESS = [
   ["Demand & Job Order", "Share your manpower requirement, trade, quantity, salary and terms."],
@@ -29,12 +102,44 @@ const WHY = [
   ["Built for international hiring", "The workflow is designed around overseas employment steps from demand to deployment."],
 ] as const;
 
+const RESOURCES = [
+  {
+    audience: "For Employers",
+    icon: "🏢",
+    title: "Hiring manpower from Pakistan: demand checklist",
+    summary: "Prepare a clear job order before screening begins.",
+    points: ["Trade or job title and number of workers", "Salary, overtime and working hours", "Accommodation, food, transport and medical benefits", "Contract duration and expected joining timeline", "Experience, skills, language or trade-test requirements"],
+  },
+  {
+    audience: "For Candidates",
+    icon: "🪪",
+    title: "Candidate document checklist",
+    summary: "Keep your basic documents ready before an interview or selection stage.",
+    points: ["Valid passport, or clear passport-application status", "CNIC and updated CV", "Experience or trade certificates where available", "Recent photograph and correct contact number", "Copies kept safely; share originals only through verified official channels"],
+  },
+  {
+    audience: "For Candidates",
+    icon: "🎤",
+    title: "Interview preparation guide",
+    summary: "Present your real experience clearly and confidently.",
+    points: ["Explain your trade, tools and previous work honestly", "Be ready to discuss experience years and job duties", "Keep documents and contact details consistent", "Ask about salary, hours, accommodation and contract terms", "Do not promise skills you cannot demonstrate"],
+  },
+  {
+    audience: "Safety Guide",
+    icon: "🛡️",
+    title: "Avoiding recruitment scams",
+    summary: "Verify every job, document request and payment request before acting.",
+    points: ["Apply only through official PRG channels", "Verify the employer, job title, country and terms", "Be careful with personal documents and OTP codes", "Ask for clear written details before paying anyone", "Report suspicious messages using the name of PRG"],
+  },
+] as const;
+
 // ===== Our Team (populate when real staff photos arrive) =====
 // 1) Put the group photo at public/team/group.jpg and set TEAM_GROUP_PHOTO
 //    to "/team/group.jpg".
 // 2) Put individual photos in public/team/ (e.g. public/team/staff-1.jpg)
 //    and add one entry per person below with their real name/designation.
-// Do not add invented names or stock/fake people.
+// Do not add invented names or stock/fake people. The owner has said not to
+// add photos yet, so this remains an honest team teaser.
 const TEAM_GROUP_PHOTO: string | null = null;
 const TEAM_MEMBERS: { name: string; designation: string; photo: string; role?: string }[] = [
   // { name: "Real Name", designation: "Designation", photo: "/team/staff-1.jpg", role: "Short role line" },
@@ -43,166 +148,331 @@ const TEAM_MEMBERS: { name: string; designation: string; photo: string; role?: s
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-3" aria-label="Prime Recruitment Group home">
-      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 via-brand-700 to-brand-950 text-sm font-black tracking-tight text-white shadow-lg ring-1 ring-white/30">
+      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold via-brand-700 to-brand-950 text-sm font-black tracking-tight text-white shadow-lg ring-1 ring-white/30">
         PRG
         <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-brand-950" />
       </span>
       <span className="leading-tight">
         <span className={`block text-sm font-black tracking-wide sm:text-base ${light ? "text-white" : "text-brand-950"}`}>PRIME RECRUITMENT GROUP</span>
-        <span className={`block text-[11px] font-bold uppercase tracking-[0.22em] ${light ? "text-teal-200" : "text-teal-700"}`}>Overseas Manpower Recruitment</span>
+        <span className={`block text-[11px] font-bold uppercase tracking-[0.22em] ${light ? "text-goldlight" : "text-golddark"}`}>Overseas Manpower Recruitment</span>
       </span>
     </a>
   );
 }
 
+type MenuKey = "services" | "sectors" | "countries" | "resources" | null;
+
 export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: any; demoMode?: boolean; onOpenDemo?: () => void }) {
   const [loginOpen, setLoginOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const openLogin = () => { setMobileOpen(false); setLoginOpen(true); };
+  const [openMenu, setOpenMenu] = useState<MenuKey>(null);
+  const [activeService, setActiveService] = useState(0);
+  const openLogin = () => { setMobileOpen(false); setOpenMenu(null); setLoginOpen(true); };
+  const closeMenus = () => { setMobileOpen(false); setOpenMenu(null); };
+
+  const menus: { key: Exclude<MenuKey, null>; label: string; heading: string; intro: string; links: { label: string; href: string; text: string; serviceIndex?: number }[] }[] = [
+    {
+      key: "services", label: "Services", heading: "Employer recruitment services",
+      intro: "One coordinated route from manpower demand to deployment.",
+      links: SERVICES.map((service, i) => ({ label: service.title, href: "#services", text: service.summary, serviceIndex: i })),
+    },
+    {
+      key: "sectors", label: "Sectors", heading: "Workforce sectors",
+      intro: "Focused screening for the industries PRG serves.",
+      links: SECTORS.map((sector) => ({ label: sector.title, href: "#sectors", text: sector.text })),
+    },
+    {
+      key: "countries", label: "Countries", heading: "Employer markets",
+      intro: "International demand coordination from Pakistan.",
+      links: MARKETS.map((market) => ({ label: market.name, href: "#countries", text: market.region })),
+    },
+    {
+      key: "resources", label: "Resources", heading: "Guides for employers and candidates",
+      intro: "Practical checklists and safety guidance before you apply or hire.",
+      links: [
+        { label: "Employer demand checklist", href: "#resources", text: "Prepare a complete manpower job order." },
+        { label: "Candidate document checklist", href: "#resources", text: "Keep essential documents ready." },
+        { label: "Interview preparation", href: "#resources", text: "Present your experience clearly." },
+        { label: "Avoid recruitment scams", href: "#resources", text: "Verify jobs, documents and payment requests." },
+        { label: "Our Vision & Process", href: "#vision", text: "How PRG works from demand to deployment." },
+      ],
+    },
+  ];
 
   return (
-    <div id="top" className="min-h-screen bg-slate-50 text-slate-800">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-950/95 shadow-lg backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <Logo light />
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Company profile">
-            <a className="nav-link" href="#sectors">Sectors</a>
-            <a className="nav-link" href="#markets">Markets</a>
-            <a className="nav-link" href="#vision">Vision</a>
-            <a className="nav-link" href="#process">Process</a>
-            <a className="nav-link" href="#why-prg">Why PRG</a>
-            <a className="nav-link" href="#team">Our Team</a>
-            <a className="nav-link" href="#demand">Submit Demand</a>
-          </nav>
-          <div className="flex items-center gap-2">
-            {demoMode && onOpenDemo ? (
-              <button onClick={onOpenDemo} className="btn-gold hidden sm:inline-flex">Open Staff Demo</button>
-            ) : (
-              <button onClick={openLogin} className="btn-gold hidden sm:inline-flex">Staff Login</button>
-            )}
-            <button className="inline-flex min-h-[44px] items-center rounded-xl border border-white/25 px-3 text-sm font-bold text-white lg:hidden"
-              onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ Menu</button>
+    <div id="top" className="min-h-screen bg-mist pb-[76px] text-slate-800 lg:pb-0">
+      <header className="sticky top-0 z-40 shadow-lg" onMouseLeave={() => setOpenMenu(null)}>
+        <div className="bg-brand-900 text-white">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] font-bold sm:px-6 sm:text-xs lg:px-8">
+            <span className="truncate">Overseas Manpower Recruitment from Pakistan</span>
+            <span className="flex shrink-0 items-center gap-3">
+              <a href="#candidates" className="hidden hover:text-goldlight sm:inline">For Candidates</a>
+              {demoMode && onOpenDemo
+                ? <button onClick={onOpenDemo} className="hover:text-goldlight">Staff Demo</button>
+                : <button onClick={openLogin} className="hover:text-goldlight">Staff Login</button>}
+            </span>
           </div>
         </div>
-        {mobileOpen && (
-          <nav className="border-t border-white/10 px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile company profile">
-            <div className="grid gap-1">
-              {[["Sectors", "#sectors"], ["Markets", "#markets"], ["Vision", "#vision"], ["Process", "#process"], ["Why PRG", "#why-prg"], ["Our Team", "#team"], ["Submit Demand", "#demand"]].map(([label, href]) => (
-                <a key={href} href={href} onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-3 font-semibold text-white hover:bg-white/10">{label}</a>
+
+        <div className="relative border-b border-white/10 bg-brand-950/95 backdrop-blur">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <Logo light />
+            <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
+              {menus.map((menu) => (
+                <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
+                  onMouseEnter={() => setOpenMenu(menu.key)}
+                  onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
+                  className={`rounded-full px-3 py-2 text-sm font-bold transition ${openMenu === menu.key ? "bg-white text-brand-950" : "text-slate-100 hover:bg-white/10 hover:text-white"}`}>
+                  {menu.label} <span aria-hidden="true">⌄</span>
+                </button>
               ))}
-              {demoMode && onOpenDemo
-                ? <button onClick={onOpenDemo} className="btn-gold mt-2 w-full">Open Staff Demo</button>
-                : <button onClick={openLogin} className="btn-gold mt-2 w-full">Staff Login</button>}
+              <a className="nav-link font-bold" href="#vision" onMouseEnter={() => setOpenMenu(null)}>Vision</a>
+              <a className="nav-link font-bold" href="#team" onMouseEnter={() => setOpenMenu(null)}>Our Team</a>
+            </nav>
+            <div className="flex items-center gap-2">
+              <a href="#candidates" className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">Candidate Registration</a>
+              <a href="#demand" className="btn-gold hidden sm:inline-flex">Hire Workforce</a>
+              <button className="inline-flex min-h-[44px] items-center rounded-xl border border-white/25 px-3 text-sm font-bold text-white xl:hidden"
+                onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ Menu</button>
             </div>
-          </nav>
-        )}
+          </div>
+
+          {openMenu && (
+            <div className="absolute inset-x-0 top-full hidden border-b border-slate-200 bg-white shadow-premium xl:block">
+              {menus.filter((menu) => menu.key === openMenu).map((menu) => (
+                <div key={menu.key} className="mx-auto grid max-w-7xl grid-cols-[0.75fr_2.25fr] gap-8 px-8 py-7">
+                  <div className="rounded-3xl bg-brand-950 p-6 text-white">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-goldlight">Prime Recruitment Group</p>
+                    <h2 className="mt-3 text-2xl font-black leading-tight">{menu.heading}</h2>
+                    <p className="mt-3 text-sm leading-6 text-slate-300">{menu.intro}</p>
+                    <a href="#demand" onClick={closeMenus} className="btn-gold mt-5">Hire Workforce →</a>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {menu.links.map((link) => (
+                      <a key={`${menu.key}-${link.label}`} href={link.href}
+                        onClick={() => { if (typeof link.serviceIndex === "number") setActiveService(link.serviceIndex); closeMenus(); }}
+                        className="group rounded-2xl border border-slate-200 p-4 transition hover:border-gold/60 hover:bg-[#FBF8F1]">
+                        <span className="font-black text-brand-950 group-hover:text-golddark">{link.label} →</span>
+                        <span className="mt-1 block text-sm leading-6 text-slate-600">{link.text}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {mobileOpen && (
+            <nav className="max-h-[calc(100vh-120px)] overflow-y-auto border-t border-white/10 px-4 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
+              <div className="grid gap-2">
+                {menus.map((menu) => (
+                  <details key={menu.key} className="group rounded-2xl border border-white/10 bg-white/[0.04]">
+                    <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 py-3 font-extrabold text-white">
+                      {menu.label}<span aria-hidden="true" className="transition group-open:rotate-180">⌄</span>
+                    </summary>
+                    <div className="grid gap-1 px-2 pb-3">
+                      {menu.links.map((link) => (
+                        <a key={`${menu.key}-${link.label}`} href={link.href}
+                          onClick={() => { if (typeof link.serviceIndex === "number") setActiveService(link.serviceIndex); closeMenus(); }}
+                          className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white">{link.label}</a>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+                {[["Vision & Mission", "#vision"], ["Our Process", "#process"], ["Why PRG", "#why-prg"], ["Our Team", "#team"], ["Contact Options", "#contact"]].map(([label, href]) => (
+                  <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-white/10 px-4 py-3 font-extrabold text-white hover:bg-white/10">{label}</a>
+                ))}
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <a href="#demand" onClick={closeMenus} className="btn-gold w-full">Hire Workforce</a>
+                  <a href="#candidates" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Register Candidate</a>
+                </div>
+                {demoMode && onOpenDemo
+                  ? <button onClick={onOpenDemo} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Open Staff Demo</button>
+                  : <button onClick={openLogin} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Staff Login</button>}
+              </div>
+            </nav>
+          )}
+        </div>
       </header>
 
       <main>
-        {/* Hero */}
+        {/* Hero: clear employer and candidate paths */}
         <section className="relative overflow-hidden bg-brand-950 text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(20,184,166,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(201,162,39,0.28),transparent_30%),linear-gradient(135deg,#061a30_0%,#0b2a4a_52%,#064e4a_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(135deg,#07182E_0%,#0B2440_52%,#0B2440_100%)]" />
           <GlobalWallpaper />
-          <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:px-8 lg:py-24">
-            <div>
-              <p className="inline-flex rounded-full border border-teal-300/40 bg-teal-400/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-100">
-                Pakistan → International Employers
-              </p>
-              <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                Hire dependable manpower from Pakistan, <span className="text-teal-300">without the confusion.</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-                Prime Recruitment Group (PRG) gives companies a professional, transparent route from manpower demand to worker deployment — with structured screening, employer interviews, and clear medical, visa and travel tracking.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#demand" className="btn-gold px-7 text-base">Submit Manpower Demand →</a>
-                <a href="#process" className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/35 bg-white/5 px-7 text-base font-bold text-white backdrop-blur hover:bg-white/15">See How It Works</a>
+          <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+              <div>
+                <p className="inline-flex rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#EFE7D8]">
+                  Pakistan → International Employers
+                </p>
+                <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+                  Hire dependable manpower from Pakistan, <span className="text-goldlight">without the confusion.</span>
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
+                  Prime Recruitment Group (PRG) gives companies a professional, transparent route from manpower demand to worker deployment — and gives candidates a clear, safer way to register their trade and experience.
+                </p>
+                <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                  <a href="#demand" className="group rounded-3xl border border-gold/60 bg-gradient-to-br from-goldlight via-gold to-golddark p-5 text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:brightness-110">
+                    <span className="text-xs font-black uppercase tracking-[0.18em]">For Employers</span>
+                    <span className="mt-2 block text-xl font-black">Hire Workforce →</span>
+                    <span className="mt-1 block text-sm font-semibold leading-6 text-brand-900/80">Submit trade, quantity, salary and terms for review.</span>
+                  </a>
+                  <a href="#candidates" className="group rounded-3xl border border-white/25 bg-white/[0.08] p-5 text-white shadow-premium backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/[0.14]">
+                    <span className="text-xs font-black uppercase tracking-[0.18em] text-goldlight">For Candidates</span>
+                    <span className="mt-2 block text-xl font-black">Register Your Trade →</span>
+                    <span className="mt-1 block text-sm font-semibold leading-6 text-slate-200">Share your experience, preferred country and passport status.</span>
+                  </a>
+                </div>
               </div>
-              <div className="mt-10 grid gap-3 sm:grid-cols-2">
-                {["End-to-end recruitment process", "AI-assisted candidate matching", "Transparent document & visa tracking", "Secure employer coordination"].map((item) => (
-                  <div key={item} className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.07] p-4 backdrop-blur">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-400 text-sm font-black text-brand-950">✓</span>
-                    <span className="font-semibold text-slate-100">{item}</span>
+
+              <aside className="relative self-center rounded-[2rem] border border-white/15 bg-white/[0.08] p-5 shadow-premium backdrop-blur-xl sm:p-7" aria-label="Recruitment journey summary">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Employer Journey</p>
+                    <h2 className="mt-2 text-2xl font-black">Demand to deployment</h2>
                   </div>
-                ))}
-              </div>
+                  <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-[#EFE7D8] ring-1 ring-gold/40">6 clear stages</span>
+                </div>
+                <ol className="mt-6 space-y-3">
+                  {PROCESS.map(([title], i) => (
+                    <li key={title} className="flex items-center gap-3 rounded-2xl bg-brand-950/45 p-3 ring-1 ring-white/10">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-goldlight to-golddark font-black text-white">{i + 1}</span>
+                      <span className="font-bold text-slate-50">{title}</span>
+                      {i < PROCESS.length - 1 && <span className="ml-auto text-goldlight">↓</span>}
+                    </li>
+                  ))}
+                </ol>
+                <a href="#demand" className="btn-primary mt-6 w-full bg-gold text-base hover:bg-gold">Start With Your Demand</a>
+                <p className="mt-3 text-center text-xs leading-5 text-slate-300">Tell us the trade, quantity and terms. PRG will review the requirement and coordinate the next step.</p>
+              </aside>
             </div>
 
-            <aside className="relative self-center rounded-[2rem] border border-white/15 bg-white/[0.08] p-5 shadow-premium backdrop-blur-xl sm:p-7" aria-label="Recruitment journey summary">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">Employer Journey</p>
-                  <h2 className="mt-2 text-2xl font-black">Demand to deployment</h2>
+            <div className="mt-12 grid gap-3 border-t border-white/15 pt-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="PRG process trust points">
+              {["End-to-end demand-to-deployment process", "AI-assisted candidate matching", "Document, medical & visa tracking", "Secure staff-only coordination portal"].map((item) => (
+                <div key={item} className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.07] p-4 backdrop-blur">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-black text-brand-950">✓</span>
+                  <span className="font-semibold leading-6 text-slate-100">{item}</span>
                 </div>
-                <span className="rounded-full bg-teal-400/15 px-3 py-1 text-xs font-bold text-teal-100 ring-1 ring-teal-300/30">6 clear stages</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Employer services tabs */}
+        <section id="services" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="eyebrow">Employer Services</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Recruitment support built around your job order.</h2>
+            </div>
+            <p className="leading-7 text-slate-600">Choose a service to see how PRG coordinates each stage. The goal is simple: suitable candidates, employer-led selection, and visible progress until deployment.</p>
+          </div>
+
+          <div className="mt-9 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
+            <div className="flex gap-2 overflow-x-auto border-b border-slate-200 bg-slate-50 p-3" role="tablist" aria-label="Employer services">
+              {SERVICES.map((service, i) => (
+                <button key={service.id} type="button" role="tab" aria-selected={activeService === i}
+                  onClick={() => setActiveService(i)}
+                  className={`min-h-[48px] shrink-0 rounded-2xl px-4 py-3 text-left text-sm font-extrabold transition ${activeService === i ? "bg-brand-950 text-white shadow-md" : "bg-white text-brand-900 ring-1 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
+                  <span aria-hidden="true">{service.icon}</span> {service.title}
+                </button>
+              ))}
+            </div>
+            <div className="grid lg:grid-cols-[1.15fr_0.85fr]" role="tabpanel">
+              <div className="p-7 sm:p-10">
+                <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-900 to-golddark text-3xl shadow-md" aria-hidden="true">{SERVICES[activeService].icon}</span>
+                <h3 className="mt-6 text-3xl font-black tracking-tight text-brand-950">{SERVICES[activeService].title}</h3>
+                <p className="mt-3 text-lg font-bold leading-8 text-golddark">{SERVICES[activeService].summary}</p>
+                <p className="mt-4 leading-8 text-slate-600">{SERVICES[activeService].detail}</p>
+                <a href="#demand" className="btn-gold mt-7 px-7">Submit Manpower Demand →</a>
               </div>
-              <ol className="mt-6 space-y-3">
-                {PROCESS.map(([title], i) => (
-                  <li key={title} className="flex items-center gap-3 rounded-2xl bg-brand-950/45 p-3 ring-1 ring-white/10">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-teal-700 font-black text-white">{i + 1}</span>
-                    <span className="font-bold text-slate-50">{title}</span>
-                    {i < PROCESS.length - 1 && <span className="ml-auto text-teal-300">↓</span>}
-                  </li>
-                ))}
-              </ol>
-              <a href="#demand" className="btn-primary mt-6 w-full bg-teal-500 text-base hover:bg-teal-400">Start With Your Demand</a>
-              <p className="mt-3 text-center text-xs leading-5 text-slate-300">Tell us the trade, quantity and terms. PRG will review the requirement and coordinate the next step.</p>
-            </aside>
+              <div className="relative overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(176,141,87,.32),transparent_34%),radial-gradient(circle_at_10%_95%,rgba(176,141,87,.38),transparent_36%)]" />
+                <div className="relative">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">What PRG coordinates</p>
+                  <ul className="mt-6 space-y-4">
+                    {SERVICES[activeService].checklist.map((item) => (
+                      <li key={item} className="flex gap-3 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold font-black text-brand-950">✓</span>
+                        <span className="font-semibold leading-6">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 text-sm leading-6 text-slate-300">Final candidate selection always remains with the employer.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Sectors */}
-        <section id="sectors" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="max-w-3xl">
-            <p className="eyebrow">Workforce Sectors</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Manpower for the industries that build, produce and serve.</h2>
-            <p className="mt-4 leading-7 text-slate-600">Share your job order and required skills. Candidates are screened and shortlisted against your actual vacancy — not sent at random.</p>
-          </div>
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {SECTORS.map((sector) => (
-              <article key={sector.title} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-teal-300 hover:shadow-premium">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-900 to-teal-700 text-2xl shadow-md">{sector.icon}</div>
-                <h3 className="mt-5 text-xl font-black text-brand-950">{sector.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{sector.text}</p>
-                <a href="#demand" className="mt-5 inline-flex font-extrabold text-teal-700 group-hover:text-teal-900">Request this workforce →</a>
-              </article>
-            ))}
+        <section id="sectors" className="scroll-mt-32 bg-mist py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Workforce Sectors</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Manpower for the industries that build, produce and serve.</h2>
+              <p className="mt-4 leading-7 text-slate-600">Share your job order and required skills. Candidates are screened and shortlisted against your actual vacancy — not sent at random.</p>
+            </div>
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {SECTORS.map((sector) => (
+                <article key={sector.title} className="group flex flex-col rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-card transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white hover:shadow-premium">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-900 to-golddark text-2xl shadow-md">{sector.icon}</div>
+                  <h3 className="mt-5 text-xl font-black text-brand-950">{sector.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{sector.text}</p>
+                  <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Typical roles</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {sector.roles.map((role) => <li key={role} className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-900 ring-1 ring-slate-200">{role}</li>)}
+                  </ul>
+                  <div className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">
+                    <strong>Screening focus:</strong> {sector.focus}
+                  </div>
+                  <a href="#demand" className="mt-auto inline-flex pt-6 font-extrabold text-golddark group-hover:text-golddark">Request this workforce →</a>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Markets */}
-        <section id="markets" className="scroll-mt-24 bg-white py-16 lg:py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        {/* Countries / markets */}
+        <section id="countries" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
-              <p className="eyebrow">International Markets</p>
+              <p className="eyebrow">Countries & Markets</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Focused on employers across key overseas markets.</h2>
-              <p className="mt-4 leading-7 text-slate-600">PRG supports manpower demand for Saudi Arabia, Bulgaria, Serbia, Turkey and other international markets, with a process designed for cross-border coordination.</p>
-              <a href="#demand" className="btn-navy mt-7">Discuss Your Requirement</a>
             </div>
-            <div className="relative overflow-hidden rounded-[2rem] bg-brand-950 p-6 text-white shadow-premium sm:p-8">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-teal-300/25" />
-              <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full border border-gold/30" />
-              <p className="relative text-xs font-extrabold uppercase tracking-[0.22em] text-gold">Employer Markets</p>
-              <div className="relative mt-6 flex flex-wrap gap-3">
-                {MARKETS.map((market) => (
-                  <span key={market} className="rounded-full border border-white/20 bg-white/10 px-4 py-2.5 font-bold text-white backdrop-blur">● {market}</span>
-                ))}
+            <p className="leading-7 text-slate-600">PRG reviews each manpower requirement against the destination country, trade, salary and terms in the job order. No requirement is treated as a generic request.</p>
+          </div>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
+            {MARKETS.map((market, i) => (
+              <article key={market.name} className={`relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 transition hover:-translate-y-1 hover:shadow-premium ${i === MARKETS.length - 1 ? "bg-gradient-to-br from-brand-900 to-brand-950 text-white ring-gold/40 sm:col-span-2 xl:col-span-1" : "bg-white ring-slate-200"}`}>
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-black ${i === MARKETS.length - 1 ? "bg-white/12 text-goldlight ring-1 ring-white/20" : "bg-brand-950 text-goldlight"}`} aria-hidden="true">◎</span>
+                <p className={`mt-5 text-xs font-extrabold uppercase tracking-[0.16em] ${i === MARKETS.length - 1 ? "text-goldlight" : "text-golddark"}`}>{market.region}</p>
+                <h3 className={`mt-2 text-xl font-black ${i === MARKETS.length - 1 ? "text-white" : "text-brand-950"}`}>{market.name}</h3>
+                <p className={`mt-3 text-sm leading-6 ${i === MARKETS.length - 1 ? "text-slate-200" : "text-slate-600"}`}>{market.text}</p>
+                <a href="#demand" className={`mt-5 inline-flex font-extrabold ${i === MARKETS.length - 1 ? "text-goldlight hover:text-white" : "text-golddark hover:text-golddark"}`}>Submit demand →</a>
+              </article>
+            ))}
+          </div>
+          <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-9">
+            <GlobalWallpaper subtle />
+            <div className="relative grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">One requirement. One coordinated pipeline.</p>
+                <h3 className="mt-3 text-2xl font-black sm:text-3xl">Demand, shortlisting, interviews, medical, visa, protector, ticketing and deployment stay connected.</h3>
               </div>
-              <div className="relative mt-8 rounded-2xl bg-white/[0.08] p-5 ring-1 ring-white/12">
-                <h3 className="font-black">One requirement. One coordinated pipeline.</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">Demand, shortlisting, interviews, medical, visa, protector, ticketing and deployment stay connected in a single workflow.</p>
-              </div>
+              <a href="#demand" className="btn-gold justify-self-start px-7 lg:justify-self-end">Discuss Your Requirement →</a>
             </div>
           </div>
         </section>
 
         {/* Vision, mission and values */}
-        <section id="vision" className="relative scroll-mt-24 overflow-hidden bg-brand-950 py-16 text-white lg:py-20">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_8%,rgba(20,184,166,.38),transparent_34%),radial-gradient(circle_at_92%_92%,rgba(201,162,39,.28),transparent_32%),linear-gradient(135deg,#061a30,#0b2a4a_55%,#064e4a)]" />
+        <section id="vision" className="relative scroll-mt-32 overflow-hidden bg-brand-950 py-16 text-white lg:py-20">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_8%,rgba(176,141,87,.38),transparent_34%),radial-gradient(circle_at_92%_92%,rgba(176,141,87,.28),transparent_32%),linear-gradient(135deg,#07182E,#0B2440_55%,#0B2440)]" />
           <GlobalWallpaper subtle />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-4xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-gold">Our Vision</p>
+              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-goldlight">Our Vision</p>
               <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 A trusted bridge between international employers and Pakistan’s skilled workforce.
               </h2>
@@ -216,7 +486,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 <h3 className="mt-4 text-xl font-black">Our Mission</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-300">Connect employers with suitable skilled and general workers through a clear, technology-supported process from demand to deployment.</p>
               </article>
-              <article className="rounded-[2rem] border border-gold/30 bg-gradient-to-br from-gold/20 to-white/[0.07] p-7 shadow-premium backdrop-blur">
+              <article className="rounded-[2rem] border border-gold/50 bg-gradient-to-br from-gold/20 to-white/[0.07] p-7 shadow-premium backdrop-blur">
                 <span className="text-3xl" aria-hidden="true">🌍</span>
                 <h3 className="mt-4 text-xl font-black">Our Vision</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-200">Employers choose PRG with confidence, and workers begin overseas employment through a professional, transparent and well-coordinated journey.</p>
@@ -226,7 +496,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 <h3 className="mt-4 text-xl font-black">Our Values</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {["Trust", "Transparency", "Professionalism", "Worker Welfare", "Long-Term Partnerships"].map((value) => (
-                    <li key={value} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold text-teal-50 ring-1 ring-white/15">{value}</li>
+                    <li key={value} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold text-[#FBF8F1] ring-1 ring-white/15">{value}</li>
                   ))}
                 </ul>
               </article>
@@ -235,7 +505,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         </section>
 
         {/* Process */}
-        <section id="process" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <section id="process" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <p className="eyebrow">Simple, Professional Process</p>
             <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">You approve the workers. PRG coordinates the journey.</h2>
@@ -245,7 +515,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             {PROCESS.map(([title, text], i) => (
               <article key={title} className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
                 <span className="absolute -right-2 -top-5 text-7xl font-black text-slate-100">{i + 1}</span>
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-700 font-black text-white shadow-md">{i + 1}</span>
+                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-900 font-black text-white shadow-md">{i + 1}</span>
                 <h3 className="relative mt-5 text-lg font-black text-brand-950">{title}</h3>
                 <p className="relative mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </article>
@@ -254,27 +524,27 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         </section>
 
         {/* Why PRG */}
-        <section id="why-prg" className="scroll-mt-24 bg-gradient-to-br from-brand-950 via-brand-900 to-teal-950 py-16 text-white lg:py-20">
+        <section id="why-prg" className="scroll-mt-32 bg-mist py-16 text-charcoal lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">Why Companies Choose PRG</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Professional coordination, visible progress, confident decisions.</h2>
-              <p className="mt-4 leading-7 text-slate-300">PRG combines structured recruitment operations with AI-assisted matching and secure tracking, so employers can focus on selecting the right people.</p>
+              <p className="eyebrow">Why Companies Choose PRG</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Professional coordination, visible progress, confident decisions.</h2>
+              <p className="mt-4 leading-7 text-slate-600">PRG combines structured recruitment operations with AI-assisted matching and secure tracking, so employers can focus on selecting the right people.</p>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {WHY.map(([title, text]) => (
-                <article key={title} className="rounded-3xl border border-white/12 bg-white/[0.07] p-6 backdrop-blur transition hover:bg-white/[0.11]">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-black text-brand-950">✓</span>
-                  <h3 className="mt-4 text-lg font-black">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{text}</p>
+                <article key={title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-gold/50 hover:shadow-premium">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-goldlight to-golddark font-black text-brand-950">✓</span>
+                  <h3 className="mt-4 text-lg font-black text-brand-950">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Our Team */}
-        <section id="team" className="scroll-mt-24 bg-white py-16 lg:py-20">
+        {/* Our Team — no photos yet, per owner instruction */}
+        <section id="team" className="scroll-mt-32 bg-white py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <p className="eyebrow">Our Team</p>
@@ -289,7 +559,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" />
               ) : (
                 <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:aspect-[21/9]">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(20,184,166,.45),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(201,162,39,.35),transparent_34%),linear-gradient(135deg,#061a30,#0b2a4a_58%,#064e4a)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(176,141,87,.45),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(176,141,87,.35),transparent_34%),linear-gradient(135deg,#07182E,#0B2440_58%,#0B2440)]" />
                   <GlobalWallpaper subtle />
                   <div className="relative px-6 text-center text-white">
                     <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 text-3xl ring-1 ring-white/25 backdrop-blur" aria-hidden="true">👥</span>
@@ -299,7 +569,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 </div>
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 to-transparent p-6 pt-16 text-white">
-                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">Prime Recruitment Group</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Prime Recruitment Group</p>
                 <p className="mt-1 font-bold">Professional people. Clear process. Dependable coordination.</p>
               </div>
             </div>
@@ -313,7 +583,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                       className="aspect-[4/5] w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]" />
                     <div className="p-5">
                       <h3 className="text-lg font-black text-brand-950">{member.name}</h3>
-                      <p className="mt-1 text-sm font-extrabold uppercase tracking-wide text-teal-700">{member.designation}</p>
+                      <p className="mt-1 text-sm font-extrabold uppercase tracking-wide text-golddark">{member.designation}</p>
                       {member.role && <p className="mt-2 text-sm leading-6 text-slate-600">{member.role}</p>}
                     </div>
                   </article>
@@ -323,26 +593,132 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           </div>
         </section>
 
-        {/* Demand form */}
-        <section id="demand" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="relative overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(20,184,166,.4),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(201,162,39,.3),transparent_34%)]" />
+        {/* Candidate registration */}
+        <section id="candidates" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-950 to-brand-900 p-7 text-white sm:p-10">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_8%,rgba(214,178,94,.38),transparent_36%),radial-gradient(circle_at_92%_92%,rgba(176,141,87,.28),transparent_34%)]" />
               <GlobalWallpaper subtle />
               <div className="relative">
-                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">For Employers</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Candidates</p>
+                <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Register your trade for overseas opportunities.</h2>
+                <p className="mt-4 leading-7 text-slate-300">Tell PRG your trade, experience, preferred country and passport status. Suitable candidates can be considered when a matching employer demand is reviewed.</p>
+
+                <ol className="mt-8 space-y-4">
+                  {[
+                    ["Register your profile", "Share correct contact details, trade and experience."],
+                    ["Screening", "PRG reviews job fit and document readiness."],
+                    ["Employer interview", "Shortlisted candidates meet the employer for selection."],
+                    ["Medical to deployment", "Selected candidates receive stage-by-stage coordination."],
+                  ].map(([title, text], i) => (
+                    <li key={title} className="flex gap-4 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold font-black text-brand-950">{i + 1}</span>
+                      <span><strong className="block">{title}</strong><span className="mt-1 block text-sm leading-6 text-slate-300">{text}</span></span>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="mt-8 rounded-3xl border border-gold/50 bg-white/[0.08] p-5" role="note" aria-label="Candidate safety notice">
+                  <h3 className="flex items-center gap-2 font-black text-goldlight"><span aria-hidden="true">🛡️</span> Candidate safety notice</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-100">
+                    Apply only through official PRG channels. Before paying anyone or sharing original documents, verify the job details, employer, country, salary and contract terms through an official channel. Never share OTP codes.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <CandidateForm sb={sb} demoMode={demoMode} />
+          </div>
+        </section>
+
+        {/* Resources / insights */}
+        <section id="resources" className="scroll-mt-32 bg-mist py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+              <div>
+                <p className="eyebrow">Resources & Insights</p>
+                <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Practical guidance before you hire or apply.</h2>
+              </div>
+              <p className="leading-7 text-slate-600">Original PRG checklists for employers and candidates. Open any guide to see the key points; final job terms always depend on the confirmed employer demand and official process.</p>
+            </div>
+            <div className="mt-9 grid gap-5 md:grid-cols-2">
+              {RESOURCES.map((resource) => (
+                <details key={resource.title} className="group rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-card transition open:border-gold/60 open:bg-white open:shadow-premium">
+                  <summary className="cursor-pointer list-none">
+                    <span className="flex items-start justify-between gap-4">
+                      <span>
+                        <span className="inline-flex rounded-full bg-[#FBF8F1] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-golddark ring-1 ring-gold/25">{resource.audience}</span>
+                        <span className="mt-4 block text-xl font-black leading-snug text-brand-950">{resource.title}</span>
+                        <span className="mt-2 block text-sm leading-6 text-slate-600">{resource.summary}</span>
+                      </span>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-950 text-2xl shadow-md" aria-hidden="true">{resource.icon}</span>
+                    </span>
+                    <span className="mt-5 inline-flex font-extrabold text-golddark group-open:hidden">Read guide ↓</span>
+                    <span className="mt-5 hidden font-extrabold text-golddark group-open:inline-flex">Close guide ↑</span>
+                  </summary>
+                  <ul className="mt-5 space-y-3 border-t border-slate-200 pt-5">
+                    {resource.points.map((point) => (
+                      <li key={point} className="flex gap-3 text-sm leading-6 text-slate-700">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-900 text-xs font-black text-white">✓</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact segmentation */}
+        <section id="contact" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">Choose Your Path</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Employers, candidates and staff — start in the right place.</h2>
+          </div>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <article className="rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium">
+              <span className="text-4xl" aria-hidden="true">🏢</span>
+              <h3 className="mt-5 text-2xl font-black">I am an Employer</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">Submit your company manpower demand with trade, quantity, salary and terms for PRG review.</p>
+              <a href="#demand" className="btn-gold mt-6 w-full">Hire Workforce →</a>
+            </article>
+            <article className="rounded-[2rem] bg-brand-900 p-7 text-white shadow-premium ring-1 ring-gold/50">
+              <span className="text-4xl" aria-hidden="true">👷</span>
+              <h3 className="mt-5 text-2xl font-black">I am a Candidate</h3>
+              <p className="mt-3 text-sm leading-7 text-[#FBF8F1]">Register your trade, experience, preferred country and passport status for suitable opportunities.</p>
+              <a href="#candidates" className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-950 shadow-sm hover:bg-[#FBF8F1]">Candidate Registration →</a>
+            </article>
+            <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-card">
+              <span className="text-4xl" aria-hidden="true">🔐</span>
+              <h3 className="mt-5 text-2xl font-black text-brand-950">PRG Staff</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">Authorized team members can securely access employers, candidates, pipeline, documents and reports.</p>
+              {demoMode && onOpenDemo
+                ? <button onClick={onOpenDemo} className="btn-navy mt-6 w-full">Open Staff Demo →</button>
+                : <button onClick={openLogin} className="btn-navy mt-6 w-full">Staff Login →</button>}
+            </article>
+          </div>
+        </section>
+
+        {/* Employer demand form */}
+        <section id="demand" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+          <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="relative overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(176,141,87,.4),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(176,141,87,.3),transparent_34%)]" />
+              <GlobalWallpaper subtle />
+              <div className="relative">
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Employers</p>
                 <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Submit your manpower demand with confidence.</h2>
                 <p className="mt-4 leading-7 text-slate-300">Complete the short form with your company, trade, worker quantity and offered terms. PRG will review the requirement and coordinate the next step.</p>
                 <ul className="mt-8 space-y-4 text-sm">
                   {["No complicated first step — just your requirement", "Screening and shortlisting against your job order", "Employer interview before final selection", "Clear tracking through medical, visa and deployment"].map((item) => (
-                    <li key={item} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-400 font-black text-brand-950">✓</span><span className="leading-6 text-slate-100">{item}</span></li>
+                    <li key={item} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold font-black text-brand-950">✓</span><span className="leading-6 text-slate-100">{item}</span></li>
                   ))}
                 </ul>
                 <div className="mt-10 border-t border-white/15 pt-6">
                   <p className="text-sm text-slate-300">Already working with PRG?</p>
                   {demoMode && onOpenDemo
-                    ? <button onClick={onOpenDemo} className="mt-2 font-extrabold text-gold hover:text-white">Open Staff Demo →</button>
-                    : <button onClick={openLogin} className="mt-2 font-extrabold text-gold hover:text-white">Staff Login →</button>}
+                    ? <button onClick={onOpenDemo} className="mt-2 font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
+                    : <button onClick={openLogin} className="mt-2 font-extrabold text-goldlight hover:text-white">Staff Login →</button>}
                 </div>
               </div>
             </div>
@@ -352,30 +728,72 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
       </main>
 
       <footer className="bg-brand-950 text-slate-300">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:px-8">
           <div>
             <Logo light />
-            <p className="mt-5 max-w-sm text-sm leading-6">Overseas manpower recruitment from Pakistan with a transparent process from demand to deployment.</p>
-          </div>
-          <div>
-            <h3 className="font-black text-white">Sectors</h3>
-            <ul className="mt-4 space-y-2 text-sm">
-              {SECTORS.map((s) => <li key={s.title}>{s.title}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-black text-white">Markets & Access</h3>
-            <p className="mt-4 text-sm leading-6">{MARKETS.join(" • ")}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#demand" className="btn-gold">Submit Demand</a>
-              {demoMode && onOpenDemo
-                ? <button onClick={onOpenDemo} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">Staff Demo</button>
-                : <button onClick={openLogin} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">Staff Login</button>}
+            <p className="mt-5 max-w-sm text-sm leading-7">Overseas manpower recruitment from Pakistan with a transparent process from demand to deployment.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#demand" className="btn-gold">Hire Workforce</a>
+              <a href="#candidates" className="inline-flex min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Candidate Registration</a>
             </div>
           </div>
+          <nav aria-label="Footer services">
+            <h3 className="font-black text-white">Services</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {SERVICES.map((service, i) => (
+                <li key={service.id}><a href="#services" onClick={() => setActiveService(i)} className="hover:text-goldlight">{service.title}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Footer sectors and countries">
+            <h3 className="font-black text-white">Sectors</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {SECTORS.map((sector) => <li key={sector.title}><a href="#sectors" className="hover:text-goldlight">{sector.title}</a></li>)}
+            </ul>
+            <h3 className="mt-7 font-black text-white">Countries</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {MARKETS.map((market) => <li key={market.name}><a href="#countries" className="hover:text-goldlight">{market.name}</a></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="Footer resources">
+            <h3 className="font-black text-white">Resources</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><a href="#resources" className="hover:text-goldlight">Employer demand checklist</a></li>
+              <li><a href="#resources" className="hover:text-goldlight">Candidate document checklist</a></li>
+              <li><a href="#resources" className="hover:text-goldlight">Interview preparation</a></li>
+              <li><a href="#resources" className="hover:text-goldlight">Avoid recruitment scams</a></li>
+              <li><a href="#process" className="hover:text-goldlight">Recruitment process</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Footer company and staff">
+            <h3 className="font-black text-white">Company</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><a href="#vision" className="hover:text-goldlight">Vision, Mission & Values</a></li>
+              <li><a href="#why-prg" className="hover:text-goldlight">Why PRG</a></li>
+              <li><a href="#team" className="hover:text-goldlight">Our Team</a></li>
+              <li><a href="#contact" className="hover:text-goldlight">Choose Your Path</a></li>
+            </ul>
+            <h3 className="mt-7 font-black text-white">Staff</h3>
+            <div className="mt-4">
+              {demoMode && onOpenDemo
+                ? <button onClick={onOpenDemo} className="font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
+                : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">Staff Login →</button>}
+            </div>
+          </nav>
         </div>
-        <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-400">© Prime Recruitment Group (PRG). Employer and candidate information is handled securely.</div>
+        <div className="border-t border-white/10 px-4 py-5 text-center text-xs leading-5 text-slate-400">
+          © Prime Recruitment Group (PRG). Employer and candidate information is handled securely. Verify job details through official PRG channels.
+        </div>
       </footer>
+
+      {!loginOpen && (
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-brand-950/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(6,26,48,0.28)] backdrop-blur lg:hidden" aria-label="Quick actions">
+          <div className="mx-auto grid max-w-xl grid-cols-2 gap-2">
+            <a href="#demand" className="btn-gold w-full px-3">Hire Workforce</a>
+            <a href="#candidates" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-900 px-3 py-2.5 text-center text-sm font-extrabold text-white shadow-sm hover:bg-gold">Register as Candidate</a>
+          </div>
+        </nav>
+      )}
 
       {loginOpen && <StaffLogin sb={sb} close={() => setLoginOpen(false)} />}
     </div>
@@ -394,12 +812,12 @@ function GlobalWallpaper({ subtle = false }: { subtle?: boolean }) {
       viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="prgArc" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2dd4bf" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#2dd4bf" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#c9a227" stopOpacity="0" />
+          <stop offset="0" stopColor="#D6B25E" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#D6B25E" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#B08D57" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="prgSkyline" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0b2a4a" stopOpacity="0.35" />
+          <stop offset="0" stopColor="#0B2440" stopOpacity="0.35" />
           <stop offset="1" stopColor="#020b18" stopOpacity="0.92" />
         </linearGradient>
       </defs>
@@ -408,16 +826,15 @@ function GlobalWallpaper({ subtle = false }: { subtle?: boolean }) {
         <path d="M-40 360 C300 170 560 430 860 240 S1240 190 1480 330" strokeDasharray="2 12" opacity="0.7" />
         <path d="M180 120 C470 300 760 40 1080 210 S1340 300 1460 240" opacity="0.45" />
       </g>
-      <g fill="#99f6e4">
+      <g fill="#E8DCC3">
         {dots.map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={i % 4 === 0 ? 4 : 2.4} opacity={i % 3 === 0 ? 0.85 : 0.45} />)}
       </g>
-      <g fill="#c9a227">
+      <g fill="#B08D57">
         <circle cx="720" cy="190" r="7" opacity="0.95" />
-        <circle cx="720" cy="190" r="18" fill="none" stroke="#c9a227" strokeOpacity="0.45" strokeWidth="2" />
+        <circle cx="720" cy="190" r="18" fill="none" stroke="#B08D57" strokeOpacity="0.45" strokeWidth="2" />
         <circle cx="1080" cy="210" r="5" opacity="0.9" />
         <circle cx="310" cy="105" r="5" opacity="0.9" />
       </g>
-      {/* Construction skyline + crane silhouettes along the bottom edge */}
       <g fill="url(#prgSkyline)">
         <path d="M0 760 V650 H90 V590 H155 V670 H235 V545 H320 V635 H405 V575 H470 V680 H560 V520 H650 V645 H735 V585 H820 V675 H905 V555 H990 V640 H1075 V600 H1150 V690 H1240 V565 H1325 V650 H1440 V760 Z" />
       </g>
@@ -425,12 +842,145 @@ function GlobalWallpaper({ subtle = false }: { subtle?: boolean }) {
         <path d="M585 520 V390 M470 405 H760 M585 390 L700 405 M700 405 V455" fill="none" />
         <path d="M1175 600 V475 M1080 488 H1305 M1175 475 L1265 488 M1265 488 V530" fill="none" />
       </g>
-      <g fill="#facc15" opacity="0.55">
+      <g fill="#C7D2DE" opacity="0.55">
         {Array.from({ length: 42 }).map((_, i) => (
           <rect key={i} x={45 + (i * 67) % 1360} y={585 + (i * 29) % 105} width="7" height="10" rx="1" />
         ))}
       </g>
     </svg>
+  );
+}
+
+function CandidateForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
+  const [form, setForm] = useState({
+    fullName: "", phone: "", email: "", trade: "", experienceYears: "",
+    preferredCountry: "", passportStatus: "", message: "", companyWebsite: "",
+  });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const set = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  const submit = async (e: any) => {
+    e.preventDefault();
+    setError(""); setSuccess("");
+    if (!form.fullName.trim() || !form.phone.trim() || !form.trade || !form.preferredCountry || !form.passportStatus) {
+      setError("Please complete all required fields marked with *.");
+      return;
+    }
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError("Please enter a valid email address, or leave the email field empty.");
+      return;
+    }
+    const experienceYears = form.experienceYears === "" ? null : Number(form.experienceYears);
+    if (experienceYears !== null && (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 60)) {
+      setError("Experience must be a whole number between 0 and 60 years.");
+      return;
+    }
+    if (form.phone.replace(/\D/g, "").length < 7) {
+      setError("Please enter a valid phone / WhatsApp number.");
+      return;
+    }
+    // Honeypot: real candidates never see or fill this field.
+    if (form.companyWebsite.trim()) {
+      setSuccess("Thank you. Your candidate registration has been received for review.");
+      return;
+    }
+    if (demoMode || !sb) {
+      setSuccess("Demo mode: your candidate registration is valid, but it was not sent because this preview is not connected to the live database.");
+      return;
+    }
+    setBusy(true);
+    const { error: insertError } = await sb.from("candidate_inquiries").insert({
+      full_name: form.fullName.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim() || null,
+      trade: form.trade,
+      experience_years: experienceYears,
+      preferred_country: form.preferredCountry,
+      passport_status: form.passportStatus,
+      message: form.message.trim() || null,
+      status: "New",
+      source: "website",
+    });
+    setBusy(false);
+    if (insertError) {
+      setError("We could not submit your registration just now. The form may still be activating — please try again shortly.");
+      return;
+    }
+    setSuccess("Thank you. Your candidate registration has been received. PRG will review your trade and contact you if a suitable opportunity matches.");
+    setForm({ fullName: "", phone: "", email: "", trade: "", experienceYears: "", preferredCountry: "", passportStatus: "", message: "", companyWebsite: "" });
+  };
+
+  return (
+    <form onSubmit={submit} className="p-6 sm:p-10" noValidate>
+      <p className="eyebrow">Candidate Registration</p>
+      <h3 className="mt-2 text-2xl font-black text-brand-950">Tell PRG about your trade</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Fields marked * are required. Use your correct phone / WhatsApp number so PRG can contact you about suitable opportunities.</p>
+
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="candidateFullName">Full Name *</label>
+          <input id="candidateFullName" required value={form.fullName} onChange={(e) => set("fullName", e.target.value)} placeholder="Your full name" autoComplete="name" />
+        </div>
+        <div>
+          <label htmlFor="candidatePhone">Phone / WhatsApp *</label>
+          <input id="candidatePhone" type="tel" required value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="e.g. 03xx xxxxxxx" autoComplete="tel" />
+        </div>
+        <div>
+          <label htmlFor="candidateEmail">Email (optional)</label>
+          <input id="candidateEmail" type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@example.com" autoComplete="email" />
+        </div>
+        <div>
+          <label htmlFor="candidateTrade">Trade / Category *</label>
+          <select id="candidateTrade" required value={form.trade} onChange={(e) => set("trade", e.target.value)}>
+            <option value="">— Select trade —</option>
+            {TRADES.map((t) => <option key={t}>{t}</option>)}
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="candidateExperience">Experience (years)</label>
+          <input id="candidateExperience" type="number" min="0" max="60" step="1" value={form.experienceYears} onChange={(e) => set("experienceYears", e.target.value)} placeholder="e.g. 5" inputMode="numeric" />
+        </div>
+        <div>
+          <label htmlFor="candidateCountry">Preferred Country *</label>
+          <select id="candidateCountry" required value={form.preferredCountry} onChange={(e) => set("preferredCountry", e.target.value)}>
+            <option value="">— Select country —</option>
+            {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+            <option>Open to suitable country</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="candidatePassport">Passport Status *</label>
+          <select id="candidatePassport" required value={form.passportStatus} onChange={(e) => set("passportStatus", e.target.value)}>
+            <option value="">— Select passport status —</option>
+            <option>Valid passport</option>
+            <option>Passport in process</option>
+            <option>No passport yet</option>
+            <option>Passport renewal required</option>
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="candidateMessage">Message</label>
+          <textarea id="candidateMessage" rows={4} value={form.message} onChange={(e) => set("message", e.target.value)}
+            placeholder="Skills, previous work, certificates, languages, or anything PRG should know…" />
+        </div>
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="candidateCompanyWebsite">Company website</label>
+          <input id="candidateCompanyWebsite" tabIndex={-1} autoComplete="off" value={form.companyWebsite} onChange={(e) => set("companyWebsite", e.target.value)} />
+        </div>
+      </div>
+
+      {error && <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
+      {success && <div role="status" className="mt-6 rounded-2xl border border-gold/40 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">{success}</div>}
+
+      <button disabled={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
+        {busy ? "Submitting registration…" : "Register as Candidate →"}
+      </button>
+      <p className="mt-4 text-xs leading-5 text-slate-500">Registration does not guarantee a job or selection. Suitable candidates are considered against confirmed employer demands and employer interviews.</p>
+    </form>
   );
 }
 
@@ -460,7 +1010,6 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       setError("Number of workers must be a whole number of at least 1.");
       return;
     }
-    // Honeypot: real employers never see or fill this field.
     if (form.websiteUrl.trim()) {
       setSuccess("Thank you. Your manpower demand has been received for review.");
       return;
@@ -545,15 +1094,14 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
           <textarea id="requirements" rows={5} value={form.requirements} onChange={(e) => set("requirements", e.target.value)}
             placeholder="Experience, skills, contract duration, accommodation, food, transport, joining timeline, or any other requirement…" />
         </div>
-        {/* Honeypot anti-spam field: hidden from people, tempting to bots. */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="websiteUrl">Website</label>
           <input id="websiteUrl" tabIndex={-1} autoComplete="off" value={form.websiteUrl} onChange={(e) => set("websiteUrl", e.target.value)} />
         </div>
       </div>
 
-      {error && <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">⚠️ {error}</div>}
-      {success && <div role="status" className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">✅ {success}</div>}
+      {error && <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
+      {success && <div role="status" className="mt-6 rounded-2xl border border-gold/40 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">{success}</div>}
 
       <button disabled={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
         {busy ? "Submitting demand…" : "Submit Manpower Demand →"}
@@ -586,7 +1134,7 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-brand-950/80 p-4 backdrop-blur-sm sm:items-center" onClick={close} role="dialog" aria-modal="true" aria-label="Staff login">
       <form onSubmit={submit} className="w-full max-w-md overflow-hidden rounded-[2rem] bg-white shadow-premium" onClick={(e) => e.stopPropagation()}>
         <div className="relative overflow-hidden bg-brand-950 p-7 text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(20,184,166,.45),transparent_38%),radial-gradient(circle_at_95%_100%,rgba(201,162,39,.35),transparent_36%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(176,141,87,.45),transparent_38%),radial-gradient(circle_at_95%_100%,rgba(176,141,87,.35),transparent_36%)]" />
           <GlobalWallpaper subtle />
           <button type="button" onClick={close} aria-label="Close staff login" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white hover:bg-white/20">×</button>
           <div className="relative">
@@ -608,11 +1156,11 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
                 autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Your password" />
             </div>
           </div>
-          {msg && <div role="alert" className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{msg}</div>}
+          {msg && <div role="alert" className="mt-5 rounded-2xl border border-slate-200 bg-mist p-4 text-sm font-semibold text-brand-950">{msg}</div>}
           <button disabled={busy} className="btn-primary mt-6 w-full text-base">
             {busy ? "Please wait…" : mode === "in" ? "Sign in securely →" : "Create account →"}
           </button>
-          <button type="button" className="mt-4 w-full text-sm font-extrabold text-teal-800 hover:text-brand-900"
+          <button type="button" className="mt-4 w-full text-sm font-extrabold text-golddark hover:text-brand-900"
             onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
             {mode === "in" ? "No account yet? Create one" : "Already have an account? Sign in"}
           </button>
