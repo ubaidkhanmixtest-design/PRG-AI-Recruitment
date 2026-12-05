@@ -83,6 +83,32 @@ create table if not exists public.activity_logs (
   created_at timestamptz default now()
 );
 
+-- Public website manpower-demand inquiries. Anonymous visitors may INSERT a
+-- demand only; they cannot read, update, or delete inquiries. Signed-in PRG
+-- staff have full access so they can review and follow up.
+create table if not exists public.employer_inquiries (
+  id uuid primary key default gen_random_uuid(),
+  company_name text not null,
+  country text not null,
+  contact_person text not null,
+  email text not null,
+  phone text not null,
+  trade text not null,
+  workers int not null check (workers > 0),
+  salary_offered text,
+  requirements text,
+  status text not null default 'New',
+  source text not null default 'website',
+  created_at timestamptz default now()
+);
+alter table public.employer_inquiries enable row level security;
+drop policy if exists "anon can submit employer inquiry" on public.employer_inquiries;
+create policy "anon can submit employer inquiry"
+  on public.employer_inquiries for insert to anon with check (true);
+drop policy if exists "authenticated full access employer inquiries" on public.employer_inquiries;
+create policy "authenticated full access employer inquiries"
+  on public.employer_inquiries for all to authenticated using (true) with check (true);
+
 -- ===== Security: RLS on, authenticated staff only, no anonymous access =====
 -- Remove the old public policies on employers (anyone could view/add).
 drop policy if exists "Allow public employer insert" on public.employers;
@@ -108,4 +134,5 @@ begin
 end $$;
 
 -- Note: per-role policies (Admin/Recruiter/Accounts) are a later hardening
--- step; for now any signed-in staff user has full access, nobody anonymous.
+-- step; for now any signed-in staff user has full access. The only anonymous
+-- access is INSERT into employer_inquiries for the public demand form.

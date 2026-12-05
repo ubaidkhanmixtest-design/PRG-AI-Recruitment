@@ -1,0 +1,45 @@
+# Netlify deployment settings for Prime Recruitment Group (PRG).
+# Free-plan friendly. Environment variables (Supabase URL + anon/publishable
+# key) are set in the Netlify dashboard, never committed to this repo.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+# Security headers. No Content-Security-Policy is set here on purpose: a strict
+# CSP could break Supabase Auth/API calls from the browser. These headers are
+# safe for the static site + Supabase client.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Long-lived cache for hashed Next.js static assets.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Icons / manifest / SEO files: short cache so updates appear quickly.
+[[headers]]
+  for = "/icon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

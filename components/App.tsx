@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { DB, Rec, seed, uid, today, money, STAGES, COUNTRIES, TRADES, DOC_TYPES } from "@/lib/data";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { emptyDb, loadFromSupabase, syncToSupabase } from "@/lib/supabaseData";
+import PublicSite from "@/components/PublicSite";
 
 const NAV = [
   ["dashboard","🏠 Dashboard"],["employers","🏢 Employers"],["demands","📋 Demands / Job Orders"],
@@ -18,16 +19,20 @@ const badge = (s: string) => {
     Pending:"bg-amber-100 text-amber-700", Interview:"bg-blue-100 text-blue-700", Medical:"bg-purple-100 text-purple-700", Visa:"bg-indigo-100 text-indigo-700", Rejected:"bg-red-100 text-red-700", Closed:"bg-slate-200 text-slate-600", Failed:"bg-red-100 text-red-700" };
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${c[s] || "bg-slate-100 text-slate-700"}`}>{s || "—"}</span>;
 };
-const Card = ({ title, value, sub }: any) => (
-  <div className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
-    <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</div>
-    <div className="mt-1 text-3xl font-bold text-brand-900">{value}</div>
-    {sub && <div className="mt-1 text-sm text-slate-500">{sub}</div>}
+const Card = ({ title, value, sub, icon }: any) => (
+  <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-premium">
+    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-600 via-brand-500 to-gold" />
+    <div className="flex items-start justify-between gap-3">
+      <div className="text-xs font-extrabold uppercase tracking-wide text-slate-500">{title}</div>
+      {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-lg ring-1 ring-teal-100">{icon}</span>}
+    </div>
+    <div className="mt-1 text-3xl font-black tracking-tight text-brand-950">{value}</div>
+    {sub && <div className="mt-1 text-sm font-medium text-slate-500">{sub}</div>}
   </div>
 );
 const Bar = ({ label, value, max }: any) => (
   <div className="flex items-center gap-3 text-sm"><div className="w-28 shrink-0 text-slate-600">{label}</div>
-    <div className="h-3 flex-1 rounded bg-slate-100"><div className="h-3 rounded bg-brand-500" style={{ width: `${max ? Math.max(4, (value/max)*100) : 0}%` }} /></div>
+    <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><div className="h-3 rounded-full bg-gradient-to-r from-teal-600 to-brand-500 transition-all" style={{ width: `${max ? Math.max(4, (value/max)*100) : 0}%` }} /></div>
     <div className="w-8 text-right font-semibold">{value}</div></div>
 );
 
@@ -43,6 +48,8 @@ export default function App() {
   const [authReady, setAuthReady] = useState(!supabaseConfigured);
   const [loaded, setLoaded] = useState(false);
   const [syncError, setSyncError] = useState("");
+  const [showPublic, setShowPublic] = useState(false);
+  const [quickAdd, setQuickAdd] = useState<{ view: View; nonce: number } | null>(null);
   const lastSynced = useRef<DB | null>(null);
   const docIds = useRef<Map<string,string>>(new Map());
   const syncTimer = useRef<any>(null);
@@ -96,7 +103,9 @@ export default function App() {
   if (supabaseConfigured && !authReady)
     return <div className="flex min-h-screen items-center justify-center text-slate-500">Loading…</div>;
   if (supabaseConfigured && !session)
-    return <Login sb={sb} />;
+    return <PublicSite sb={sb} />;
+  if (!supabaseConfigured && showPublic)
+    return <PublicSite sb={null} demoMode onOpenDemo={() => setShowPublic(false)} />;
   if (supabaseConfigured && session && !loaded)
     return <div className="flex min-h-screen items-center justify-center text-slate-500">Loading your data from Supabase…</div>;
 
@@ -112,22 +121,29 @@ export default function App() {
     setDb(prev => log({ ...prev, [coll]: (prev[coll] as Rec[]).filter(r => r.id !== id) }, `${label} deleted`));
   };
 
+  const goAdd = (target: View) => { setView(target); setMenu(false); setQuickAdd({ view: target, nonce: Date.now() }); };
+
   return (
-    <div className="min-h-screen lg:flex">
+    <div className="min-h-screen bg-slate-100 lg:flex">
       {/* Sidebar */}
-      <aside className={`${menu ? "block" : "hidden"} lg:block w-72 shrink-0 bg-brand-900 text-white lg:min-h-screen`}>
-        <div className="p-5 border-b border-white/10">
-          <div className="text-2xl font-extrabold">PRG <span className="text-gold">AI</span></div>
-          <div className="text-sm text-blue-200">PRIME RECRUITMENT GROUP</div>
-          <div className="text-xs text-blue-300">Overseas Recruitment Management System</div>
+      <aside className={`${menu ? "block" : "hidden"} w-72 shrink-0 bg-gradient-to-b from-brand-950 via-brand-900 to-teal-950 text-white shadow-premium lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto`}>
+        <div className="border-b border-white/10 p-5">
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 via-brand-700 to-brand-950 text-sm font-black text-white ring-1 ring-white/30">PRG<span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-brand-950" /></span>
+            <div className="leading-tight">
+              <div className="text-sm font-black tracking-wide">PRIME RECRUITMENT GROUP</div>
+              <div className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-teal-200">Staff System</div>
+            </div>
+          </div>
+          <div className="mt-4 rounded-2xl bg-white/[0.07] p-3 text-xs leading-5 text-slate-300 ring-1 ring-white/10">Demand → screening → interview → medical → visa → deployment</div>
         </div>
         <nav className="p-3 space-y-1">
           {NAV.map(([k, label]) => (
             <button key={k} onClick={() => { setView(k); setMenu(false); }}
-              className={`w-full text-left rounded-lg px-3 py-2.5 text-sm font-medium ${view === k ? "bg-brand-500 text-white" : "text-blue-100 hover:bg-white/10"}`}>{label}</button>
+              className={`flex min-h-[44px] w-full items-center rounded-xl px-3 py-2.5 text-left text-sm font-bold ${view === k ? "bg-white text-brand-950 shadow-md ring-1 ring-gold/60" : "text-slate-200 hover:bg-white/10 hover:text-white"}`}>{label}</button>
           ))}
         </nav>
-        <div className="p-4 text-xs text-blue-300">
+        <div className="m-3 rounded-2xl bg-white/[0.07] p-4 text-xs leading-5 text-slate-300 ring-1 ring-white/10">
           {supabaseConfigured
             ? <>Connected to Supabase{session?.user?.email ? <> as <b>{session.user.email}</b></> : null}. Data saves to the live database.</>
             : "Local demo data (browser storage). Connect Supabase for live multi-user data — see README."}
@@ -135,33 +151,38 @@ export default function App() {
       </aside>
 
       <main className="flex-1 min-w-0">
-        <header className="sticky top-0 z-20 flex items-center gap-3 bg-white/90 backdrop-blur border-b border-slate-200 px-4 py-3 lg:px-8">
-          <button className="lg:hidden rounded-lg border px-3 py-1.5" onClick={() => setMenu(!menu)}>☰</button>
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/92 px-4 py-3 shadow-sm backdrop-blur lg:px-8">
+          <button className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold text-brand-950 shadow-sm lg:hidden" onClick={() => setMenu(!menu)} aria-label="Toggle staff menu">☰</button>
           <div>
-            <h1 className="text-lg font-bold text-brand-900">{NAV.find(n => n[0] === view)?.[1].replace(/^\S+\s/, "")}</h1>
+            <h1 className="text-lg font-black tracking-tight text-brand-950 sm:text-xl">{NAV.find(n => n[0] === view)?.[1].replace(/^\S+\s/, "")}</h1>
             <p className="text-xs text-slate-500">Employer demand → candidate → medical / visa / protector → deployment</p>
           </div>
-          {supabaseConfigured ? (
-            <button className="ml-auto rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-              onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); lastSynced.current = null; }}>Sign out</button>
-          ) : (
-            <button className="ml-auto rounded-lg border border-slate-300 px-3 py-1.5 text-sm" title="Restore sample data"
-              onClick={() => { if (confirm("Reset all data to sample data?")) setDb(seed); }}>Reset demo data</button>
-          )}
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            {!supabaseConfigured && (
+              <button className="btn-outline hidden sm:inline-flex" onClick={() => setShowPublic(true)}>Company Profile</button>
+            )}
+            {supabaseConfigured ? (
+              <button className="btn-navy"
+                onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); lastSynced.current = null; }}>Sign out</button>
+            ) : (
+              <button className="btn-outline" title="Restore sample data"
+                onClick={() => { if (confirm("Reset all data to sample data?")) setDb(seed); }}>Reset demo</button>
+            )}
+          </div>
         </header>
         <div className="p-4 lg:p-8 space-y-6">
-          {syncError && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">⚠️ {syncError}</div>}
-          {view === "dashboard" && <Dashboard db={db} go={setView} />}
-          {view === "employers" && <Crud db={db} coll="employers" title="Employer" save={save} remove={remove} nameOf={nameOf}
+          {syncError && <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 shadow-sm">⚠️ {syncError}</div>}
+          {view === "dashboard" && <Dashboard db={db} go={setView} goAdd={goAdd} />}
+          {view === "employers" && <Crud db={db} coll="employers" title="Employer" autoAdd={quickAdd?.view === "employers" ? quickAdd.nonce : 0} save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"company",label:"Company",required:true},{key:"country",label:"Country",type:"select",options:COUNTRIES},{key:"contact",label:"Contact Person"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"industry",label:"Industry",type:"select",options:["Construction","Manufacturing","Hospitality","Healthcare","Transport","Other"]},{key:"agreement",label:"Agreement",type:"select",options:["Signed","Pending","Expired"]},{key:"status",label:"Status",type:"select",options:["Active","Inactive"]}]}
             cols={["company","country","contact","industry","agreement","status"]} />}
-          {view === "demands" && <Crud db={db} coll="demands" title="Demand" save={save} remove={remove} nameOf={nameOf}
+          {view === "demands" && <Crud db={db} coll="demands" title="Demand" autoAdd={quickAdd?.view === "demands" ? quickAdd.nonce : 0} save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"employerId",label:"Employer",type:"select",from:"employers",labelKey:"company",required:true},{key:"title",label:"Demand Title",required:true},{key:"workers",label:"Workers Needed",type:"number"},{key:"trade",label:"Trade / Category",type:"select",options:TRADES},{key:"salary",label:"Salary"},{key:"benefits",label:"Benefits"},{key:"duration",label:"Contract Duration"},{key:"skills",label:"Required Skills"},{key:"status",label:"Status",type:"select",options:["Open","In Progress","Completed","Closed"]}]}
             cols={["title","employerId","workers","trade","salary","status"]} refCols={{employerId:["employers","company"]}} />}
           {view === "vacancies" && <Crud db={db} coll="vacancies" title="Vacancy" save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"title",label:"Job Title",required:true},{key:"employerId",label:"Employer",type:"select",from:"employers",labelKey:"company"},{key:"demandId",label:"Demand",type:"select",from:"demands",labelKey:"title"},{key:"country",label:"Country",type:"select",options:COUNTRIES},{key:"trade",label:"Trade",type:"select",options:TRADES},{key:"required",label:"Required Workers",type:"number"},{key:"salary",label:"Salary"},{key:"skills",label:"Required Skills"},{key:"status",label:"Status",type:"select",options:["Open","Closed","Filled"]}]}
             cols={["title","employerId","country","required","salary","status"]} refCols={{employerId:["employers","company"]}} extra={(r:Rec)=>(<span className="text-xs text-slate-500">Selected: {db.applications.filter(a=>a.vacancyId===r.id && ["Selected","Medical","Visa","Protector","Ticketing","Deployed"].includes(a.stage)).length}</span>)} />}
-          {view === "candidates" && <Crud db={db} coll="candidates" title="Candidate" save={save} remove={remove} nameOf={nameOf}
+          {view === "candidates" && <Crud db={db} coll="candidates" title="Candidate" autoAdd={quickAdd?.view === "candidates" ? quickAdd.nonce : 0} save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"name",label:"Full Name",required:true},{key:"trade",label:"Trade",type:"select",options:TRADES},{key:"experience",label:"Experience (years)",type:"number"},{key:"education",label:"Education"},{key:"country",label:"Target Country",type:"select",options:COUNTRIES},{key:"city",label:"City"},{key:"phone",label:"Phone"},{key:"passport",label:"Passport No."},{key:"cnic",label:"CNIC"},{key:"skills",label:"Skills (comma separated)"},{key:"agentId",label:"Referred by Agent",type:"select",from:"agents",labelKey:"name"},{key:"status",label:"Status",type:"select",options:["New","Screening","Shortlisted","Interview","Selected","Deployed","Rejected"]}]}
             cols={["name","trade","experience","country","city","status"]} filters={["trade","status","country"]}
             onNew={(r:Rec)=>({medicalStatus:"Pending",visaStatus:"Not Applied",visaExpiry:"",docs:Object.fromEntries(DOC_TYPES.map(d=>[d,"Pending"])),...r})} />}
@@ -187,36 +208,63 @@ export default function App() {
   );
 }
 
-function Dashboard({ db, go }: any) {
+function Dashboard({ db, go, goAdd }: any) {
   const outstanding = db.payments.reduce((s:number,p:Rec)=>s+Math.max(0,(+p.amount||0)-(+p.paid||0)),0);
   const stageCounts = STAGES.map(s=>[s, db.applications.filter((a:Rec)=>a.stage===s).length] as const);
   const max = Math.max(1, ...stageCounts.map(x=>x[1]));
+  const openDemands = db.demands.filter((d:Rec)=>d.status==="Open").length;
+  const deployed = db.applications.filter((a:Rec)=>a.stage==="Deployed").length;
+  const pendingInterviews = db.interviews.filter((i:Rec)=>i.result==="Pending");
   return (<>
+    <section className="relative overflow-hidden rounded-[2rem] bg-brand-950 p-6 text-white shadow-premium sm:p-8">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(20,184,166,.42),transparent_36%),radial-gradient(circle_at_92%_100%,rgba(201,162,39,.32),transparent_34%),linear-gradient(135deg,#061a30,#0b2a4a_58%,#064e4a)]" />
+      <div className="relative flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">Executive Summary</p>
+          <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">PRG recruitment at a glance</h2>
+          <p className="mt-2 leading-7 text-slate-300">{openDemands} open demand{openDemands === 1 ? "" : "s"}, {db.candidates.length} candidate{db.candidates.length === 1 ? "" : "s"} in the system, and {deployed} worker{deployed === 1 ? "" : "s"} deployed. Keep every stage moving from demand to deployment.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={()=>goAdd("employers")} className="btn-gold">+ Add Employer</button>
+          <button onClick={()=>goAdd("demands")} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20">+ Add Demand</button>
+          <button onClick={()=>goAdd("candidates")} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20">+ Add Candidate</button>
+          <button onClick={()=>go("pipeline")} className="btn-primary bg-teal-500 hover:bg-teal-400">View Pipeline →</button>
+        </div>
+      </div>
+    </section>
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <Card title="Employers" value={db.employers.length} sub={`${db.demands.filter((d:Rec)=>d.status==="Open").length} open demands`} />
-      <Card title="Candidates" value={db.candidates.length} sub={`${db.candidates.filter((c:Rec)=>c.status==="Selected").length} selected`} />
-      <Card title="Open Vacancies" value={db.vacancies.filter((v:Rec)=>v.status==="Open").length} sub={`${db.vacancies.reduce((s:number,v:Rec)=>s+(+v.required||0),0)} workers required`} />
-      <Card title="Outstanding Payments" value={money(outstanding)} sub={`${db.applications.filter((a:Rec)=>a.stage==="Deployed").length} workers deployed`} />
+      <Card icon="🏢" title="Employers" value={db.employers.length} sub={`${openDemands} open demands`} />
+      <Card icon="👷" title="Candidates" value={db.candidates.length} sub={`${db.candidates.filter((c:Rec)=>c.status==="Selected").length} selected`} />
+      <Card icon="💼" title="Open Vacancies" value={db.vacancies.filter((v:Rec)=>v.status==="Open").length} sub={`${db.vacancies.reduce((s:number,v:Rec)=>s+(+v.required||0),0)} workers required`} />
+      <Card icon="💰" title="Outstanding Payments" value={money(outstanding)} sub={`${deployed} workers deployed`} />
     </div>
     <div className="grid gap-4 xl:grid-cols-2">
-      <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
-        <h2 className="mb-4 font-bold text-brand-900">Recruitment Pipeline</h2>
-        <div className="space-y-2">{stageCounts.map(([s,n])=><Bar key={s} label={s} value={n} max={max} />)}</div>
-        <button onClick={()=>go("pipeline")} className="mt-4 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white">Open Pipeline →</button>
+      <section className="panel">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div><h2 className="text-lg font-black text-brand-950">Recruitment Pipeline</h2><p className="text-sm text-slate-500">Candidates by current stage</p></div>
+          <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-800 ring-1 ring-teal-100">{db.applications.length} applications</span>
+        </div>
+        <div className="space-y-2.5">{stageCounts.map(([s,n])=><Bar key={s} label={s} value={n} max={max} />)}</div>
+        <button onClick={()=>go("pipeline")} className="btn-primary mt-5">Open Pipeline →</button>
       </section>
-      <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
-        <h2 className="mb-4 font-bold text-brand-900">Recent Activity</h2>
-        <ul className="space-y-3 text-sm">{db.activity.slice(0,8).map((a:Rec)=>(<li key={a.id} className="flex justify-between gap-3 border-b border-slate-100 pb-2"><span>{a.text}</span><span className="shrink-0 text-slate-400">{a.date}</span></li>))}</ul>
-        <h3 className="mt-5 mb-2 font-bold text-brand-900">Upcoming Interviews</h3>
-        <ul className="space-y-2 text-sm">{db.interviews.filter((i:Rec)=>i.result==="Pending").map((i:Rec)=>(<li key={i.id}>{db.candidates.find((c:Rec)=>c.id===i.candidateId)?.name} — {i.date} ({i.mode})</li>)) || "None"}</ul>
+      <section className="panel">
+        <h2 className="text-lg font-black text-brand-950">Recent Activity</h2>
+        {db.activity.length ? (
+          <ul className="mt-4 space-y-3 text-sm">{db.activity.slice(0,8).map((a:Rec)=>(<li key={a.id} className="flex justify-between gap-3 border-b border-slate-100 pb-2.5"><span className="font-medium text-slate-700">{a.text}</span><span className="shrink-0 text-slate-400">{a.date}</span></li>))}</ul>
+        ) : <p className="mt-4 rounded-2xl bg-slate-50 p-4 text-sm text-slate-500">No activity yet. Add an employer, demand or candidate to get started.</p>}
+        <h3 className="mb-2 mt-6 font-black text-brand-950">Upcoming Interviews</h3>
+        {pendingInterviews.length ? (
+          <ul className="space-y-2 text-sm">{pendingInterviews.map((i:Rec)=>(<li key={i.id} className="rounded-xl bg-slate-50 p-3 font-medium text-slate-700">🎤 {db.candidates.find((c:Rec)=>c.id===i.candidateId)?.name || "Candidate"} — {i.date || "Date to confirm"} ({i.mode || "Mode to confirm"})</li>))}</ul>
+        ) : <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-500">No pending interviews.</p>}
       </section>
     </div>
   </>);
 }
 
-function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {}, filters = [], extra, onNew }: any) {
+function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {}, filters = [], extra, onNew, autoAdd = 0 }: any) {
   const [q, setQ] = useState(""); const [f, setF] = useState<Record<string,string>>({});
   const [editing, setEditing] = useState<Rec | null>(null);
+  useEffect(() => { if (autoAdd) setEditing(onNew ? onNew({}) : {}); }, [autoAdd]);
   const rows = (db[coll] as Rec[]).filter(r =>
     (!q || JSON.stringify(r).toLowerCase().includes(q.toLowerCase())) &&
     filters.every((k:string)=>!f[k] || r[k]===f[k]));
@@ -224,7 +272,7 @@ function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {
   const cell = (r:Rec,k:string)=> refCols[k] ? nameOf(refCols[k][0], r[k], refCols[k][1])
     : ["status","result","agreement","stage"].includes(k) ? badge(r[k]) : (r[k] ?? "—");
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+    <section className="panel">
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <input className="max-w-xs" placeholder={`Search ${title.toLowerCase()}s…`} value={q} onChange={e=>setQ(e.target.value)} />
         {filters.map((k:string)=>(
@@ -232,7 +280,7 @@ function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {
             <option value="">All {label(k)}</option>
             {[...new Set((db[coll] as Rec[]).map(r=>r[k]).filter(Boolean))].map((v:any)=><option key={v}>{v}</option>)}
           </select>))}
-        <button className="ml-auto rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white"
+        <button className="btn-primary ml-auto"
           onClick={()=>setEditing(onNew ? onNew({}) : {})}>+ Add {title}</button>
       </div>
       <div className="overflow-x-auto"><table className="w-full text-sm">
@@ -245,7 +293,7 @@ function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {
               <button className="mr-2 font-semibold text-brand-600" onClick={()=>setEditing({...r})}>Edit</button>
               <button className="font-semibold text-red-600" onClick={()=>remove(coll,r.id,title)}>Delete</button>
             </td></tr>))}
-          {rows.length===0 && <tr><td colSpan={cols.length+1} className="py-6 text-center text-slate-400">No records found. Click “Add {title}”.</td></tr>}
+          {rows.length===0 && <tr><td colSpan={cols.length+1} className="py-10 text-center font-medium text-slate-500">No records found. Click “Add {title}”.</td></tr>}
         </tbody></table></div>
       {editing && <FormModal db={db} title={title} fields={fields} value={editing} close={()=>setEditing(null)}
         submit={(r:Rec)=>{ save(coll, r, title); setEditing(null); }} />}
@@ -279,7 +327,7 @@ function FormModal({ db, title, fields, value, close, submit }: any) {
             </div>))}
         </div>
         <div className="mt-6 flex justify-end gap-3">
-          <button type="button" className="rounded-lg border px-4 py-2 text-sm" onClick={close}>Cancel</button>
+          <button type="button" className="btn-outline" onClick={close}>Cancel</button>
           <button className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-white">Save</button>
         </div>
       </form>
@@ -297,7 +345,7 @@ function Pipeline({ db, setDb, log, nameOf, remove }: any) {
   return (<>
     <div className="flex items-center gap-3">
       <p className="text-sm text-slate-500">Every candidate journey: Applied → Screening → Interview → Selected → Medical → Visa → Protector → Ticketing → Deployed.</p>
-      <button className="ml-auto shrink-0 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white" onClick={()=>setAdding(true)}>+ New Application</button>
+      <button className="ml-auto shrink-0 btn-primary" onClick={()=>setAdding(true)}>+ New Application</button>
     </div>
     <div className="flex gap-4 overflow-x-auto pb-4">
       {STAGES.map(stage => (
@@ -330,7 +378,7 @@ function Pipeline({ db, setDb, log, nameOf, remove }: any) {
           <ul className="space-y-2 text-sm">{(sel.history||[]).map((h:Rec,i:number)=>(<li key={i} className="border-b border-slate-100 pb-1"><b>{h.stage}</b> — {h.note} <span className="text-slate-400">({h.date})</span></li>))}</ul>
           <div className="mt-5 flex justify-between">
             <button className="font-semibold text-red-600" onClick={()=>{remove("applications",sel.id,"Application");setSel(null);}}>Delete application</button>
-            <button className="rounded-lg border px-4 py-2 text-sm" onClick={()=>setSel(null)}>Close</button>
+            <button className="btn-outline" onClick={()=>setSel(null)}>Close</button>
           </div>
         </div>
       </div>)}
@@ -342,7 +390,7 @@ function Documents({ db, setDb }: any) {
     if(c.id!==cid) return c; const docs={...(c.docs||{})}; docs[doc]=docs[doc]==="Received"?"Pending":"Received"; return {...c,docs};
   })}));
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 overflow-x-auto">
+    <section className="panel overflow-x-auto">
       <p className="mb-4 text-sm text-slate-500">Document checklist per candidate. Click a status to toggle Received / Pending. (Checklist status saves to Supabase when connected; actual file uploads need a private Storage bucket — later step.)</p>
       <table className="w-full text-sm"><thead><tr className="border-b text-left text-xs uppercase text-slate-500">
         <th className="py-2 pr-3">Candidate</th>{DOC_TYPES.map(d=><th key={d} className="py-2 pr-3">{d}</th>)}<th>Complete</th></tr></thead>
@@ -359,7 +407,7 @@ function Medical({ db, setDb }: any) {
   const upd = (cid:string, patch:Rec) => setDb((prev:DB)=>({...prev,candidates:prev.candidates.map(c=>c.id===cid?{...c,...patch}:c)}));
   const rows = db.candidates.filter((c:Rec)=>["Selected","Deployed"].includes(c.status) || c.medicalStatus==="Fit" || c.visaStatus!=="Not Applied");
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 overflow-x-auto">
+    <section className="panel overflow-x-auto">
       <p className="mb-4 text-sm text-slate-500">Selected candidates: medical, visa, protector and ticketing are tracked in the Pipeline stages; medical/visa status and expiry are managed here.</p>
       <table className="w-full text-sm"><thead><tr className="border-b text-left text-xs uppercase text-slate-500">
         <th className="py-2 pr-3">Candidate</th><th className="pr-3">Target Country</th><th className="pr-3">Medical</th><th className="pr-3">Visa</th><th>Visa Expiry</th></tr></thead>
@@ -368,7 +416,7 @@ function Medical({ db, setDb }: any) {
           <td className="pr-3"><select className="max-w-[150px] !py-1" value={c.medicalStatus||"Pending"} onChange={e=>upd(c.id,{medicalStatus:e.target.value})}>{["Pending","Fit","Unfit","Re-medical"].map(s=><option key={s}>{s}</option>)}</select></td>
           <td className="pr-3"><select className="max-w-[150px] !py-1" value={c.visaStatus||"Not Applied"} onChange={e=>upd(c.id,{visaStatus:e.target.value})}>{["Not Applied","Applied","Issued","Rejected","Expired"].map(s=><option key={s}>{s}</option>)}</select></td>
           <td><input type="date" className="max-w-[170px] !py-1" value={c.visaExpiry||""} onChange={e=>upd(c.id,{visaExpiry:e.target.value})} /></td></tr>))}
-        {rows.length===0 && <tr><td colSpan={5} className="py-6 text-center text-slate-400">No selected candidates yet.</td></tr>}
+        {rows.length===0 && <tr><td colSpan={5} className="py-10 text-center font-medium text-slate-500">No selected candidates yet.</td></tr>}
       </tbody></table>
     </section>
   );
@@ -404,7 +452,7 @@ function downloadCsv(name: string, rows: Rec[]) {
 }
 function ReportBox({ title, rows }: any) {
   const max = Math.max(1,...rows.map((r:any)=>r[1]));
-  return (<section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+  return (<section className="panel">
     <h2 className="mb-4 font-bold text-brand-900">{title}</h2>
     <div className="space-y-2">{rows.map(([k,v]:any)=><Bar key={k} label={k} value={v} max={max} />)}
     {rows.length===0 && <p className="text-sm text-slate-400">No data yet.</p>}</div></section>);
@@ -413,9 +461,9 @@ function Reports({ db, nameOf }: any) {
   const byEmployer = groupCount(db.applications.map((a:Rec)=>({e:nameOf("employers",db.vacancies.find((v:Rec)=>v.id===a.vacancyId)?.employerId,"company")})),"e");
   return (<>
     <div className="flex flex-wrap gap-3">
-      <button className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white" onClick={()=>downloadCsv("candidates.csv",db.candidates)}>⬇ Export Candidates CSV</button>
-      <button className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white" onClick={()=>downloadCsv("applications.csv",db.applications.map((a:Rec)=>({candidate:nameOf("candidates",a.candidateId),vacancy:nameOf("vacancies",a.vacancyId,"title"),stage:a.stage,notes:a.notes})))}>⬇ Export Applications CSV</button>
-      <button className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white" onClick={()=>downloadCsv("payments.csv",db.payments)}>⬇ Export Payments CSV</button>
+      <button className="btn-primary" onClick={()=>downloadCsv("candidates.csv",db.candidates)}>⬇ Export Candidates CSV</button>
+      <button className="btn-primary" onClick={()=>downloadCsv("applications.csv",db.applications.map((a:Rec)=>({candidate:nameOf("candidates",a.candidateId),vacancy:nameOf("vacancies",a.vacancyId,"title"),stage:a.stage,notes:a.notes})))}>⬇ Export Applications CSV</button>
+      <button className="btn-primary" onClick={()=>downloadCsv("payments.csv",db.payments)}>⬇ Export Payments CSV</button>
     </div>
     <div className="grid gap-4 xl:grid-cols-2">
       <ReportBox title="Candidates by Target Country" rows={groupCount(db.candidates,"country")} />
@@ -423,7 +471,7 @@ function Reports({ db, nameOf }: any) {
       <ReportBox title="Candidates by Trade" rows={groupCount(db.candidates,"trade")} />
       <ReportBox title="Applications by Employer" rows={byEmployer} />
       <ReportBox title="Vacancies by Country" rows={groupCount(db.vacancies,"country")} />
-      <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+      <section className="panel">
         <h2 className="mb-4 font-bold text-brand-900">Payments Summary</h2>
         <ul className="space-y-2 text-sm">
           <li>Total billed: <b>{money(db.payments.reduce((s:number,p:Rec)=>s+(+p.amount||0),0))}</b></li>
@@ -464,7 +512,7 @@ function AI({ db, nameOf }: any) {
       <b>Smart matching (works now, no AI API key needed).</b> Scores are rule-based: trade, skills overlap, experience and target country.
       True AI features — CV parsing and natural-language search with an AI model — are Phase 5, after the core system and Supabase are connected.
     </section>
-    <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+    <section className="panel">
       <h2 className="mb-3 font-bold text-brand-900">🎯 Best Candidates for a Vacancy</h2>
       <select className="max-w-md" value={vacId} onChange={e=>setVacId(e.target.value)}>
         {db.vacancies.map((v:Rec)=><option key={v.id} value={v.id}>{v.title} — {v.country} ({nameOf("employers",v.employerId,"company")})</option>)}
@@ -478,65 +526,19 @@ function AI({ db, nameOf }: any) {
         </div>))}</div>
     </section>
     <div className="grid gap-4 xl:grid-cols-2">
-      <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+      <section className="panel">
         <h2 className="mb-3 font-bold text-brand-900">🔍 Smart Search</h2>
         <input placeholder="Try: welder, Saudi, Lahore, CNC…" value={q} onChange={e=>setQ(e.target.value)} />
         <ul className="mt-3 space-y-2 text-sm">{smart.map((c:Rec)=>(<li key={c.id}><b>{c.name}</b> — {c.trade}, {c.experience} yrs, {c.city} → {c.country} {badge(c.status)}</li>))}
         {q && smart.length===0 && <li className="text-slate-400">No candidates match “{q}”.</li>}</ul>
       </section>
-      <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+      <section className="panel">
         <h2 className="mb-3 font-bold text-brand-900">⚠️ Duplicate Detection</h2>
         {dupes.length ? <ul className="space-y-2 text-sm text-red-700">{dupes.map((d,i)=><li key={i}>{d}</li>)}</ul>
           : <p className="text-sm text-emerald-700">✅ No duplicate candidates found (checked passport, CNIC, name + phone).</p>}
       </section>
     </div>
   </>);
-}
-
-function Login({ sb }: any) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"in" | "up">("in");
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
-  const submit = async (e: any) => {
-    e.preventDefault(); setBusy(true); setMsg("");
-    if (mode === "in") {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) setMsg(error.message);
-    } else {
-      const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) setMsg(error.message);
-      else if (!data.session) setMsg("Account created. Check your email to confirm, then sign in.");
-    }
-    setBusy(false);
-  };
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-brand-900 p-4">
-      <form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-        <div className="text-3xl font-extrabold text-brand-900">PRG <span className="text-gold">AI</span></div>
-        <p className="mt-1 text-sm text-slate-500">PRIME RECRUITMENT GROUP — Overseas Recruitment Management System</p>
-        <h1 className="mt-6 text-lg font-bold text-brand-900">{mode === "in" ? "Staff sign in" : "Create staff account"}</h1>
-        <div className="mt-4 space-y-4">
-          <div><label>Email</label>
-            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></div>
-          <div><label>Password</label>
-            <input type="password" required minLength={6} value={password}
-              onChange={e => setPassword(e.target.value)}
-              autoComplete={mode === "in" ? "current-password" : "new-password"} /></div>
-        </div>
-        {msg && <div className="mt-4 rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-800">{msg}</div>}
-        <button disabled={busy} className="mt-6 w-full rounded-lg bg-brand-500 px-5 py-2.5 font-semibold text-white disabled:opacity-60">
-          {busy ? "Please wait…" : mode === "in" ? "Sign in" : "Sign up"}
-        </button>
-        <button type="button" className="mt-3 w-full text-sm font-semibold text-brand-600"
-          onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
-          {mode === "in" ? "No account yet? Create one" : "Already have an account? Sign in"}
-        </button>
-        <p className="mt-4 text-xs text-slate-400">Authorized PRG staff only. Candidate and employer data is confidential.</p>
-      </form>
-    </div>
-  );
 }
 
 function Settings({ supabaseMode }: any) {
@@ -547,7 +549,7 @@ function Settings({ supabaseMode }: any) {
   ];
   const mods = ["Employers","Candidates","Pipeline","Payments","Reports","Users"];
   return (<>
-    <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 overflow-x-auto">
+    <section className="panel overflow-x-auto">
       <h2 className="mb-2 font-bold text-brand-900">Users & Permissions (planned roles)</h2>
       <p className="mb-4 text-sm text-slate-500">{supabaseMode
         ? "Login is enforced by Supabase Auth and every table has Row Level Security (authenticated staff only). Per-role enforcement (Admin/Recruiter/Accounts) is the next hardening step — currently any signed-in staff user has full access."
@@ -555,7 +557,7 @@ function Settings({ supabaseMode }: any) {
       <table className="w-full text-sm"><thead><tr className="border-b text-left text-xs uppercase text-slate-500"><th className="py-2 pr-3">Role</th>{mods.map(m=><th key={m} className="pr-3">{m}</th>)}</tr></thead>
       <tbody>{roles.map(([r,p])=>(<tr key={r} className="border-b border-slate-100"><td className="py-2.5 pr-3 font-semibold">{r}</td>{mods.map(m=><td key={m} className="pr-3">{p[m]}</td>)}</tr>))}</tbody></table>
     </section>
-    <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+    <section className="panel">
       <h2 className="mb-3 font-bold text-brand-900">🔐 Security Checklist (before real data)</h2>
       <ul className="list-disc space-y-1.5 pl-5 text-sm">
         <li>Connect Supabase and run <code>supabase/schema.sql</code> (RLS enabled, authenticated-only policies — no public anonymous access).</li>

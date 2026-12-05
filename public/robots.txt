@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prg-ai-recruitment.netlify.app/sitemap.xml
