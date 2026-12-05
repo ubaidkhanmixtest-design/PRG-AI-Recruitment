@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DB, Rec, seed, uid, today, money, STAGES, COUNTRIES, TRADES, DOC_TYPES } from "@/lib/data";
+import { getSupabase, supabaseConfigured } from "@/lib/supabase";
+import { emptyDb, loadFromSupabase, syncToSupabase } from "@/lib/supabaseData";
 
 const NAV = [
   ["dashboard","🏠 Dashboard"],["employers","🏢 Employers"],["demands","📋 Demands / Job Orders"],
@@ -32,16 +34,71 @@ const Bar = ({ label, value, max }: any) => (
 interface Field { key:string; label:string; type?:string; options?:string[]; from?:keyof DB; labelKey?:string; required?:boolean }
 
 export default function App() {
-  const [db, setDb] = useState<DB>(seed);
+  const sb = getSupabase();
+  const [db, setDb] = useState<DB>(supabaseConfigured ? emptyDb : seed);
   const [view, setView] = useState<View>("dashboard");
   const [menu, setMenu] = useState(false);
   const [ready, setReady] = useState(false);
+  const [session, setSession] = useState<any>(null);
+  const [authReady, setAuthReady] = useState(!supabaseConfigured);
+  const [loaded, setLoaded] = useState(false);
+  const [syncError, setSyncError] = useState("");
+  const lastSynced = useRef<DB | null>(null);
+  const docIds = useRef<Map<string,string>>(new Map());
+  const syncTimer = useRef<any>(null);
 
+  // Demo mode (no Supabase env vars): localStorage + sample data, as before.
   useEffect(() => {
+    if (supabaseConfigured) return;
     try { const raw = localStorage.getItem("prg-ai-recruitment-v1"); if (raw) setDb({ ...seed, ...JSON.parse(raw) }); } catch {}
     setReady(true);
   }, []);
-  useEffect(() => { if (ready) localStorage.setItem("prg-ai-recruitment-v1", JSON.stringify(db)); }, [db, ready]);
+  useEffect(() => {
+    if (ready && !supabaseConfigured) localStorage.setItem("prg-ai-recruitment-v1", JSON.stringify(db));
+  }, [db, ready]);
+
+  // Supabase mode: track auth session.
+  useEffect(() => {
+    if (!sb) return;
+    sb.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true); });
+    const { data: sub } = sb.auth.onAuthStateChange((_e, s) => { setSession(s); setAuthReady(true); });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  // Supabase mode + logged in: load real data once per session.
+  useEffect(() => {
+    if (!sb || !session) { setLoaded(false); return; }
+    let cancelled = false;
+    loadFromSupabase(sb).then(({ db: loadedDb, docIds: ids, errors }) => {
+      if (cancelled) return;
+      docIds.current = ids;
+      lastSynced.current = loadedDb;
+      setDb(loadedDb);
+      setSyncError(errors.length ? "Some tables could not load: " + errors.join("; ") : "");
+      setLoaded(true);
+    });
+    return () => { cancelled = true; };
+  }, [session?.user?.id]);
+
+  // Supabase mode: diff-sync UI changes back to the tables (debounced).
+  useEffect(() => {
+    if (!sb || !session || !loaded || !lastSynced.current) return;
+    if (JSON.stringify(lastSynced.current) === JSON.stringify(db)) return;
+    clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(async () => {
+      const prev = lastSynced.current!;
+      const errors = await syncToSupabase(sb, prev, db, docIds.current, session.user?.email || "");
+      lastSynced.current = db;
+      setSyncError(errors.length ? "Save problem: " + errors.join("; ") : "");
+    }, 600);
+  }, [db, loaded, session]);
+
+  if (supabaseConfigured && !authReady)
+    return <div className="flex min-h-screen items-center justify-center text-slate-500">Loading…</div>;
+  if (supabaseConfigured && !session)
+    return <Login sb={sb} />;
+  if (supabaseConfigured && session && !loaded)
+    return <div className="flex min-h-screen items-center justify-center text-slate-500">Loading your data from Supabase…</div>;
 
   const log = (d: DB, text: string): DB => ({ ...d, activity: [{ id: uid(), text, date: today() }, ...d.activity].slice(0, 50) });
   const nameOf = (coll: keyof DB, id: string, key = "name") => (db[coll] as Rec[]).find(r => r.id === id)?.[key] || (db[coll] as Rec[]).find(r => r.id === id)?.company || (db[coll] as Rec[]).find(r => r.id === id)?.title || "—";
@@ -70,7 +127,11 @@ export default function App() {
               className={`w-full text-left rounded-lg px-3 py-2.5 text-sm font-medium ${view === k ? "bg-brand-500 text-white" : "text-blue-100 hover:bg-white/10"}`}>{label}</button>
           ))}
         </nav>
-        <div className="p-4 text-xs text-blue-300">Local demo data (browser storage). Connect Supabase for live multi-user data — see README.</div>
+        <div className="p-4 text-xs text-blue-300">
+          {supabaseConfigured
+            ? <>Connected to Supabase{session?.user?.email ? <> as <b>{session.user.email}</b></> : null}. Data saves to the live database.</>
+            : "Local demo data (browser storage). Connect Supabase for live multi-user data — see README."}
+        </div>
       </aside>
 
       <main className="flex-1 min-w-0">
@@ -80,10 +141,16 @@ export default function App() {
             <h1 className="text-lg font-bold text-brand-900">{NAV.find(n => n[0] === view)?.[1].replace(/^\S+\s/, "")}</h1>
             <p className="text-xs text-slate-500">Employer demand → candidate → medical / visa / protector → deployment</p>
           </div>
-          <button className="ml-auto rounded-lg border border-slate-300 px-3 py-1.5 text-sm" title="Restore sample data"
-            onClick={() => { if (confirm("Reset all data to sample data?")) setDb(seed); }}>Reset demo data</button>
+          {supabaseConfigured ? (
+            <button className="ml-auto rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); lastSynced.current = null; }}>Sign out</button>
+          ) : (
+            <button className="ml-auto rounded-lg border border-slate-300 px-3 py-1.5 text-sm" title="Restore sample data"
+              onClick={() => { if (confirm("Reset all data to sample data?")) setDb(seed); }}>Reset demo data</button>
+          )}
         </header>
         <div className="p-4 lg:p-8 space-y-6">
+          {syncError && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">⚠️ {syncError}</div>}
           {view === "dashboard" && <Dashboard db={db} go={setView} />}
           {view === "employers" && <Crud db={db} coll="employers" title="Employer" save={save} remove={remove} nameOf={nameOf}
             fields={[{key:"company",label:"Company",required:true},{key:"country",label:"Country",type:"select",options:COUNTRIES},{key:"contact",label:"Contact Person"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"industry",label:"Industry",type:"select",options:["Construction","Manufacturing","Hospitality","Healthcare","Transport","Other"]},{key:"agreement",label:"Agreement",type:"select",options:["Signed","Pending","Expired"]},{key:"status",label:"Status",type:"select",options:["Active","Inactive"]}]}
@@ -113,7 +180,7 @@ export default function App() {
             cols={["date","partyType","party","channel","summary"]} />}
           {view === "reports" && <Reports db={db} nameOf={nameOf} />}
           {view === "ai" && <AI db={db} nameOf={nameOf} />}
-          {view === "settings" && <Settings />}
+          {view === "settings" && <Settings supabaseMode={supabaseConfigured} />}
         </div>
       </main>
     </div>
@@ -276,7 +343,7 @@ function Documents({ db, setDb }: any) {
   })}));
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 overflow-x-auto">
-      <p className="mb-4 text-sm text-slate-500">Document checklist per candidate. Click a status to toggle Received / Pending. (File storage connects with Supabase Storage later.)</p>
+      <p className="mb-4 text-sm text-slate-500">Document checklist per candidate. Click a status to toggle Received / Pending. (Checklist status saves to Supabase when connected; actual file uploads need a private Storage bucket — later step.)</p>
       <table className="w-full text-sm"><thead><tr className="border-b text-left text-xs uppercase text-slate-500">
         <th className="py-2 pr-3">Candidate</th>{DOC_TYPES.map(d=><th key={d} className="py-2 pr-3">{d}</th>)}<th>Complete</th></tr></thead>
       <tbody>{db.candidates.map((c:Rec)=>{ const done=DOC_TYPES.filter(d=>c.docs?.[d]==="Received").length; return (
@@ -426,7 +493,53 @@ function AI({ db, nameOf }: any) {
   </>);
 }
 
-function Settings() {
+function Login({ sb }: any) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"in" | "up">("in");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const submit = async (e: any) => {
+    e.preventDefault(); setBusy(true); setMsg("");
+    if (mode === "in") {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) setMsg(error.message);
+    } else {
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) setMsg(error.message);
+      else if (!data.session) setMsg("Account created. Check your email to confirm, then sign in.");
+    }
+    setBusy(false);
+  };
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-brand-900 p-4">
+      <form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+        <div className="text-3xl font-extrabold text-brand-900">PRG <span className="text-gold">AI</span></div>
+        <p className="mt-1 text-sm text-slate-500">PRIME RECRUITMENT GROUP — Overseas Recruitment Management System</p>
+        <h1 className="mt-6 text-lg font-bold text-brand-900">{mode === "in" ? "Staff sign in" : "Create staff account"}</h1>
+        <div className="mt-4 space-y-4">
+          <div><label>Email</label>
+            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></div>
+          <div><label>Password</label>
+            <input type="password" required minLength={6} value={password}
+              onChange={e => setPassword(e.target.value)}
+              autoComplete={mode === "in" ? "current-password" : "new-password"} /></div>
+        </div>
+        {msg && <div className="mt-4 rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-800">{msg}</div>}
+        <button disabled={busy} className="mt-6 w-full rounded-lg bg-brand-500 px-5 py-2.5 font-semibold text-white disabled:opacity-60">
+          {busy ? "Please wait…" : mode === "in" ? "Sign in" : "Sign up"}
+        </button>
+        <button type="button" className="mt-3 w-full text-sm font-semibold text-brand-600"
+          onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
+          {mode === "in" ? "No account yet? Create one" : "Already have an account? Sign in"}
+        </button>
+        <p className="mt-4 text-xs text-slate-400">Authorized PRG staff only. Candidate and employer data is confidential.</p>
+      </form>
+    </div>
+  );
+}
+
+function Settings({ supabaseMode }: any) {
   const roles: [string, Record<string,string>][] = [
     ["Admin", {Employers:"Full",Candidates:"Full",Pipeline:"Full",Payments:"Full",Reports:"Full",Users:"Full"}],
     ["Recruiter", {Employers:"View/Edit",Candidates:"Full",Pipeline:"Full",Payments:"View",Reports:"View",Users:"—"}],
@@ -436,7 +549,9 @@ function Settings() {
   return (<>
     <section className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 overflow-x-auto">
       <h2 className="mb-2 font-bold text-brand-900">Users & Permissions (planned roles)</h2>
-      <p className="mb-4 text-sm text-slate-500">This is the role design. Real login and enforcement come with Supabase Auth + Row Level Security (see README + supabase/schema.sql) — this local version has no login yet, so do not put real confidential data in it until Supabase Auth/RLS is enabled.</p>
+      <p className="mb-4 text-sm text-slate-500">{supabaseMode
+        ? "Login is enforced by Supabase Auth and every table has Row Level Security (authenticated staff only). Per-role enforcement (Admin/Recruiter/Accounts) is the next hardening step — currently any signed-in staff user has full access."
+        : "This is the role design. Real login and enforcement come with Supabase Auth + Row Level Security (see README + supabase/schema.sql) — this local demo version has no login yet, so do not put real confidential data in it until Supabase is connected."}</p>
       <table className="w-full text-sm"><thead><tr className="border-b text-left text-xs uppercase text-slate-500"><th className="py-2 pr-3">Role</th>{mods.map(m=><th key={m} className="pr-3">{m}</th>)}</tr></thead>
       <tbody>{roles.map(([r,p])=>(<tr key={r} className="border-b border-slate-100"><td className="py-2.5 pr-3 font-semibold">{r}</td>{mods.map(m=><td key={m} className="pr-3">{p[m]}</td>)}</tr>))}</tbody></table>
     </section>

@@ -1,6 +1,6 @@
-// PRG AI Recruitment — data model + fictional seed data.
-// Local-first: data lives in localStorage. The shapes mirror the Supabase
-// tables in supabase/schema.sql so connecting Supabase later is a data-layer swap.
+// PRG AI Recruitment — UI data model + fictional seed data (demo mode).
+// With Supabase env vars configured, data loads/saves via lib/supabaseData.ts;
+// without them, data lives in localStorage with these samples.
 
 export type Rec = Record<string, any>;
 export interface DB {
@@ -80,6 +80,10 @@ export const seed: DB = {
   ],
 };
 
-export const uid = () => Math.random().toString(36).slice(2, 9);
+// UUIDs so records created in Supabase mode can be inserted directly.
+export const uid = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : Math.random().toString(36).slice(2, 9);
 export const today = () => new Date().toISOString().slice(0, 10);
 export const money = (n: number) => "PKR " + Number(n || 0).toLocaleString("en-PK");
