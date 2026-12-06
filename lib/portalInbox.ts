@@ -3,8 +3,11 @@
 // Reads portal_demands, candidate_profiles, candidate_applications and
 // portal_messages (see supabase/portal-schema.sql). RLS allows staff
 // (admin/staff profiles) to read and update every row, while portal users
-// only ever see their own. This module is only called from the signed-in
-// staff dashboard, after the staff role gate in components/App.tsx.
+// only ever see their own. Internal staff notes live in the staff-only
+// portal_demand_staff_notes table (never on portal_demands, whose own-row
+// RLS would let the employer read them via the API). This module is only
+// called from the signed-in staff dashboard, after the staff role gate in
+// components/App.tsx.
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const PORTAL_DEMAND_STATUSES = [
@@ -127,7 +130,7 @@ export const emptyPortalInbox: PortalInboxData = {
 export async function loadPortalInbox(
   sb: SupabaseClient,
 ): Promise<PortalInboxData> {
-  const [demands, candidateProfiles, applications, messages, profiles] =
+  const [demands, candidateProfiles, applications, messages, profiles, staffNotes] =
     await Promise.all([
       sb
         .from("portal_demands")
@@ -155,6 +158,10 @@ export async function loadPortalInbox(
           "user_id,role,full_name,company_name,contact_person,email,phone,country,city",
         )
         .limit(1000),
+      sb
+        .from("portal_demand_staff_notes")
+        .select("demand_id,notes")
+        .limit(1000),
     ]);
 
   const errors: string[] = [];
@@ -165,9 +172,33 @@ export async function loadPortalInbox(
     errors.push(`Candidate applications: ${applications.error.message}`);
   if (messages.error) errors.push(`Portal messages: ${messages.error.message}`);
   if (profiles.error) errors.push(`Portal accounts: ${profiles.error.message}`);
+  // Degrade gracefully if the updated portal-schema.sql has not been run
+  // yet: demands still load (falling back to any legacy staff_notes column
+  // value, staff view only), but the missing table is surfaced.
+  if (staffNotes.error)
+    errors.push(
+      `Staff notes unavailable (portal_demand_staff_notes): ${staffNotes.error.message}. ` +
+        "Demands loaded without the staff-only notes table; run the updated " +
+        "supabase/portal-schema.sql to create it.",
+    );
+
+  const notesByDemand = new Map<string, string | null>(
+    (staffNotes.data || []).map((row: { demand_id: string; notes: string | null }) => [
+      row.demand_id,
+      row.notes,
+    ]),
+  );
+  const demandRows = ((demands.data || []) as PortalDemandRow[]).map((demand) => ({
+    ...demand,
+    // Once the staff-only table exists it is the only source of notes; the
+    // deprecated portal_demands.staff_notes column is ignored entirely.
+    staff_notes: staffNotes.error
+      ? demand.staff_notes
+      : notesByDemand.get(demand.id) ?? null,
+  }));
 
   return {
-    demands: (demands.data || []) as PortalDemandRow[],
+    demands: demandRows,
     candidateProfiles: (candidateProfiles.data || []) as CandidateProfileRow[],
     applications: (applications.data || []) as CandidateApplicationRow[],
     messages: (messages.data || []) as PortalMessageRow[],
@@ -181,11 +212,52 @@ export async function updatePortalDemand(
   id: string,
   patch: { status?: PortalDemandStatus; staff_notes?: string },
 ): Promise<string | null> {
-  const { error } = await sb
-    .from("portal_demands")
-    .update({ ...patch, updated_at: new Date().toISOString() })
-    .eq("id", id);
-  return error ? error.message : null;
+  if (patch.status === undefined && patch.staff_notes === undefined)
+    return "Nothing to update.";
+
+  // Status lives on portal_demands; internal notes live in the staff-only
+  // portal_demand_staff_notes table so the employer can never read them.
+  // Each write verifies a row actually came back: an RLS denial otherwise
+  // affects zero rows and would silently look like success.
+  if (patch.status !== undefined) {
+    const { data, error } = await sb
+      .from("portal_demands")
+      .update({ status: patch.status, updated_at: new Date().toISOString() })
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
+    if (error) return error.message;
+    if (!data)
+      return "No portal demand row was updated (it may no longer exist, or staff permission was denied).";
+  }
+
+  if (patch.staff_notes !== undefined) {
+    const {
+      data: { user },
+    } = await sb.auth.getUser();
+    const { data, error } = await sb
+      .from("portal_demand_staff_notes")
+      .upsert(
+        {
+          demand_id: id,
+          notes: patch.staff_notes,
+          updated_at: new Date().toISOString(),
+          updated_by: user?.id ?? null,
+        },
+        { onConflict: "demand_id" },
+      )
+      .select("demand_id")
+      .maybeSingle();
+    if (error)
+      return (
+        `Staff notes could not be saved (portal_demand_staff_notes): ${error.message}. ` +
+        "If the updated supabase/portal-schema.sql has not been run yet, run it to create the staff-only notes table."
+      );
+    if (!data)
+      return "Staff notes were not saved (no row returned; staff permission may have been denied).";
+  }
+
+  return null;
 }
 
 export async function updatePortalApplicationStatus(
@@ -193,11 +265,16 @@ export async function updatePortalApplicationStatus(
   id: string,
   status: PortalApplicationStatus,
 ): Promise<string | null> {
-  const { error } = await sb
+  const { data, error } = await sb
     .from("candidate_applications")
     .update({ status, updated_at: new Date().toISOString() })
-    .eq("id", id);
-  return error ? error.message : null;
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (error) return error.message;
+  if (!data)
+    return "No application row was updated (it may no longer exist, or staff permission was denied).";
+  return null;
 }
 
 // Staff reply lands in the portal user's own message thread
@@ -209,12 +286,19 @@ export async function sendPortalStaffReply(
 ): Promise<string | null> {
   const text = body.trim();
   if (!text) return "Message is empty.";
-  const { error } = await sb.from("portal_messages").insert({
-    owner_id: ownerId,
-    sender_role: "staff",
-    body: text.slice(0, 4000),
-  });
-  return error ? error.message : null;
+  const { data, error } = await sb
+    .from("portal_messages")
+    .insert({
+      owner_id: ownerId,
+      sender_role: "staff",
+      body: text.slice(0, 4000),
+    })
+    .select("id")
+    .maybeSingle();
+  if (error) return error.message;
+  if (!data)
+    return "Reply was not saved (no row returned; staff permission may have been denied).";
+  return null;
 }
 
 // Private buckets: staff get a short-lived signed URL to open a file.

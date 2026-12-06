@@ -108,7 +108,10 @@ create table if not exists public.portal_demands (
     'Submitted','Under Review','Approved','Recruitment in Progress',
     'Interview Stage','Selected','Documentation','Visa Processing',
     'Completed','On Hold','Rejected')),
-  staff_notes text,                               -- internal; hidden from employer by app query
+  staff_notes text,                               -- DEPRECATED: internal notes moved to
+                                                  -- portal_demand_staff_notes (staff-only);
+                                                  -- own-row RLS would let the employer read
+                                                  -- this column via the API. Kept, nulled out.
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -119,19 +122,88 @@ create policy "employer own demands read" on public.portal_demands
   for select to authenticated
   using (owner_id = auth.uid() or public.is_prg_staff());
 
+-- Employers may only create their own demand, in the initial status, and
+-- may not plant anything in the deprecated staff_notes column.
 drop policy if exists "employer own demands insert" on public.portal_demands;
 create policy "employer own demands insert" on public.portal_demands
   for insert to authenticated
   with check (
-    (owner_id = auth.uid() and public.current_profile_role() = 'employer')
-    or public.is_prg_staff()
+    staff_notes is null
+    and (
+      (owner_id = auth.uid()
+       and public.current_profile_role() = 'employer'
+       and status = 'Submitted')
+      or public.is_prg_staff()
+    )
   );
 
 drop policy if exists "employer own demands update" on public.portal_demands;
 create policy "employer own demands update" on public.portal_demands
   for update to authenticated
-  using (owner_id = auth.uid() or public.is_prg_staff())
-  with check (owner_id = auth.uid() or public.is_prg_staff());
+  using (
+    (owner_id = auth.uid() and public.current_profile_role() = 'employer')
+    or public.is_prg_staff()
+  )
+  with check (
+    (owner_id = auth.uid() and public.current_profile_role() = 'employer')
+    or public.is_prg_staff()
+  );
+
+-- RLS cannot restrict individual columns, so a trigger stops non-staff from
+-- changing protected fields on update (silently forced back to old values):
+-- an employer cannot approve their own demand, reassign it, or touch notes.
+-- Staff are unrestricted; auth.uid() is null only for service-role/SQL-editor
+-- sessions, which bypass RLS anyway and must stay able to run migrations.
+create or replace function public.protect_portal_demand_fields()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and not public.is_prg_staff() then
+    new.status      := old.status;
+    new.staff_notes := old.staff_notes;
+    new.owner_id    := old.owner_id;
+    new.reference   := old.reference;
+    new.created_at  := old.created_at;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_portal_demand_fields on public.portal_demands;
+create trigger protect_portal_demand_fields
+  before update on public.portal_demands
+  for each row execute function public.protect_portal_demand_fields();
+
+-- Internal staff notes: staff-only table. portal_demands.staff_notes was
+-- readable by the owning employer via the API (own-row RLS cannot hide a
+-- column), so notes move here, existing values are migrated, and the old
+-- column is nulled out (kept only as a deprecated column). Idempotent:
+-- re-running never overwrites notes already in the new table.
+create table if not exists public.portal_demand_staff_notes (
+  demand_id uuid primary key
+    references public.portal_demands(id) on delete cascade,
+  notes text,
+  updated_at timestamptz not null default now(),
+  updated_by uuid references auth.users(id) on delete set null
+);
+alter table public.portal_demand_staff_notes enable row level security;
+
+drop policy if exists "staff only demand notes" on public.portal_demand_staff_notes;
+create policy "staff only demand notes" on public.portal_demand_staff_notes
+  for all to authenticated
+  using (public.is_prg_staff())
+  with check (public.is_prg_staff());
+
+insert into public.portal_demand_staff_notes (demand_id, notes, updated_at)
+select id, staff_notes, updated_at
+from public.portal_demands
+where staff_notes is not null and btrim(staff_notes) <> ''
+on conflict (demand_id) do nothing;
+
+update public.portal_demands set staff_notes = null
+where staff_notes is not null;
+
+comment on column public.portal_demands.staff_notes is
+  'Deprecated: internal notes live in staff-only portal_demand_staff_notes. Do not write here.';
 
 drop policy if exists "staff delete demands" on public.portal_demands;
 create policy "staff delete demands" on public.portal_demands
@@ -180,11 +252,35 @@ create table if not exists public.candidate_applications (
 );
 alter table public.candidate_applications enable row level security;
 
+-- Split policies (was one "for all" own-or-staff policy, which let a
+-- candidate update their own status / delete rows): candidates may read
+-- their own and create new ones in the initial status; only staff may
+-- update (status changes) or delete.
 drop policy if exists "candidate own applications all" on public.candidate_applications;
-create policy "candidate own applications all" on public.candidate_applications
-  for all to authenticated
-  using (owner_id = auth.uid() or public.is_prg_staff())
-  with check (owner_id = auth.uid() or public.is_prg_staff());
+drop policy if exists "candidate own applications read" on public.candidate_applications;
+create policy "candidate own applications read" on public.candidate_applications
+  for select to authenticated
+  using (owner_id = auth.uid() or public.is_prg_staff());
+
+drop policy if exists "candidate own applications insert" on public.candidate_applications;
+create policy "candidate own applications insert" on public.candidate_applications
+  for insert to authenticated
+  with check (
+    owner_id = auth.uid()
+    and public.current_profile_role() = 'candidate'
+    and status = 'Submitted'
+  );
+
+drop policy if exists "staff update applications" on public.candidate_applications;
+create policy "staff update applications" on public.candidate_applications
+  for update to authenticated
+  using (public.is_prg_staff())
+  with check (public.is_prg_staff());
+
+drop policy if exists "staff delete applications" on public.candidate_applications;
+create policy "staff delete applications" on public.candidate_applications
+  for delete to authenticated
+  using (public.is_prg_staff());
 
 -- Portal messaging (employer/candidate <-> PRG staff).
 create table if not exists public.portal_messages (
@@ -196,11 +292,36 @@ create table if not exists public.portal_messages (
 );
 alter table public.portal_messages enable row level security;
 
+-- Split policies (was one "for all" own-or-staff policy, which let a portal
+-- user forge sender_role='staff' messages in their own thread, or edit /
+-- delete messages): portal users read their own thread and may only insert
+-- as their own role; staff insert as 'staff'; update/delete are staff-only.
 drop policy if exists "portal messages own or staff" on public.portal_messages;
-create policy "portal messages own or staff" on public.portal_messages
-  for all to authenticated
-  using (owner_id = auth.uid() or public.is_prg_staff())
-  with check (owner_id = auth.uid() or public.is_prg_staff());
+drop policy if exists "portal messages own or staff read" on public.portal_messages;
+create policy "portal messages own or staff read" on public.portal_messages
+  for select to authenticated
+  using (owner_id = auth.uid() or public.is_prg_staff());
+
+drop policy if exists "portal messages insert" on public.portal_messages;
+create policy "portal messages insert" on public.portal_messages
+  for insert to authenticated
+  with check (
+    (owner_id = auth.uid()
+     and sender_role = public.current_profile_role()
+     and sender_role in ('employer','candidate'))
+    or (public.is_prg_staff() and sender_role = 'staff')
+  );
+
+drop policy if exists "staff update portal messages" on public.portal_messages;
+create policy "staff update portal messages" on public.portal_messages
+  for update to authenticated
+  using (public.is_prg_staff())
+  with check (public.is_prg_staff());
+
+drop policy if exists "staff delete portal messages" on public.portal_messages;
+create policy "staff delete portal messages" on public.portal_messages
+  for delete to authenticated
+  using (public.is_prg_staff());
 
 -- ----------------------------------------------------------------------------
 -- 5. Private storage buckets for documents / CVs.
@@ -221,16 +342,31 @@ on conflict (id) do update
       file_size_limit = excluded.file_size_limit,
       allowed_mime_types = excluded.allowed_mime_types;
 
+-- Role-scoped per bucket (was: any portal user could use either bucket):
+-- employer-documents only for employer-role owners, candidate-cvs only for
+-- candidate-role owners; staff may access both. Owner-folder check retained.
 drop policy if exists "portal files owner or staff" on storage.objects;
 create policy "portal files owner or staff" on storage.objects
   for all to authenticated
   using (
-    bucket_id in ('employer-documents','candidate-cvs')
-    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_prg_staff())
+    (bucket_id = 'employer-documents'
+     and (((storage.foldername(name))[1] = auth.uid()::text
+           and public.current_profile_role() = 'employer')
+          or public.is_prg_staff()))
+    or (bucket_id = 'candidate-cvs'
+     and (((storage.foldername(name))[1] = auth.uid()::text
+           and public.current_profile_role() = 'candidate')
+          or public.is_prg_staff()))
   )
   with check (
-    bucket_id in ('employer-documents','candidate-cvs')
-    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_prg_staff())
+    (bucket_id = 'employer-documents'
+     and (((storage.foldername(name))[1] = auth.uid()::text
+           and public.current_profile_role() = 'employer')
+          or public.is_prg_staff()))
+    or (bucket_id = 'candidate-cvs'
+     and (((storage.foldername(name))[1] = auth.uid()::text
+           and public.current_profile_role() = 'candidate')
+          or public.is_prg_staff()))
   );
 
 -- ----------------------------------------------------------------------------

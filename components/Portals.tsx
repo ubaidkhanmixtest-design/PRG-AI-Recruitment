@@ -6,12 +6,13 @@
 // are enabled in Supabase Auth, registration will return an honest error
 // from Supabase (shown to the user) instead of pretending to work.
 // RLS guarantees employers/candidates only ever see their own rows.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
 import LanguageSelector from "@/components/LanguageSelector";
 import AutoTranslate from "@/components/AutoTranslate";
 import { LANGUAGES, languageByCode } from "@/lib/i18n";
+import { BASE_PATH } from "@/lib/basePath";
 
 export type PortalKind = "employer" | "candidate";
 
@@ -54,6 +55,17 @@ interface CandidateApplication {
   created_at: string;
 }
 
+interface PortalMessage {
+  id: string;
+  owner_id: string;
+  sender_role: string;
+  body: string;
+  created_at: string;
+}
+
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_FILE_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "webp", "doc", "docx"];
+
 const inputCls =
   "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
 const labelCls = "mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500";
@@ -79,6 +91,11 @@ export default function Portal({ kind }: { kind: PortalKind }) {
   const sb = getSupabase();
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  const [messages, setMessages] = useState<PortalMessage[]>([]);
+  const [messageBody, setMessageBody] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
+  const userIdRef = useRef<string | null>(null);
   const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -114,31 +131,62 @@ export default function Portal({ kind }: { kind: PortalKind }) {
   }, [lang]);
 
   const loadData = useCallback(async (client: SupabaseClient, u: User) => {
-    const { data: prof } = await client
-      .from("profiles").select("*").eq("user_id", u.id).maybeSingle();
-    setProfile((prof as Profile) || null);
-    if (kind === "employer") {
-      const { data } = await client
-        .from("portal_demands")
-        .select("id,reference,company_name,status,positions,document_paths,created_at")
-        .order("created_at", { ascending: false });
-      setDemands((data || []) as PortalDemand[]);
-    } else {
-      const { data: cp } = await client
-        .from("candidate_profiles").select("*").eq("owner_id", u.id).maybeSingle();
-      if (cp) {
-        setCand({
-          full_name: cp.full_name || "", phone: cp.phone || "", city: cp.city || "",
-          trade: cp.trade || "", experience: cp.experience_years?.toString() || "",
-          education: cp.education || "", skills: cp.skills || "",
-          languages: cp.languages || "", country: cp.preferred_country || "",
-          passport: cp.passport_status || "Valid passport",
-        });
+    const errors: unknown[] = [];
+    try {
+      const { data: prof, error: profErr } = await client
+        .from("profiles").select("*").eq("user_id", u.id).maybeSingle();
+      if (profErr) errors.push(profErr);
+      const loadedProfile = (prof as Profile) || null;
+      setProfile(loadedProfile);
+      // Role-mismatched accounts (including staff/admin) get the gate below;
+      // do not load portal data for them in this portal.
+      if (loadedProfile && loadedProfile.role !== kind) {
+        setDemands([]); setApplications([]); setMessages([]);
+        return;
       }
-      const { data } = await client
-        .from("candidate_applications").select("*")
+      if (kind === "employer") {
+        const { data, error: err } = await client
+          .from("portal_demands")
+          .select("id,reference,company_name,status,positions,document_paths,created_at")
+          .eq("owner_id", u.id)
+          .order("created_at", { ascending: false });
+        if (err) errors.push(err);
+        else setDemands((data || []) as PortalDemand[]);
+      } else {
+        const { data: cp, error: cpErr } = await client
+          .from("candidate_profiles").select("*").eq("owner_id", u.id).maybeSingle();
+        if (cpErr) errors.push(cpErr);
+        if (cp) {
+          setCand({
+            full_name: cp.full_name || "", phone: cp.phone || "", city: cp.city || "",
+            trade: cp.trade || "", experience: cp.experience_years?.toString() || "",
+            education: cp.education || "", skills: cp.skills || "",
+            languages: cp.languages || "", country: cp.preferred_country || "",
+            passport: cp.passport_status || "Valid passport",
+          });
+        }
+        const { data, error: err } = await client
+          .from("candidate_applications").select("*")
+          .eq("owner_id", u.id)
+          .order("created_at", { ascending: false });
+        if (err) errors.push(err);
+        else setApplications((data || []) as CandidateApplication[]);
+      }
+      const { data: msgs, error: msgErr } = await client
+        .from("portal_messages")
+        .select("id,owner_id,sender_role,body,created_at")
+        .eq("owner_id", u.id)
         .order("created_at", { ascending: false });
-      setApplications((data || []) as CandidateApplication[]);
+      if (msgErr) errors.push(msgErr);
+      else setMessages((msgs || []) as PortalMessage[]);
+    } catch (err) {
+      errors.push(err);
+    } finally {
+      setProfileLoaded(true);
+      if (errors.length) {
+        console.error("Portal data load failed", errors);
+        setError("Could not load your portal data. Please refresh the page or try again.");
+      }
     }
   }, [kind]);
 
@@ -147,22 +195,32 @@ export default function Portal({ kind }: { kind: PortalKind }) {
     sb.auth.getSession().then(({ data }) => {
       const u = data.session?.user || null;
       setUser(u);
-      if (u) loadData(sb, u);
+      if (u) { userIdRef.current = u.id; loadData(sb, u); }
     });
     const { data: sub } = sb.auth.onAuthStateChange((_e, session) => {
       const u = session?.user || null;
       setUser(u);
-      if (u) loadData(sb, u);
-      else { setProfile(null); setDemands([]); setApplications([]); }
+      if (u) {
+        // Only gate on profile load for a newly signed-in user, not on
+        // token refreshes for the same user.
+        if (userIdRef.current !== u.id) setProfileLoaded(false);
+        userIdRef.current = u.id;
+        loadData(sb, u);
+      } else {
+        userIdRef.current = null;
+        setProfile(null); setProfileLoaded(false);
+        setDemands([]); setApplications([]); setMessages([]); setMessageBody("");
+      }
     });
     return () => sub.subscription.unsubscribe();
   }, [sb, loadData]);
 
   async function ensureProfile(client: SupabaseClient, u: User) {
-    const { data: existing } = await client
+    const { data: existing, error: selectErr } = await client
       .from("profiles").select("user_id").eq("user_id", u.id).maybeSingle();
+    if (selectErr) throw selectErr;
     if (existing) return;
-    await client.from("profiles").insert({
+    const { error: insertErr } = await client.from("profiles").insert({
       user_id: u.id,
       role: kind,
       full_name: auth.name || u.user_metadata?.full_name || null,
@@ -171,16 +229,19 @@ export default function Portal({ kind }: { kind: PortalKind }) {
       email: u.email,
       phone: auth.phone || null,
     });
+    if (insertErr) throw insertErr;
   }
 
   async function submitAuth(e: React.FormEvent) {
     e.preventDefault();
     if (!sb) { setError("Portal is not configured yet. Please contact PRG."); return; }
     setBusy(true); setError(""); setNotice("");
+    // Return to this portal (incl. the GitHub Pages subpath), not the site root.
+    const portalUrl = `${window.location.origin}${window.location.pathname}`;
     try {
       if (mode === "forgot") {
         const { error: err } = await sb.auth.resetPasswordForEmail(auth.email, {
-          redirectTo: window.location.origin,
+          redirectTo: portalUrl,
         });
         if (err) throw err;
         setNotice("Password reset email sent. Please check your inbox.");
@@ -188,11 +249,15 @@ export default function Portal({ kind }: { kind: PortalKind }) {
         const { data, error: err } = await sb.auth.signUp({
           email: auth.email,
           password: auth.password,
-          options: { data: { full_name: auth.name, company_name: auth.company, role: kind } },
+          options: {
+            emailRedirectTo: portalUrl,
+            data: { full_name: auth.name, company_name: auth.company, role: kind },
+          },
         });
         if (err) throw err;
         if (data.user && data.session) {
           await ensureProfile(sb, data.user);
+          await loadData(sb, data.user);
           setNotice("Account created. Welcome to the PRG portal.");
         } else {
           setNotice("Account created. Please verify your email, then sign in.");
@@ -203,7 +268,10 @@ export default function Portal({ kind }: { kind: PortalKind }) {
           email: auth.email, password: auth.password,
         });
         if (err) throw err;
-        if (data.user) await ensureProfile(sb, data.user);
+        if (data.user) {
+          await ensureProfile(sb, data.user);
+          await loadData(sb, data.user);
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -214,6 +282,17 @@ export default function Portal({ kind }: { kind: PortalKind }) {
 
   async function uploadFile(bucket: string, file: File): Promise<string> {
     if (!sb || !user) throw new Error("Please sign in first.");
+    if (file.size > MAX_FILE_BYTES) {
+      throw new Error("File is too large. Maximum size is 10 MB.");
+    }
+    const extension = file.name.includes(".")
+      ? file.name.split(".").pop()?.toLowerCase() || ""
+      : "";
+    if (!ALLOWED_FILE_EXTENSIONS.includes(extension)) {
+      throw new Error(
+        "File type not allowed. Please upload a PDF, JPG, PNG, WebP, DOC or DOCX file."
+      );
+    }
     const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, "_")}`;
     const { error: err } = await sb.storage.from(bucket).upload(path, file);
     if (err) throw err;
@@ -254,11 +333,25 @@ export default function Portal({ kind }: { kind: PortalKind }) {
     setBusy(true); setError("");
     try {
       const path = await uploadFile("employer-documents", file);
-      const row = demands.find((d) => d.id === demandId);
+      // Re-fetch current paths so a stale local copy cannot overwrite
+      // documents attached since this page loaded.
+      const { data: row, error: fetchErr } = await sb.from("portal_demands")
+        .select("document_paths").eq("id", demandId).eq("owner_id", user.id)
+        .maybeSingle();
+      if (fetchErr || !row) {
+        throw new Error(
+          "The file was uploaded but could not be attached to your demand. Please contact PRG or try again."
+        );
+      }
+      const currentPaths = Array.isArray(row.document_paths) ? row.document_paths : [];
       const { error: err } = await sb.from("portal_demands")
-        .update({ document_paths: [...(row?.document_paths || []), path] })
-        .eq("id", demandId);
-      if (err) throw err;
+        .update({ document_paths: [...currentPaths, path] })
+        .eq("id", demandId).eq("owner_id", user.id);
+      if (err) {
+        throw new Error(
+          "The file was uploaded but could not be attached to your demand. Please contact PRG or try again."
+        );
+      }
       setNotice("Document uploaded securely.");
       loadData(sb, user);
     } catch (err) {
@@ -318,6 +411,39 @@ export default function Portal({ kind }: { kind: PortalKind }) {
       setError(err instanceof Error ? err.message : "Could not submit application.");
     } finally { setBusy(false); }
   }
+
+  async function sendMessage(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sb || !user) return;
+    const body = messageBody.trim();
+    if (!body) {
+      setError("Please write a message before sending.");
+      return;
+    }
+    if (body.length > 4000) {
+      setError("Message is too long. Maximum length is 4000 characters.");
+      return;
+    }
+    setSendingMessage(true); setError(""); setNotice("");
+    try {
+      const { error: err } = await sb.from("portal_messages").insert({
+        owner_id: user.id, sender_role: kind, body,
+      });
+      if (err) throw err;
+      setMessageBody("");
+      setNotice("Message sent to PRG.");
+      await loadData(sb, user);
+    } catch (err) {
+      console.error("Portal message send failed", err);
+      setError("Could not send your message. Please try again.");
+    } finally { setSendingMessage(false); }
+  }
+
+  const roleMismatch = profileLoaded && !!profile && profile.role !== kind;
+  const correctPortal =
+    profile?.role === "employer" || profile?.role === "candidate"
+      ? profile.role
+      : null;
 
   return (
     <section className="mx-auto w-full max-w-5xl px-4 py-10">
@@ -397,6 +523,31 @@ export default function Portal({ kind }: { kind: PortalKind }) {
             <button className={btnGhost} onClick={() => sb?.auth.signOut()}>Sign Out</button>
           </div>
 
+          {!profileLoaded ? (
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <p className="text-sm font-semibold text-slate-600">Loading your account…</p>
+            </div>
+          ) : roleMismatch ? (
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-black text-brand-950">Wrong portal for this account</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                {correctPortal === "candidate"
+                  ? "This account is registered as a candidate, so it cannot be used in the Employer Portal. Please use the Candidate Portal."
+                  : correctPortal === "employer"
+                    ? "This account is registered as an employer, so it cannot be used in the Candidate Portal. Please use the Employer Portal."
+                    : "This is a PRG staff account. Staff accounts cannot use the employer or candidate portals. Please sign out and use the staff login instead."}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                {correctPortal && (
+                  <a href={`${BASE_PATH}/${correctPortal}-portal`} className={btnGold}>
+                    {correctPortal === "employer" ? "Employer Portal" : "Candidate Portal"}
+                  </a>
+                )}
+                <button className={btnGhost} onClick={() => sb?.auth.signOut()}>Sign Out</button>
+              </div>
+            </div>
+          ) : (
+          <>
           {kind === "employer" ? (
             <>
               <form onSubmit={submitDemand} className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
@@ -540,6 +691,54 @@ export default function Portal({ kind }: { kind: PortalKind }) {
                 )}
               </div>
             </>
+          )}
+
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 className="text-lg font-black text-brand-950">Messages</h3>
+            <p className="mt-2 text-sm text-slate-500">
+              Message PRG and see replies from the PRG team here.
+            </p>
+            {messages.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-500">No messages yet. Send a message to PRG below.</p>
+            ) : (
+              <ul className="mt-4 space-y-3">
+                {messages.map((m) => (
+                  <li key={m.id} className="rounded-2xl border border-slate-200 p-4">
+                    <p className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <span className="font-extrabold text-brand-950">
+                        {m.sender_role === "staff" ? "PRG Team" : "You"}
+                      </span>
+                      <span className="text-slate-500">
+                        {new Date(m.created_at).toLocaleString()}
+                      </span>
+                    </p>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
+                      {m.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <form onSubmit={sendMessage} className="mt-4 grid gap-3">
+              <Field label="Your Message">
+                <textarea
+                  required
+                  rows={4}
+                  maxLength={4000}
+                  className={inputCls}
+                  placeholder="Write your message to PRG…"
+                  value={messageBody}
+                  onChange={(e) => setMessageBody(e.target.value)}
+                />
+              </Field>
+              <div>
+                <button className={btnGold} disabled={sendingMessage} aria-busy={sendingMessage}>
+                  {sendingMessage ? "Please wait…" : "Send Message"}
+                </button>
+              </div>
+            </form>
+          </div>
+          </>
           )}
         </div>
       )}

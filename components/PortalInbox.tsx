@@ -61,6 +61,22 @@ const StatusBadge = ({ status }: { status: string }) => (
   </span>
 );
 
+// A status stored in the DB may not be in the known list (legacy/manual
+// value). Render it as an extra disabled option so the <select> shows the
+// true current status instead of silently displaying the first option.
+const statusOptions = (statuses: readonly string[], current: string) => (
+  <>
+    {current && !statuses.includes(current) && (
+      <option value={current} disabled>
+        {current} (current)
+      </option>
+    )}
+    {statuses.map((status) => (
+      <option key={status} value={status}>{status}</option>
+    ))}
+  </>
+);
+
 function formatDate(value?: string | null) {
   if (!value) return "Date unavailable";
   const date = new Date(value);
@@ -252,7 +268,7 @@ export default function PortalInbox({
             : current,
         );
       },
-      "Staff notes saved. Notes are internal and not shown to the employer.",
+      "Staff notes saved to the staff-only notes table. The employer cannot see them.",
     );
 
   const changeApplicationStatus = (
@@ -527,9 +543,7 @@ export default function PortalInbox({
                         changeDemandStatus(demand, event.target.value as PortalDemandStatus)
                       }
                     >
-                      {PORTAL_DEMAND_STATUSES.map((status) => (
-                        <option key={status} value={status}>{status}</option>
-                      ))}
+                      {statusOptions(PORTAL_DEMAND_STATUSES, demand.status)}
                     </select>
                   </div>
                 </div>
@@ -590,9 +604,7 @@ export default function PortalInbox({
                         changeApplicationStatus(application, event.target.value as PortalApplicationStatus)
                       }
                     >
-                      {PORTAL_APPLICATION_STATUSES.map((status) => (
-                        <option key={status} value={status}>{status}</option>
-                      ))}
+                      {statusOptions(PORTAL_APPLICATION_STATUSES, application.status)}
                     </select>
                   </div>
                 </div>
@@ -806,7 +818,7 @@ export default function PortalInbox({
                 htmlFor="demand-staff-notes"
                 className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500"
               >
-                Staff notes (internal — employer cannot see these)
+                Staff notes (internal, staff-only — employer cannot see these)
               </label>
               <textarea
                 id="demand-staff-notes"
@@ -829,9 +841,7 @@ export default function PortalInbox({
                   changeDemandStatus(selectedDemand, event.target.value as PortalDemandStatus)
                 }
               >
-                {PORTAL_DEMAND_STATUSES.map((status) => (
-                  <option key={status} value={status}>{status}</option>
-                ))}
+                {statusOptions(PORTAL_DEMAND_STATUSES, selectedDemand.status)}
               </select>
               <button
                 type="button"
@@ -904,9 +914,7 @@ export default function PortalInbox({
                   changeApplicationStatus(selectedApplication, event.target.value as PortalApplicationStatus)
                 }
               >
-                {PORTAL_APPLICATION_STATUSES.map((status) => (
-                  <option key={status} value={status}>{status}</option>
-                ))}
+                {statusOptions(PORTAL_APPLICATION_STATUSES, selectedApplication.status)}
               </select>
               {candidateByOwner.get(selectedApplication.owner_id)?.cv_path && (
                 <button

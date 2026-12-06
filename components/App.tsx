@@ -287,8 +287,24 @@ export default function App() {
     path: string,
   ) => {
     if (!sb || !session) throw new Error("Staff login is required to open portal files.");
-    const url = await portalFileUrl(sb, bucket, path);
-    window.open(url, "_blank", "noopener,noreferrer");
+    // Open the tab synchronously, inside the click's user gesture: opening
+    // after the await below gets popup-blocked. (No "noopener" feature here
+    // because it makes window.open return null; opener is cleared instead.)
+    const tab = window.open("about:blank", "_blank");
+    if (!tab)
+      throw new Error(
+        "Browser blocked the new tab. Allow pop-ups for this site, then try again.",
+      );
+    tab.opener = null;
+    try {
+      const url = await portalFileUrl(sb, bucket, path);
+      tab.location.href = url;
+    } catch (err) {
+      tab.close();
+      throw err instanceof Error
+        ? err
+        : new Error("File could not be opened. Please try again.");
+    }
   };
 
   const handleInquiryConvert = async (
