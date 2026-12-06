@@ -182,7 +182,6 @@
  "Register as Candidate": "Als Kandidat registrieren",
  "Register your profile": "Profil registrieren",
  "Submit Another Demand": "Weitere Anforderung einreichen",
- "WhatsApp: to be added": "WhatsApp: wird hinzugefügt",
  "Candidate Registration": "Kandidatenregistrierung",
  "Long-Term Partnerships": "Langfristige Partnerschaften",
  "Online video interview": "Online-Videointerview",
@@ -694,5 +693,8 @@
  "You": "Sie",
  "Your Message": "Ihre Nachricht",
  "Write your message to PRG…": "Schreiben Sie Ihre Nachricht an PRG…",
- "Send Message": "Nachricht senden"
+ "Send Message": "Nachricht senden",
+ "Chat on WhatsApp": "Auf WhatsApp chatten",
+ "Message PRG on WhatsApp for a quick response.": "Senden Sie PRG eine WhatsApp-Nachricht für eine schnelle Antwort.",
+ "Chat with PRG on WhatsApp": "Mit PRG auf WhatsApp chatten"
 }

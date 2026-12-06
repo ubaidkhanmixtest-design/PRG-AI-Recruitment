@@ -182,7 +182,6 @@
  "Register as Candidate": "Aday Olarak Kaydol",
  "Register your profile": "Profilinizi kaydedin",
  "Submit Another Demand": "Başka Talep Gönder",
- "WhatsApp: to be added": "WhatsApp: eklenecek",
  "Candidate Registration": "Aday Kaydı",
  "Long-Term Partnerships": "Uzun Vadeli Ortaklıklar",
  "Online video interview": "Çevrimiçi video mülakat",
@@ -694,5 +693,8 @@
  "You": "Siz",
  "Your Message": "Mesajınız",
  "Write your message to PRG…": "PRG'ye mesajınızı yazın…",
- "Send Message": "Mesaj Gönder"
+ "Send Message": "Mesaj Gönder",
+ "Chat on WhatsApp": "WhatsApp'ta sohbet edin",
+ "Message PRG on WhatsApp for a quick response.": "Hızlı yanıt için PRG'ye WhatsApp'tan mesaj gönderin.",
+ "Chat with PRG on WhatsApp": "PRG ile WhatsApp'ta sohbet edin"
 }

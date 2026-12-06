@@ -182,7 +182,6 @@
  "Register as Candidate": "उम्मीदवार के रूप में पंजीकरण करें",
  "Register your profile": "अपनी प्रोफ़ाइल पंजीकृत करें",
  "Submit Another Demand": "एक और माँग जमा करें",
- "WhatsApp: to be added": "WhatsApp: जोड़ा जाना है",
  "Candidate Registration": "उम्मीदवार पंजीकरण",
  "Long-Term Partnerships": "दीर्घकालिक साझेदारी",
  "Online video interview": "ऑनलाइन वीडियो साक्षात्कार",
@@ -694,5 +693,8 @@
  "You": "आप",
  "Your Message": "आपका संदेश",
  "Write your message to PRG…": "PRG को अपना संदेश लिखें…",
- "Send Message": "संदेश भेजें"
+ "Send Message": "संदेश भेजें",
+ "Chat on WhatsApp": "WhatsApp पर चैट करें",
+ "Message PRG on WhatsApp for a quick response.": "त्वरित जवाब के लिए PRG को WhatsApp पर संदेश भेजें।",
+ "Chat with PRG on WhatsApp": "PRG के साथ WhatsApp पर चैट करें"
 }

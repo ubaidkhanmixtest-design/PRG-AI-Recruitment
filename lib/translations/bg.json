@@ -182,7 +182,6 @@
  "Register as Candidate": "Регистрация като кандидат",
  "Register your profile": "Регистрирайте профила си",
  "Submit Another Demand": "Подаване на друга заявка",
- "WhatsApp: to be added": "WhatsApp: ще бъде добавен",
  "Candidate Registration": "Регистрация на кандидат",
  "Long-Term Partnerships": "Дългосрочни партньорства",
  "Online video interview": "Онлайн видео интервю",
@@ -694,5 +693,8 @@
  "You": "Вие",
  "Your Message": "Вашето съобщение",
  "Write your message to PRG…": "Напишете съобщението си до PRG…",
- "Send Message": "Изпрати съобщение"
+ "Send Message": "Изпрати съобщение",
+ "Chat on WhatsApp": "Чат в WhatsApp",
+ "Message PRG on WhatsApp for a quick response.": "Изпратете съобщение до PRG в WhatsApp за бърз отговор.",
+ "Chat with PRG on WhatsApp": "Чат с PRG в WhatsApp"
 }

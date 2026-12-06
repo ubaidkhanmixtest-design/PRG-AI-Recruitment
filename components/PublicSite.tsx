@@ -8,6 +8,19 @@ import LanguageSelector from "@/components/LanguageSelector";
 import AutoTranslate from "@/components/AutoTranslate";
 import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } from "@/lib/i18n";
 
+const WHATSAPP_DISPLAY = "+92 310 5415474";
+const WHATSAPP_URL = "https://wa.me/923105415474";
+
+function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" fill="currentColor" opacity="0.18" />
+      <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6a6.4 6.4 0 0 0 2.7 2.7l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.4.1.4.3.4.5v.6c0 .3-.1.6-.5.8-2.9 1.2-7.3-3.2-6.1-6.1.2-.4.4-.7.6-1Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 const SERVICES = [
   {
     id: "bulk-manpower",
@@ -1047,6 +1060,16 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 : <button onClick={openLogin} className="btn-navy mt-6 w-full">{t("staffLogin")} →</button>}
             </article>
           </div>
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-[2rem] border border-emerald-200 bg-emerald-50 px-6 py-5 text-center sm:flex-row sm:text-left">
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-card"><WhatsAppIcon className="h-7 w-7" /></span>
+              <div>
+                <p className="text-lg font-black text-brand-950">Chat on WhatsApp</p>
+                <p className="text-sm font-semibold text-slate-600">Message PRG on WhatsApp for a quick response.</p>
+              </div>
+            </div>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#128C4B] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#0E7A40]">{WHATSAPP_DISPLAY}</a>
+          </div>
         </section>
 
 
@@ -1148,7 +1171,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <li><a href="#vision" className="hover:text-goldlight">Vision, Mission & Values</a></li>
               <li><a href="#why-prg" className="hover:text-goldlight">Why PRG</a></li>
               <li><a href="#team" className="hover:text-goldlight">Our Team</a></li>
-              <li><a href="#contact" className="hover:text-goldlight">{t("contact")}</a></li><li><a href="#privacy" className="hover:text-goldlight">{t("privacy")}</a></li><li><a href="#terms" className="hover:text-goldlight">{t("terms")}</a></li><li className="text-slate-400">Official email: to be added</li><li className="text-slate-400">WhatsApp: to be added</li><li className="text-slate-400">Social media: to be added</li>
+              <li><a href="#contact" className="hover:text-goldlight">{t("contact")}</a></li><li><a href="#privacy" className="hover:text-goldlight">{t("privacy")}</a></li><li><a href="#terms" className="hover:text-goldlight">{t("terms")}</a></li><li className="text-slate-400">Official email: to be added</li><li>WhatsApp: <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{WHATSAPP_DISPLAY}</a></li><li className="text-slate-400">Social media: to be added</li>
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -1174,6 +1197,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         </nav>
       )}
 
+
+      <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with PRG on WhatsApp" title="Chat on WhatsApp"
+        className="fixed bottom-24 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_14px_35px_rgba(18,140,75,0.45)] ring-2 ring-white transition hover:scale-105 hover:bg-[#1EBE5B] focus:outline-none focus:ring-4 focus:ring-emerald-300 lg:bottom-6 lg:end-6">
+        <WhatsAppIcon className="h-8 w-8" />
+      </a>
 
       {countriesOpen && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-brand-950/80 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="all-countries-title" onClick={() => setCountriesOpen(false)}>
