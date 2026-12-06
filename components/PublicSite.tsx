@@ -4,6 +4,7 @@ import { COUNTRIES, TRADES } from "@/lib/data";
 import Logo from "@/components/Logo";
 import { InstallAppButton } from "@/components/InstallPrompt";
 import LanguageSelector from "@/components/LanguageSelector";
+import AutoTranslate from "@/components/AutoTranslate";
 import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } from "@/lib/i18n";
 
 const SERVICES = [
@@ -324,6 +325,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
 
   return (
     <div id="top" className="min-h-screen bg-mist pb-[76px] text-slate-800 lg:pb-0">
+      <AutoTranslate lang={lang} />
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:font-extrabold focus:text-brand-950 focus:shadow-premium">Skip to main content</a>
       <header className="sticky top-0 z-40 shadow-[0_18px_45px_rgba(7,24,46,0.22)]" onMouseLeave={() => setOpenMenu(null)} onKeyDown={(e) => { if (e.key === "Escape") closeMenus(); }}>
         <div className="bg-brand-900 text-white">

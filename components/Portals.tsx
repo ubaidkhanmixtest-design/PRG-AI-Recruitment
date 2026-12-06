@@ -9,6 +9,9 @@
 import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
+import LanguageSelector from "@/components/LanguageSelector";
+import AutoTranslate from "@/components/AutoTranslate";
+import { LANGUAGES, languageByCode } from "@/lib/i18n";
 
 export type PortalKind = "employer" | "candidate";
 
@@ -94,6 +97,21 @@ export default function Portal({ kind }: { kind: PortalKind }) {
   const [apply, setApply] = useState({ job_title: "", industry: "Construction", country: "", message: "" });
 
   const title = kind === "employer" ? "Employer Portal" : "Candidate Portal";
+  const [lang, setLang] = useState("en");
+  const changeLang = (code: string) => {
+    setLang(code);
+    try { window.localStorage.setItem("prg-language", code); } catch {}
+  };
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("prg-language");
+      if (stored && LANGUAGES.some((l) => l.code === stored)) setLang(stored);
+    } catch {}
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = languageByCode(lang).rtl ? "rtl" : "ltr";
+  }, [lang]);
 
   const loadData = useCallback(async (client: SupabaseClient, u: User) => {
     const { data: prof } = await client
@@ -303,6 +321,11 @@ export default function Portal({ kind }: { kind: PortalKind }) {
 
   return (
     <section className="mx-auto w-full max-w-5xl px-4 py-10">
+      <AutoTranslate lang={lang} />
+      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-brand-900 px-4 py-2 text-white">
+        <span className="text-xs font-extrabold uppercase tracking-[0.18em]">Prime Recruitment Group</span>
+        <LanguageSelector lang={lang} detected={null} onChange={changeLang} />
+      </div>
       <div className="rounded-3xl bg-brand-950 p-6 text-white shadow-xl sm:p-8">
         <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-goldlight">
           Prime Recruitment Group
