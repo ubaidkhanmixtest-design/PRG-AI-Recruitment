@@ -1,4 +1,5 @@
 import "./globals.css";
+import { BASE_PATH } from "@/lib/basePath";
 import type { Metadata, Viewport } from "next";
 import InstallPrompt from "@/components/InstallPrompt";
 
@@ -11,15 +12,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://prg-ai-recruitment.netlify.app"),
   alternates: { canonical: "https://prg-ai-recruitment.netlify.app" },
-  manifest: "/manifest.webmanifest",
+  manifest: `${BASE_PATH}/manifest.webmanifest`,
   icons: {
     icon: [
-      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icons/icon-512.png", type: "image/png", sizes: "512x512" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: `${BASE_PATH}/icons/icon-192.png`, type: "image/png", sizes: "192x192" },
+      { url: `${BASE_PATH}/icons/icon-512.png`, type: "image/png", sizes: "512x512" },
+      { url: `${BASE_PATH}/icon.svg`, type: "image/svg+xml" },
     ],
-    shortcut: ["/icons/icon-192.png"],
-    apple: [{ url: "/icons/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    shortcut: [`${BASE_PATH}/icons/icon-192.png`],
+    apple: [{ url: `${BASE_PATH}/icons/apple-touch-icon.png`, type: "image/png", sizes: "180x180" }],
   },
   appleWebApp: {
     capable: true,
@@ -95,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/images/business-meeting.webp" fetchPriority="high" />
+        <link rel="preload" as="image" href={`${BASE_PATH}/images/business-meeting.webp`} fetchPriority="high" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body>

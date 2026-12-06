@@ -1,7 +1,10 @@
 /* Prime Recruitment Group service worker.
    Safe caching only: static app-shell assets from this origin.
    Never caches Supabase API/auth responses, form POSTs, or cross-origin data. */
-const CACHE = "prg-static-v1";
+const CACHE = "prg-static-v2";
+// Works at domain root (Netlify) and under a subpath (GitHub Pages):
+// derive the base from this worker's own scope.
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -10,7 +13,7 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
-];
+].map((path) => BASE + path);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -34,11 +37,11 @@ self.addEventListener("activate", (event) => {
 function isCacheableStatic(url) {
   return (
     url.origin === self.location.origin &&
-    (url.pathname.startsWith("/_next/static/") ||
-      url.pathname.startsWith("/images/") ||
-      url.pathname.startsWith("/icons/") ||
-      url.pathname === "/icon.svg" ||
-      url.pathname === "/manifest.webmanifest")
+    (url.pathname.startsWith(BASE + "/_next/static/") ||
+      url.pathname.startsWith(BASE + "/images/") ||
+      url.pathname.startsWith(BASE + "/icons/") ||
+      url.pathname === BASE + "/icon.svg" ||
+      url.pathname === BASE + "/manifest.webmanifest")
   );
 }
 
@@ -57,10 +60,10 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("/", copy)).catch(() => {});
+          caches.open(CACHE).then((cache) => cache.put(BASE + "/", copy)).catch(() => {});
           return response;
         })
-        .catch(() => caches.match("/"))
+        .catch(() => caches.match(BASE + "/"))
     );
     return;
   }

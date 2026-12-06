@@ -1,4 +1,5 @@
 "use client";
+import { BASE_PATH } from "@/lib/basePath";
 import { useEffect, useState } from "react";
 import { COUNTRIES, TRADES } from "@/lib/data";
 import Logo from "@/components/Logo";
@@ -315,7 +316,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
       key: "jobseekers", label: "Job Seekers", heading: "For job seekers",
       intro: "Register your trade, track your application and stay safe from recruitment scams.",
       links: [
-        { label: "Candidate Portal", href: "/candidate-portal", text: "Sign in or create your candidate account, complete your profile and track your application." },
+        { label: "Candidate Portal", href: `${BASE_PATH}/candidate-portal`, text: "Sign in or create your candidate account, complete your profile and track your application." },
         { label: "Candidate Registration", href: "#candidates", text: "Register your trade, experience and preferred country." },
         { label: "Candidate document checklist", href: "#resources", text: "Keep essential documents ready." },
         { label: "Avoid recruitment scams", href: "#resources", text: "Verify jobs, documents and payment requests." },
@@ -368,7 +369,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <a className="nav-link font-bold" href="#contact" onMouseEnter={() => setOpenMenu(null)}>{t("contact")}</a>
             </nav>
             <div className="flex items-center gap-2">
-              <a href="/employer-portal" className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">{t("employerLogin")}</a>
+              <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">{t("employerLogin")}</a>
               <a href="#demand" className="btn-gold hidden sm:inline-flex">{t("submitDemand")}</a>
               <InstallAppButton className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:px-3 sm:text-sm xl:hidden" />
               <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-2.5 text-sm font-bold text-white sm:px-3 xl:hidden"
@@ -426,8 +427,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   <a href="#candidates" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("registerCandidate")}</a>
                 </div>
                 <div className="mt-1 grid grid-cols-2 gap-2">
-                  <a href="/employer-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("employerLogin")}</a>
-                  <a href="/candidate-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("candidatePortal")}</a>
+                  <a href={`${BASE_PATH}/employer-portal`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("employerLogin")}</a>
+                  <a href={`${BASE_PATH}/candidate-portal`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("candidatePortal")}</a>
                 </div>
                 <InstallAppButton className="mt-1 w-full rounded-xl bg-gold px-4 py-3 font-extrabold text-brand-950 transition hover:bg-goldlight" />
                 {demoMode && onOpenDemo
@@ -443,7 +444,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         {/* Hero: clear employer and candidate paths */}
         <section className="relative overflow-hidden bg-brand-950 text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/business-meeting.webp" alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high" width={1920} height={1280} decoding="async"
+          <img src={`${BASE_PATH}/images/business-meeting.webp`} alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high" width={1920} height={1280} decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-35" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(100deg,rgba(7,24,46,0.96)_0%,rgba(7,24,46,0.88)_48%,rgba(11,36,64,0.62)_100%)]" />
           <GlobalWallpaper />
@@ -595,7 +596,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <figure className="relative mt-9 overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/construction-workers.webp" alt="Construction workers in safety helmets and vests at a building site" loading="lazy" width={1920} height={1280} decoding="async"
+              <img src={`${BASE_PATH}/images/construction-workers.webp`} alt="Construction workers in safety helmets and vests at a building site" loading="lazy" width={1920} height={1280} decoding="async"
                 className="aspect-[16/10] w-full object-cover object-top sm:aspect-[21/9]" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/45 to-transparent p-6 pt-16 text-white sm:p-8 sm:pt-20">
                 <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Skilled & General Workforce</p>
@@ -754,7 +755,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <figure className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-gold/40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/vision-mission.webp" alt="Professionals reviewing a world map while planning international recruitment" loading="lazy" width={1920} height={1280} decoding="async"
+              <img src={`${BASE_PATH}/images/vision-mission.webp`} alt="Professionals reviewing a world map while planning international recruitment" loading="lazy" width={1920} height={1280} decoding="async"
                 className="aspect-[16/10] w-full object-cover object-center sm:aspect-[21/9]" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent p-6 pt-16 text-left sm:p-8 sm:pt-20">
                 <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Vision · Mission · Values</p>
@@ -831,7 +832,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               </div>
               <figure className="relative overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/workforce.webp" alt="Workers from manufacturing and hospitality sectors in professional uniforms" loading="lazy" width={1920} height={1280} decoding="async"
+                <img src={`${BASE_PATH}/images/workforce.webp`} alt="Workers from manufacturing and hospitality sectors in professional uniforms" loading="lazy" width={1920} height={1280} decoding="async"
                   className="aspect-[16/10] w-full object-cover object-left-top sm:aspect-[16/9]" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/35 to-transparent p-5 pt-14 text-white">
                   <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-goldlight">People Ready To Work</p>
@@ -1028,14 +1029,14 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <h3 className="mt-5 text-2xl font-black">I am an Employer</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">Submit your company manpower demand with trade, quantity, salary and terms for PRG review.</p>
               <a href="#demand" className="btn-gold mt-6 w-full">{t("hireWorkforce")} →</a>
-              <a href="/employer-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("employerLogin")} →</a>
+              <a href={`${BASE_PATH}/employer-portal`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("employerLogin")} →</a>
             </article>
             <article className="rounded-[2rem] bg-brand-900 p-7 text-white shadow-premium ring-1 ring-gold/50">
               <span className="text-4xl" aria-hidden="true">👷</span>
               <h3 className="mt-5 text-2xl font-black">I am a Candidate</h3>
               <p className="mt-3 text-sm leading-7 text-[#FBF8F1]">Register your trade, experience, preferred country and passport status for suitable opportunities.</p>
               <a href="#candidates" className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-950 shadow-sm hover:bg-[#FBF8F1]">Candidate Registration →</a>
-              <a href="/candidate-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("candidatePortal")} →</a>
+              <a href={`${BASE_PATH}/candidate-portal`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("candidatePortal")} →</a>
             </article>
             <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-card">
               <span className="text-4xl" aria-hidden="true">🔐</span>
@@ -1078,7 +1079,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 </ul>
                 <div className="mt-10 border-t border-white/15 pt-6">
                   <p className="text-sm text-slate-300">Already working with PRG?</p>
-                  <a href="/employer-portal" className="mt-2 inline-block font-extrabold text-goldlight hover:text-white">{t("employerLogin")} →</a>
+                  <a href={`${BASE_PATH}/employer-portal`} className="mt-2 inline-block font-extrabold text-goldlight hover:text-white">{t("employerLogin")} →</a>
                 </div>
               </div>
             </div>
@@ -1151,8 +1152,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a href="/employer-portal" className="hover:text-goldlight">{t("employerLogin")}</a></li>
-              <li><a href="/candidate-portal" className="hover:text-goldlight">{t("candidatePortal")}</a></li>
+              <li><a href={`${BASE_PATH}/employer-portal`} className="hover:text-goldlight">{t("employerLogin")}</a></li>
+              <li><a href={`${BASE_PATH}/candidate-portal`} className="hover:text-goldlight">{t("candidatePortal")}</a></li>
               <li>{demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
                 : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">{t("staffLogin")} →</button>}</li>
@@ -1607,7 +1608,7 @@ function StaffLogin({ sb, lang = "en", close }: { sb: any; lang?: string; close:
           <div className="relative">
             <Logo tone="light" size="compact" />
             <h2 className="mt-6 text-2xl font-black">{t("staffLogin")}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">Authorized PRG staff sign in here. Employers and candidates use their separate portals: <a href="/employer-portal" className="font-extrabold text-goldlight hover:text-white">{t("employerLogin")}</a> · <a href="/candidate-portal" className="font-extrabold text-goldlight hover:text-white">{t("candidatePortal")}</a>.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Authorized PRG staff sign in here. Employers and candidates use their separate portals: <a href={`${BASE_PATH}/employer-portal`} className="font-extrabold text-goldlight hover:text-white">{t("employerLogin")}</a> · <a href={`${BASE_PATH}/candidate-portal`} className="font-extrabold text-goldlight hover:text-white">{t("candidatePortal")}</a>.</p>
           </div>
         </div>
         <div className="p-7">

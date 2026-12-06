@@ -1,4 +1,5 @@
 "use client";
+import { BASE_PATH } from "@/lib/basePath";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DB, Rec, seed, uid, today, money, STAGES, COUNTRIES, TRADES, DOC_TYPES } from "@/lib/data";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
@@ -170,8 +171,8 @@ export default function App() {
           <h1 className="text-2xl font-black text-brand-950">Staff Access Only</h1>
           <p className="mt-3 text-sm leading-6 text-slate-600">This dashboard is only for authorized PRG staff. Employer and candidate accounts cannot view PRG candidates, employers or internal data.</p>
           <div className="mt-6 grid gap-3">
-            <a href="/employer-portal" className="rounded-xl bg-brand-950 px-4 py-3 text-sm font-bold text-white">Employer Portal</a>
-            <a href="/candidate-portal" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-brand-950">Candidate Portal</a>
+            <a href={`${BASE_PATH}/employer-portal`} className="rounded-xl bg-brand-950 px-4 py-3 text-sm font-bold text-white">Employer Portal</a>
+            <a href={`${BASE_PATH}/candidate-portal`} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-brand-950">Candidate Portal</a>
             <button onClick={() => sb?.auth.signOut()} className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-500">Sign out</button>
           </div>
         </div>

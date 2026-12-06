@@ -1,4 +1,5 @@
 "use client";
+import { BASE_PATH } from "@/lib/basePath";
 
 import { useCallback, useEffect, useState } from "react";
 
@@ -89,7 +90,7 @@ export default function InstallPrompt() {
   useEffect(() => {
     // Register the service worker only in production.
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(`${BASE_PATH}/sw.js`).catch(() => {});
     }
 
     setPlatform(detectPlatform());
@@ -196,7 +197,7 @@ export default function InstallPrompt() {
         >
           <div className="flex items-start gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
+            <img src={`${BASE_PATH}/icons/icon-192.png`} alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-extrabold">Install PRG App</p>
               <p className="mt-0.5 text-xs leading-5 text-slate-300">
@@ -245,7 +246,7 @@ export default function InstallPrompt() {
           >
             <div className="flex items-start gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icons/icon-192.png" alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-2xl" />
+              <img src={`${BASE_PATH}/icons/icon-192.png`} alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-2xl" />
               <div className="min-w-0 flex-1">
                 <h2 id="prg-install-title" className="text-lg font-black">Install PRG App</h2>
                 <p className="mt-1 text-sm leading-6 text-slate-300">
