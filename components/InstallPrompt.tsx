@@ -66,17 +66,17 @@ export function InstallAppButton({
 }
 
 const ANDROID_STEPS = [
-  "Ye link Chrome browser mein kholo. WhatsApp ya Facebook ke andar wale browser se install nahi hota.",
-  "Upar right side par menu ⋮ dabao.",
-  "“Install app” ya “Add to Home screen” dabao.",
-  "“Install” ya “Add” dabao — PRG app home screen par aa jayegi.",
+  "Open this link in the Chrome browser. Installation is not available from the in-app browser in WhatsApp or Facebook.",
+  "Tap the ⋮ menu at the top right.",
+  "Tap “Install app” or “Add to Home screen”.",
+  "Tap “Install” or “Add” — the PRG app will appear on your home screen.",
 ];
 
 const IOS_STEPS = [
-  "Ye link Safari browser mein kholo.",
-  "Neeche Share button dabao (box se upar nikalta arrow wala icon).",
-  "“Add to Home Screen” dabao.",
-  "“Add” dabao — PRG app home screen par aa jayegi.",
+  "Open this link in the Safari browser.",
+  "Tap the Share button at the bottom (the box with an arrow pointing up).",
+  "Tap “Add to Home Screen”.",
+  "Tap “Add” — the PRG app will appear on your home screen.",
 ];
 
 export default function InstallPrompt() {
@@ -176,7 +176,7 @@ export default function InstallPrompt() {
     >
       <h3 className="text-sm font-extrabold text-white">
         {title}
-        {highlight && <span className="ml-2 rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] font-extrabold text-[#07182E]">Aap ke phone ke liye</span>}
+        {highlight && <span className="ml-2 rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] font-extrabold text-[#07182E]">For your phone</span>}
       </h3>
       <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-6 text-slate-200">
         {steps.map((step) => (
@@ -247,15 +247,15 @@ export default function InstallPrompt() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icons/icon-192.png" alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-2xl" />
               <div className="min-w-0 flex-1">
-                <h2 id="prg-install-title" className="text-lg font-black">PRG App Install Karo</h2>
+                <h2 id="prg-install-title" className="text-lg font-black">Install PRG App</h2>
                 <p className="mt-1 text-sm leading-6 text-slate-300">
-                  Bilkul free hai. Install karne ke baad PRG home screen se app ki tarah khulegi.
+                  It is completely free. After installation, PRG will open from your home screen like an app.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                aria-label="Band karo"
+                aria-label="Close"
                 className="shrink-0 rounded-full px-2 py-1 text-slate-300 transition hover:bg-white/10 hover:text-white"
               >
                 ✕
@@ -264,7 +264,7 @@ export default function InstallPrompt() {
 
             {installed ? (
               <p className="mt-4 rounded-2xl border border-[#B08D57]/60 bg-[#B08D57]/10 p-4 text-sm font-bold text-slate-100">
-                PRG app pehle se install hai. Home screen par PRG icon se kholo.
+                The PRG app is already installed. Open it from the PRG icon on your home screen.
               </p>
             ) : (
               <>
@@ -274,7 +274,7 @@ export default function InstallPrompt() {
                     onClick={nativeInstall}
                     className="mt-4 w-full rounded-full bg-[#B08D57] px-5 py-3 text-sm font-extrabold text-[#07182E] transition hover:bg-[#D6B25E]"
                   >
-                    ⬇ Abhi Install Karo
+                    ⬇ Install Now
                   </button>
                 )}
                 <div className="mt-4 grid gap-3">
@@ -292,8 +292,8 @@ export default function InstallPrompt() {
                 </div>
                 <p className="mt-4 text-xs leading-5 text-slate-400">
                   {platform === "ios"
-                    ? "Agar “Add to Home Screen” nazar na aaye to link ko Safari mein kholo, phir Share button dabao."
-                    : "Agar “Install app” nazar na aaye to pehle link ko Chrome mein kholo, phir menu ⋮ mein dekho."}
+                    ? "If you do not see “Add to Home Screen”, open the link in Safari, then tap the Share button."
+                    : "If you do not see “Install app”, first open the link in Chrome, then check the ⋮ menu."}
                 </p>
               </>
             )}
@@ -303,7 +303,7 @@ export default function InstallPrompt() {
               onClick={() => setModalOpen(false)}
               className="mt-5 w-full rounded-full border border-white/25 px-5 py-3 text-sm font-extrabold text-slate-100 transition hover:bg-white/10"
             >
-              Band Karo
+              Close
             </button>
           </div>
         </div>
