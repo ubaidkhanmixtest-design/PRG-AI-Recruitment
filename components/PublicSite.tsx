@@ -211,7 +211,7 @@ const TEAM_MEMBERS: { name: string; designation: string; photo: string; role?: s
   // { name: "Real Name", designation: "Designation", photo: "/team/staff-1.jpg", role: "Short role line" },
 ];
 
-type MenuKey = "services" | "sectors" | "countries" | "resources" | null;
+type MenuKey = "services" | "sectors" | "countries" | "resources" | "jobseekers" | null;
 
 export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: any; demoMode?: boolean; onOpenDemo?: () => void }) {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -273,6 +273,16 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         { label: "Our Vision & Process", href: "#vision", text: "How PRG works from demand to deployment." },
       ],
     },
+    {
+      key: "jobseekers", label: "Job Seekers", heading: "For job seekers",
+      intro: "Register your trade, track your application and stay safe from recruitment scams.",
+      links: [
+        { label: "Candidate Portal", href: "/candidate-portal", text: "Sign in or create your candidate account, complete your profile and track your application." },
+        { label: "Candidate Registration", href: "#candidates", text: "Register your trade, experience and preferred country." },
+        { label: "Candidate document checklist", href: "#resources", text: "Keep essential documents ready." },
+        { label: "Avoid recruitment scams", href: "#resources", text: "Verify jobs, documents and payment requests." },
+      ],
+    },
   ];
 
   return (
@@ -298,7 +308,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
               <a className="nav-link font-bold" href="#top" onMouseEnter={() => setOpenMenu(null)}>Home</a>
               <a className="nav-link font-bold" href="#about" onMouseEnter={() => setOpenMenu(null)}>About Us</a>
-              {menus.map((menu) => (
+              {menus.filter((menu) => menu.key !== "jobseekers").map((menu) => (
                 <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
                   onMouseEnter={() => setOpenMenu(menu.key)}
                   onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
@@ -307,11 +317,18 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 </button>
               ))}
               <a className="nav-link font-bold" href="#demand" onMouseEnter={() => setOpenMenu(null)}>Employers</a>
-              <a className="nav-link font-bold" href="#candidates" onMouseEnter={() => setOpenMenu(null)}>Job Seekers</a>
+              {menus.filter((menu) => menu.key === "jobseekers").map((menu) => (
+                <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
+                  onMouseEnter={() => setOpenMenu(menu.key)}
+                  onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
+                  className={`rounded-full px-3 py-2 text-sm font-bold transition ${openMenu === menu.key ? "bg-white text-brand-950" : "text-slate-100 hover:bg-white/10 hover:text-white"}`}>
+                  {menu.label} <span aria-hidden="true">⌄</span>
+                </button>
+              ))}
               <a className="nav-link font-bold" href="#contact" onMouseEnter={() => setOpenMenu(null)}>Contact Us</a>
             </nav>
             <div className="flex items-center gap-2">
-              <button onClick={openLogin} className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">Employer Login</button>
+              <a href="/employer-portal" className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">Employer Login</a>
               <a href="#demand" className="btn-gold hidden sm:inline-flex">Submit Manpower Demand</a>
               <InstallAppButton className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:px-3 sm:text-sm xl:hidden" />
               <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-2.5 text-sm font-bold text-white sm:px-3 xl:hidden"
@@ -361,12 +378,16 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                     </div>
                   </details>
                 ))}
-                {[["Home", "#top"], ["About Us", "#about"], ["Employers", "#demand"], ["Job Seekers", "#candidates"], ["Vision & Mission", "#vision"], ["Our Process", "#process"], ["Why PRG", "#why-prg"], ["Our Team", "#team"], ["Contact Us", "#contact"]].map(([label, href]) => (
+                {[["Home", "#top"], ["About Us", "#about"], ["Employers", "#demand"], ["Vision & Mission", "#vision"], ["Our Process", "#process"], ["Why PRG", "#why-prg"], ["Our Team", "#team"], ["Contact Us", "#contact"]].map(([label, href]) => (
                   <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-white/10 px-4 py-3 font-extrabold text-white hover:bg-white/10">{label}</a>
                 ))}
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <a href="#demand" onClick={closeMenus} className="btn-gold w-full">Hire Workforce</a>
                   <a href="#candidates" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Register Candidate</a>
+                </div>
+                <div className="mt-1 grid grid-cols-2 gap-2">
+                  <a href="/employer-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Employer Login</a>
+                  <a href="/candidate-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Candidate Portal</a>
                 </div>
                 <InstallAppButton className="mt-1 w-full rounded-xl bg-gold px-4 py-3 font-extrabold text-brand-950 transition hover:bg-goldlight" />
                 {demoMode && onOpenDemo
@@ -967,12 +988,14 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <h3 className="mt-5 text-2xl font-black">I am an Employer</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">Submit your company manpower demand with trade, quantity, salary and terms for PRG review.</p>
               <a href="#demand" className="btn-gold mt-6 w-full">Hire Workforce →</a>
+              <a href="/employer-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Employer Login →</a>
             </article>
             <article className="rounded-[2rem] bg-brand-900 p-7 text-white shadow-premium ring-1 ring-gold/50">
               <span className="text-4xl" aria-hidden="true">👷</span>
               <h3 className="mt-5 text-2xl font-black">I am a Candidate</h3>
               <p className="mt-3 text-sm leading-7 text-[#FBF8F1]">Register your trade, experience, preferred country and passport status for suitable opportunities.</p>
               <a href="#candidates" className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-950 shadow-sm hover:bg-[#FBF8F1]">Candidate Registration →</a>
+              <a href="/candidate-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Candidate Portal →</a>
             </article>
             <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-card">
               <span className="text-4xl" aria-hidden="true">🔐</span>
@@ -1015,9 +1038,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 </ul>
                 <div className="mt-10 border-t border-white/15 pt-6">
                   <p className="text-sm text-slate-300">Already working with PRG?</p>
-                  {demoMode && onOpenDemo
-                    ? <button onClick={onOpenDemo} className="mt-2 font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
-                    : <button onClick={openLogin} className="mt-2 font-extrabold text-goldlight hover:text-white">Staff Login →</button>}
+                  <a href="/employer-portal" className="mt-2 inline-block font-extrabold text-goldlight hover:text-white">Employer Login →</a>
                 </div>
               </div>
             </div>
@@ -1088,12 +1109,14 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <li><a href="#team" className="hover:text-goldlight">Our Team</a></li>
               <li><a href="#contact" className="hover:text-goldlight">Contact Us</a></li><li><a href="#privacy" className="hover:text-goldlight">Privacy Policy</a></li><li><a href="#terms" className="hover:text-goldlight">Terms and Conditions</a></li><li className="text-slate-400">Official email: to be added</li><li className="text-slate-400">WhatsApp: to be added</li><li className="text-slate-400">Social media: to be added</li>
             </ul>
-            <h3 className="mt-7 font-black text-white">Staff</h3>
-            <div className="mt-4">
-              {demoMode && onOpenDemo
+            <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><a href="/employer-portal" className="hover:text-goldlight">Employer Login</a></li>
+              <li><a href="/candidate-portal" className="hover:text-goldlight">Candidate Portal</a></li>
+              <li>{demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
-                : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">Staff Login →</button>}
-            </div>
+                : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">Staff Login →</button>}</li>
+            </ul>
           </nav>
         </div>
         <div className="border-t border-white/10 px-4 py-5 text-center text-xs leading-5 text-slate-400">
@@ -1542,8 +1565,8 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
           <button type="button" onClick={close} aria-label="Close staff login" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white hover:bg-white/20">×</button>
           <div className="relative">
             <Logo tone="light" size="compact" />
-            <h2 className="mt-6 text-2xl font-black">Employer & Staff Login</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">Authorized PRG staff sign in here. Separate employer portal accounts will be enabled after secure role setup; employers can submit and reference demands using their Demand Reference Number meanwhile.</p>
+            <h2 className="mt-6 text-2xl font-black">Staff Login</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Authorized PRG staff sign in here. Employers and candidates use their separate portals: <a href="/employer-portal" className="font-extrabold text-goldlight hover:text-white">Employer Login</a> · <a href="/candidate-portal" className="font-extrabold text-goldlight hover:text-white">Candidate Portal</a>.</p>
           </div>
         </div>
         <div className="p-7">
