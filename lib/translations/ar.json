@@ -231,7 +231,6 @@
  "Recruitment process stages": "مراحل عملية التوظيف",
  "— Select passport status —": "— اختر حالة جواز السفر —",
  "Demand and job-order review": "مراجعة الطلب وأمر العمل",
- "Official email: to be added": "البريد الإلكتروني الرسمي: سيتم إضافته",
  "Recruitment journey summary": "ملخص رحلة التوظيف",
  "Skilled & General Workforce": "قوى عاملة ماهرة وعامة",
  "Skills & Experience Details": "تفاصيل المهارات والخبرة",
@@ -696,5 +695,8 @@
  "Send Message": "إرسال الرسالة",
  "Chat on WhatsApp": "دردش عبر WhatsApp",
  "Message PRG on WhatsApp for a quick response.": "راسل PRG عبر WhatsApp للحصول على رد سريع.",
- "Chat with PRG on WhatsApp": "دردش مع PRG عبر WhatsApp"
+ "Chat with PRG on WhatsApp": "دردش مع PRG عبر WhatsApp",
+ "Official email:": "البريد الإلكتروني الرسمي:",
+ "Email PRG": "راسل PRG عبر البريد الإلكتروني",
+ "Send PRG an email and our team will respond.": "أرسل بريدًا إلكترونيًا إلى PRG وسيرد فريقنا."
 }

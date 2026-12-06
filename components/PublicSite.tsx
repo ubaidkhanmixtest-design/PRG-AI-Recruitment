@@ -10,6 +10,8 @@ import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } 
 
 const WHATSAPP_DISPLAY = "+92 310 5415474";
 const WHATSAPP_URL = "https://wa.me/923105415474";
+const EMAIL_DISPLAY = "Ubaidullah15301@gmail.com";
+const EMAIL_URL = "mailto:ubaidullah15301@gmail.com";
 
 function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
@@ -1070,6 +1072,18 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#128C4B] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#0E7A40]">{WHATSAPP_DISPLAY}</a>
           </div>
+          <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-[2rem] border border-gold/40 bg-[#FBF8F1] px-6 py-5 text-center sm:flex-row sm:text-left">
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-950 text-goldlight shadow-card" aria-hidden="true">
+                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" /><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+              </span>
+              <div>
+                <p className="text-lg font-black text-brand-950">Email PRG</p>
+                <p className="text-sm font-semibold text-slate-600">Send PRG an email and our team will respond.</p>
+              </div>
+            </div>
+            <a href={EMAIL_URL} dir="ltr" className="btn-navy max-w-full shrink-0 break-all text-center">{EMAIL_DISPLAY}</a>
+          </div>
         </section>
 
 
@@ -1171,7 +1185,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <li><a href="#vision" className="hover:text-goldlight">Vision, Mission & Values</a></li>
               <li><a href="#why-prg" className="hover:text-goldlight">Why PRG</a></li>
               <li><a href="#team" className="hover:text-goldlight">Our Team</a></li>
-              <li><a href="#contact" className="hover:text-goldlight">{t("contact")}</a></li><li><a href="#privacy" className="hover:text-goldlight">{t("privacy")}</a></li><li><a href="#terms" className="hover:text-goldlight">{t("terms")}</a></li><li className="text-slate-400">Official email: to be added</li><li>WhatsApp: <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{WHATSAPP_DISPLAY}</a></li><li className="text-slate-400">Social media: to be added</li>
+              <li><a href="#contact" className="hover:text-goldlight">{t("contact")}</a></li><li><a href="#privacy" className="hover:text-goldlight">{t("privacy")}</a></li><li><a href="#terms" className="hover:text-goldlight">{t("terms")}</a></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{WHATSAPP_DISPLAY}</a></li><li className="text-slate-400">Social media: to be added</li>
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">

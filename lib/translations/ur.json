@@ -231,7 +231,6 @@
  "Recruitment process stages": "بھرتی کے عمل کے مراحل",
  "— Select passport status —": "— پاسپورٹ کی صورتحال منتخب کریں —",
  "Demand and job-order review": "ڈیمانڈ اور جاب آرڈر کا جائزہ",
- "Official email: to be added": "سرکاری ای میل: بعد میں شامل کی جائے گی",
  "Recruitment journey summary": "بھرتی کے سفر کا خلاصہ",
  "Skilled & General Workforce": "ہنر مند اور عام افرادی قوت",
  "Skills & Experience Details": "مہارت اور تجربے کی تفصیلات",
@@ -696,5 +695,8 @@
  "Send Message": "پیغام بھیجیں",
  "Chat on WhatsApp": "WhatsApp پر چیٹ کریں",
  "Message PRG on WhatsApp for a quick response.": "فوری جواب کے لیے PRG کو WhatsApp پر پیغام بھیجیں۔",
- "Chat with PRG on WhatsApp": "PRG کے ساتھ WhatsApp پر چیٹ کریں"
+ "Chat with PRG on WhatsApp": "PRG کے ساتھ WhatsApp پر چیٹ کریں",
+ "Official email:": "سرکاری ای میل:",
+ "Email PRG": "PRG کو ای میل کریں",
+ "Send PRG an email and our team will respond.": "PRG کو ای میل بھیجیں، ہماری ٹیم جواب دے گی۔"
 }

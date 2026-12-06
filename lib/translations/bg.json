@@ -231,7 +231,6 @@
  "Recruitment process stages": "Етапи на процеса на набиране",
  "— Select passport status —": "— Изберете статус на паспорта —",
  "Demand and job-order review": "Преглед на заявката и поръчката за работа",
- "Official email: to be added": "Официален имейл: ще бъде добавен",
  "Recruitment journey summary": "Обобщение на пътя на набирането",
  "Skilled & General Workforce": "Квалифицирана и обща работна сила",
  "Skills & Experience Details": "Подробности за умения и опит",
@@ -696,5 +695,8 @@
  "Send Message": "Изпрати съобщение",
  "Chat on WhatsApp": "Чат в WhatsApp",
  "Message PRG on WhatsApp for a quick response.": "Изпратете съобщение до PRG в WhatsApp за бърз отговор.",
- "Chat with PRG on WhatsApp": "Чат с PRG в WhatsApp"
+ "Chat with PRG on WhatsApp": "Чат с PRG в WhatsApp",
+ "Official email:": "Официален имейл:",
+ "Email PRG": "Имейл до PRG",
+ "Send PRG an email and our team will respond.": "Изпратете имейл до PRG и нашият екип ще отговори."
 }

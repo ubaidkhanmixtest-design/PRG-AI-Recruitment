@@ -231,7 +231,6 @@
  "Recruitment process stages": "İşe alım süreci aşamaları",
  "— Select passport status —": "— Pasaport durumu seçin —",
  "Demand and job-order review": "Talep ve iş emri incelemesi",
- "Official email: to be added": "Resmi e-posta: eklenecek",
  "Recruitment journey summary": "İşe alım yolculuğu özeti",
  "Skilled & General Workforce": "Vasıflı ve Genel İş Gücü",
  "Skills & Experience Details": "Beceri ve Deneyim Ayrıntıları",
@@ -696,5 +695,8 @@
  "Send Message": "Mesaj Gönder",
  "Chat on WhatsApp": "WhatsApp'ta sohbet edin",
  "Message PRG on WhatsApp for a quick response.": "Hızlı yanıt için PRG'ye WhatsApp'tan mesaj gönderin.",
- "Chat with PRG on WhatsApp": "PRG ile WhatsApp'ta sohbet edin"
+ "Chat with PRG on WhatsApp": "PRG ile WhatsApp'ta sohbet edin",
+ "Official email:": "Resmi e-posta:",
+ "Email PRG": "PRG’ye e-posta gönderin",
+ "Send PRG an email and our team will respond.": "PRG’ye e-posta gönderin, ekibimiz yanıt verecektir."
 }

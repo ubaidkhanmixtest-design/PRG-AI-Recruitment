@@ -231,7 +231,6 @@
  "Recruitment process stages": "Etapele procesului de recrutare",
  "— Select passport status —": "— Selectați starea pașaportului —",
  "Demand and job-order review": "Examinarea cererii și a comenzii de lucru",
- "Official email: to be added": "E-mail oficial: urmează să fie adăugat",
  "Recruitment journey summary": "Rezumatul parcursului de recrutare",
  "Skilled & General Workforce": "Forță de muncă calificată și generală",
  "Skills & Experience Details": "Detalii privind abilitățile și experiența",
@@ -696,5 +695,8 @@
  "Send Message": "Trimiteți mesajul",
  "Chat on WhatsApp": "Discutați pe WhatsApp",
  "Message PRG on WhatsApp for a quick response.": "Trimiteți un mesaj WhatsApp către PRG pentru un răspuns rapid.",
- "Chat with PRG on WhatsApp": "Discutați cu PRG pe WhatsApp"
+ "Chat with PRG on WhatsApp": "Discutați cu PRG pe WhatsApp",
+ "Official email:": "E-mail oficial:",
+ "Email PRG": "Trimiteți e-mail către PRG",
+ "Send PRG an email and our team will respond.": "Trimiteți un e-mail către PRG și echipa noastră va răspunde."
 }
