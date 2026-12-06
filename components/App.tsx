@@ -14,12 +14,24 @@ import {
   loadInquiries,
   updateInquiryStatus,
 } from "@/lib/inquiries";
+import {
+  PortalApplicationStatus,
+  PortalDemandStatus,
+  PortalInboxData,
+  emptyPortalInbox,
+  loadPortalInbox,
+  portalFileUrl,
+  sendPortalStaffReply,
+  updatePortalApplicationStatus,
+  updatePortalDemand,
+} from "@/lib/portalInbox";
 import PublicSite from "@/components/PublicSite";
 import InquiryInbox from "@/components/Inboxes";
+import PortalInbox from "@/components/PortalInbox";
 import Logo from "@/components/Logo";
 
 const NAV = [
-  ["dashboard","🏠 Dashboard"],["demandInbox","📥 Demand Inbox"],["candidateInbox","🧑‍🏭 Candidate Inbox"],
+  ["dashboard","🏠 Dashboard"],["demandInbox","📥 Demand Inbox"],["candidateInbox","🧑‍🏭 Candidate Inbox"],["portalInbox","🗂️ Portal Inbox"],
   ["employers","🏢 Employers"],["demands","📋 Demands / Job Orders"],
   ["vacancies","💼 Vacancies"],["candidates","👷 Candidates"],["pipeline","🔀 Pipeline & Applications"],
   ["interviews","🎤 Interviews"],["documents","🗂️ Documents"],["medical","🩺 Medical & Visa"],
@@ -67,6 +79,9 @@ export default function App() {
   const [candidateInquiries, setCandidateInquiries] = useState<CandidateInquiry[]>([]);
   const [inboxLoading, setInboxLoading] = useState(false);
   const [inboxError, setInboxError] = useState("");
+  const [portalData, setPortalData] = useState<PortalInboxData>(emptyPortalInbox);
+  const [portalLoading, setPortalLoading] = useState(false);
+  const [portalError, setPortalError] = useState("");
   const [showPublic, setShowPublic] = useState(false);
   const [quickAdd, setQuickAdd] = useState<{ view: View; nonce: number } | null>(null);
   const lastSynced = useRef<DB | null>(null);
@@ -84,6 +99,19 @@ export default function App() {
       if (result.errors.length) throw new Error(result.errors.join("; "));
     } finally {
       setInboxLoading(false);
+    }
+  }, [session?.user?.id]);
+
+  const refreshPortal = useCallback(async () => {
+    if (!sb || !session) return;
+    setPortalLoading(true);
+    try {
+      const result = await loadPortalInbox(sb);
+      setPortalData(result);
+      setPortalError(result.errors.join("; "));
+      if (result.errors.length) throw new Error(result.errors.join("; "));
+    } finally {
+      setPortalLoading(false);
     }
   }, [session?.user?.id]);
 
@@ -122,12 +150,15 @@ export default function App() {
       setEmployerInquiries([]);
       setCandidateInquiries([]);
       setInboxError("");
+      setPortalData(emptyPortalInbox);
+      setPortalError("");
       return;
     }
     let cancelled = false;
     setInboxLoading(true);
-    Promise.all([loadFromSupabase(sb), loadInquiries(sb)]).then(
-      ([{ db: loadedDb, docIds: ids, errors }, inquiries]) => {
+    setPortalLoading(true);
+    Promise.all([loadFromSupabase(sb), loadInquiries(sb), loadPortalInbox(sb)]).then(
+      ([{ db: loadedDb, docIds: ids, errors }, inquiries, portal]) => {
         if (cancelled) return;
         docIds.current = ids;
         lastSynced.current = loadedDb;
@@ -136,6 +167,9 @@ export default function App() {
         setCandidateInquiries(inquiries.candidateInquiries);
         setInboxError(inquiries.errors.join("; "));
         setInboxLoading(false);
+        setPortalData(portal);
+        setPortalError(portal.errors.join("; "));
+        setPortalLoading(false);
         setSyncError(errors.length ? "Some tables could not load: " + errors.join("; ") : "");
         setLoaded(true);
       },
@@ -197,9 +231,13 @@ export default function App() {
 
   const newDemandCount = employerInquiries.filter(item => item.status === "New").length;
   const newCandidateCount = candidateInquiries.filter(item => item.status === "New").length;
+  const newPortalCount =
+    portalData.demands.filter(item => item.status === "Submitted").length +
+    portalData.applications.filter(item => item.status === "Submitted").length;
   const inboxBadge = (viewKey: View) =>
     viewKey === "demandInbox" ? newDemandCount :
-    viewKey === "candidateInbox" ? newCandidateCount : 0;
+    viewKey === "candidateInbox" ? newCandidateCount :
+    viewKey === "portalInbox" ? newPortalCount : 0;
 
   const handleInquiryStatus = async (kind: InquiryKind, id: string, status: InquiryStatus) => {
     if (!sb || !session) throw new Error("Staff login is required to update inquiries.");
@@ -209,6 +247,48 @@ export default function App() {
       setEmployerInquiries(prev => prev.map(item => item.id === id ? { ...item, status } : item));
     else
       setCandidateInquiries(prev => prev.map(item => item.id === id ? { ...item, status } : item));
+  };
+
+  const handlePortalDemandUpdate = async (
+    id: string,
+    patch: { status?: PortalDemandStatus; staff_notes?: string },
+  ) => {
+    if (!sb || !session) throw new Error("Staff login is required to update portal demands.");
+    const error = await updatePortalDemand(sb, id, patch);
+    if (error) throw new Error(`Portal demand could not be saved: ${error}`);
+    setPortalData(prev => ({
+      ...prev,
+      demands: prev.demands.map(item => item.id === id ? { ...item, ...patch } : item),
+    }));
+  };
+
+  const handlePortalApplicationStatus = async (
+    id: string,
+    status: PortalApplicationStatus,
+  ) => {
+    if (!sb || !session) throw new Error("Staff login is required to update applications.");
+    const error = await updatePortalApplicationStatus(sb, id, status);
+    if (error) throw new Error(`Application status could not be saved: ${error}`);
+    setPortalData(prev => ({
+      ...prev,
+      applications: prev.applications.map(item => item.id === id ? { ...item, status } : item),
+    }));
+  };
+
+  const handlePortalReply = async (ownerId: string, body: string) => {
+    if (!sb || !session) throw new Error("Staff login is required to reply.");
+    const error = await sendPortalStaffReply(sb, ownerId, body);
+    if (error) throw new Error(`Reply could not be sent: ${error}`);
+    await refreshPortal();
+  };
+
+  const handlePortalOpenFile = async (
+    bucket: "employer-documents" | "candidate-cvs",
+    path: string,
+  ) => {
+    if (!sb || !session) throw new Error("Staff login is required to open portal files.");
+    const url = await portalFileUrl(sb, bucket, path);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleInquiryConvert = async (
@@ -299,7 +379,7 @@ export default function App() {
             )}
             {supabaseConfigured ? (
               <button className="btn-navy"
-                onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); setEmployerInquiries([]); setCandidateInquiries([]); lastSynced.current = null; }}>Sign out</button>
+                onClick={async () => { await sb?.auth.signOut(); setDb(emptyDb); setEmployerInquiries([]); setCandidateInquiries([]); setPortalData(emptyPortalInbox); lastSynced.current = null; }}>Sign out</button>
             ) : (
               <button className="btn-outline" title="Restore sample data"
                 onClick={() => { if (confirm("Reset all data to sample data?")) setDb(seed); }}>Reset demo</button>
@@ -315,7 +395,10 @@ export default function App() {
               goAdd={goAdd}
               newDemandCount={newDemandCount}
               newCandidateCount={newCandidateCount}
-              inboxLoading={inboxLoading}
+              newPortalCount={newPortalCount}
+              portalDemandCount={portalData.demands.length}
+              portalApplicationCount={portalData.applications.length}
+              inboxLoading={inboxLoading || portalLoading}
               demoMode={!supabaseConfigured}
             />
           )}
@@ -341,6 +424,19 @@ export default function App() {
               onRefresh={refreshInquiries}
               onStatus={handleInquiryStatus}
               onConvert={handleInquiryConvert}
+            />
+          )}
+          {view === "portalInbox" && (
+            <PortalInbox
+              data={portalData}
+              loading={portalLoading}
+              error={portalError}
+              demoMode={!supabaseConfigured}
+              onRefresh={refreshPortal}
+              onDemandUpdate={handlePortalDemandUpdate}
+              onApplicationStatus={handlePortalApplicationStatus}
+              onReply={handlePortalReply}
+              onOpenFile={handlePortalOpenFile}
             />
           )}
           {view === "employers" && <Crud db={db} coll="employers" title="Employer" autoAdd={quickAdd?.view === "employers" ? quickAdd.nonce : 0} save={save} remove={remove} nameOf={nameOf}
@@ -378,7 +474,7 @@ export default function App() {
   );
 }
 
-function Dashboard({ db, go, goAdd, newDemandCount = 0, newCandidateCount = 0, inboxLoading = false, demoMode = false }: any) {
+function Dashboard({ db, go, goAdd, newDemandCount = 0, newCandidateCount = 0, newPortalCount = 0, portalDemandCount = 0, portalApplicationCount = 0, inboxLoading = false, demoMode = false }: any) {
   const outstanding = db.payments.reduce((s:number,p:Rec)=>s+Math.max(0,(+p.amount||0)-(+p.paid||0)),0);
   const stageCounts = STAGES.map(s=>[s, db.applications.filter((a:Rec)=>a.stage===s).length] as const);
   const max = Math.max(1, ...stageCounts.map(x=>x[1]));
@@ -402,7 +498,7 @@ function Dashboard({ db, go, goAdd, newDemandCount = 0, newCandidateCount = 0, i
         </div>
       </div>
     </section>
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       <button
         type="button"
         onClick={() => go("demandInbox")}
@@ -450,6 +546,31 @@ function Dashboard({ db, go, goAdd, newDemandCount = 0, newCandidateCount = 0, i
           </div>
           <span className="rounded-full bg-[#FBF8F1] px-3 py-1.5 text-xs font-extrabold text-golddark ring-1 ring-gold/30 group-hover:bg-brand-950 group-hover:text-white">
             Open Inbox →
+          </span>
+        </div>
+      </button>
+      <button
+        type="button"
+        onClick={() => go("portalInbox")}
+        className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-premium md:col-span-2 xl:col-span-1"
+      >
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-golddark via-gold to-goldlight" />
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wide text-golddark">🗂️ Portal Inbox</p>
+            <div className="mt-2 text-3xl font-black tracking-tight text-brand-950">
+              {demoMode ? "—" : inboxLoading ? "…" : newPortalCount}
+            </div>
+            <p className="mt-1 text-sm font-medium text-slate-500">
+              {demoMode
+                ? "Portal submissions appear here after Supabase staff login."
+                : newPortalCount
+                  ? `New portal submission${newPortalCount === 1 ? "" : "s"} waiting (${portalDemandCount} demands, ${portalApplicationCount} applications total).`
+                  : `No new portal submissions waiting (${portalDemandCount} demands, ${portalApplicationCount} applications total).`}
+            </p>
+          </div>
+          <span className="rounded-full bg-[#FBF8F1] px-3 py-1.5 text-xs font-extrabold text-golddark ring-1 ring-gold/30 group-hover:bg-brand-950 group-hover:text-white">
+            Open Portal →
           </span>
         </div>
       </button>
