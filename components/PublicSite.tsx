@@ -293,7 +293,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         {/* Hero: clear employer and candidate paths */}
         <section className="relative overflow-hidden bg-brand-950 text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/business-meeting.webp" alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high"
+          <img src="/images/business-meeting.webp" alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high" width={1920} height={1280} decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-35" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(100deg,rgba(7,24,46,0.96)_0%,rgba(7,24,46,0.88)_48%,rgba(11,36,64,0.62)_100%)]" />
           <GlobalWallpaper />
@@ -423,7 +423,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <figure className="relative mt-9 overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/construction-workers.webp" alt="Construction workers in safety helmets and vests at a building site" loading="lazy"
+              <img src="/images/construction-workers.webp" alt="Construction workers in safety helmets and vests at a building site" loading="lazy" width={1920} height={1280} decoding="async"
                 className="aspect-[16/10] w-full object-cover object-top sm:aspect-[21/9]" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/45 to-transparent p-6 pt-16 text-white sm:p-8 sm:pt-20">
                 <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Skilled & General Workforce</p>
@@ -535,7 +535,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             </div>
             <figure className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-gold/40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/vision-mission.webp" alt="Professionals reviewing a world map while planning international recruitment" loading="lazy"
+              <img src="/images/vision-mission.webp" alt="Professionals reviewing a world map while planning international recruitment" loading="lazy" width={1920} height={1280} decoding="async"
                 className="aspect-[16/10] w-full object-cover object-center sm:aspect-[21/9]" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent p-6 pt-16 text-left sm:p-8 sm:pt-20">
                 <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Vision · Mission · Values</p>
@@ -612,7 +612,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               </div>
               <figure className="relative overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/workforce.webp" alt="Workers from manufacturing and hospitality sectors in professional uniforms" loading="lazy"
+                <img src="/images/workforce.webp" alt="Workers from manufacturing and hospitality sectors in professional uniforms" loading="lazy" width={1920} height={1280} decoding="async"
                   className="aspect-[16/10] w-full object-cover object-left-top sm:aspect-[16/9]" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/35 to-transparent p-5 pt-14 text-white">
                   <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-goldlight">People Ready To Work</p>
@@ -644,7 +644,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-brand-950 shadow-premium ring-1 ring-slate-200">
               {TEAM_GROUP_PHOTO ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={TEAM_GROUP_PHOTO} alt="Prime Recruitment Group team group photo" loading="lazy"
+                <img src={TEAM_GROUP_PHOTO} alt="Prime Recruitment Group team group photo" loading="lazy" decoding="async"
                   className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" />
               ) : (
                 <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:aspect-[21/9]">
@@ -1041,7 +1041,7 @@ function CandidateForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
   };
 
   return (
-    <form onSubmit={submit} className="p-6 sm:p-10" noValidate>
+    <form onSubmit={submit} className="p-6 sm:p-10" noValidate aria-describedby="candidateFormStatus">
       <p className="eyebrow">Candidate Registration</p>
       <h3 className="mt-2 text-2xl font-black text-brand-950">Tell PRG about your trade</h3>
       <p className="mt-2 text-sm leading-6 text-slate-600">Fields marked * are required. Use your correct phone / WhatsApp number so PRG can contact you about suitable opportunities.</p>
@@ -1053,11 +1053,11 @@ function CandidateForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
         </div>
         <div>
           <label htmlFor="candidatePhone">Phone / WhatsApp *</label>
-          <input id="candidatePhone" type="tel" required value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="e.g. 03xx xxxxxxx" autoComplete="tel" />
+          <input id="candidatePhone" type="tel" required value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="e.g. 03xx xxxxxxx" autoComplete="tel" inputMode="tel" maxLength={30} />
         </div>
         <div>
           <label htmlFor="candidateEmail">Email (optional)</label>
-          <input id="candidateEmail" type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@example.com" autoComplete="email" />
+          <input id="candidateEmail" type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@example.com" autoComplete="email" inputMode="email" maxLength={120} spellCheck={false} />
         </div>
         <div>
           <label htmlFor="candidateTrade">Trade / Category *</label>
@@ -1092,7 +1092,7 @@ function CandidateForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="candidateMessage">Message</label>
-          <textarea id="candidateMessage" rows={4} value={form.message} onChange={(e) => set("message", e.target.value)}
+          <textarea id="candidateMessage" rows={4} maxLength={2000} value={form.message} onChange={(e) => set("message", e.target.value)}
             placeholder="Skills, previous work, certificates, languages, or anything PRG should know…" />
         </div>
         <div className="hidden" aria-hidden="true">
@@ -1101,10 +1101,10 @@ function CandidateForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
         </div>
       </div>
 
-      {error && <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
-      {success && <div role="status" className="mt-6 rounded-2xl border border-gold/40 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">{success}</div>}
+      {error && <div id="candidateFormStatus" role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
+      {success && <div id="candidateFormStatus" role="status" className="mt-6 rounded-2xl border border-gold/40 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">{success}</div>}
 
-      <button disabled={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
+      <button disabled={busy} aria-busy={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
         {busy ? "Submitting registration…" : "Register as Candidate →"}
       </button>
       <p className="mt-4 text-xs leading-5 text-slate-500">Registration does not guarantee a job or selection. Suitable candidates are considered against confirmed employer demands and employer interviews.</p>
@@ -1170,7 +1170,7 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
   };
 
   return (
-    <form onSubmit={submit} className="p-6 sm:p-10" noValidate>
+    <form onSubmit={submit} className="p-6 sm:p-10" noValidate aria-describedby="candidateFormStatus">
       <p className="eyebrow">Manpower Demand Form</p>
       <h3 className="mt-2 text-2xl font-black text-brand-950">Tell us who you need to hire</h3>
       <p className="mt-2 text-sm leading-6 text-slate-600">Fields marked * are required. Your information is used to review and respond to this manpower requirement.</p>
@@ -1194,11 +1194,11 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
         </div>
         <div>
           <label htmlFor="email">Business Email *</label>
-          <input id="email" type="email" required value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@company.com" autoComplete="email" />
+          <input id="email" type="email" required value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@company.com" autoComplete="email" inputMode="email" maxLength={120} spellCheck={false} />
         </div>
         <div>
           <label htmlFor="phone">Phone / WhatsApp *</label>
-          <input id="phone" type="tel" required value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="Include country code" autoComplete="tel" />
+          <input id="phone" type="tel" required value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="Include country code" autoComplete="tel" inputMode="tel" maxLength={30} />
         </div>
         <div>
           <label htmlFor="trade">Trade / Category *</label>
@@ -1219,7 +1219,7 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="requirements">Requirements / Message</label>
-          <textarea id="requirements" rows={5} value={form.requirements} onChange={(e) => set("requirements", e.target.value)}
+          <textarea id="requirements" rows={5} maxLength={3000} value={form.requirements} onChange={(e) => set("requirements", e.target.value)}
             placeholder="Experience, skills, contract duration, accommodation, food, transport, joining timeline, or any other requirement…" />
         </div>
         <div className="hidden" aria-hidden="true">
@@ -1231,7 +1231,7 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       {error && <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
       {success && <div role="status" className="mt-6 rounded-2xl border border-gold/40 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">{success}</div>}
 
-      <button disabled={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
+      <button disabled={busy} aria-busy={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
         {busy ? "Submitting demand…" : "Submit Manpower Demand →"}
       </button>
       <p className="mt-4 text-xs leading-5 text-slate-500">By submitting, you ask PRG to review this manpower requirement and contact your company about the next step.</p>
@@ -1242,20 +1242,13 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
 function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const submit = async (e: any) => {
     e.preventDefault(); setBusy(true); setMsg("");
     if (!sb) { setMsg("Staff login is available on the live connected site."); setBusy(false); return; }
-    if (mode === "in") {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) setMsg(error.message);
-    } else {
-      const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) setMsg(error.message);
-      else if (!data.session) setMsg("Account created. Check your email to confirm, then sign in.");
-    }
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) setMsg(error.message);
     setBusy(false);
   };
   return (
@@ -1267,7 +1260,7 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
           <button type="button" onClick={close} aria-label="Close staff login" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white hover:bg-white/20">×</button>
           <div className="relative">
             <Logo tone="light" size="compact" />
-            <h2 className="mt-6 text-2xl font-black">{mode === "in" ? "Welcome back" : "Create staff account"}</h2>
+            <h2 className="mt-6 text-2xl font-black">Welcome back</h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">Secure access for authorized PRG staff managing employers, candidates and deployments.</p>
           </div>
         </div>
@@ -1281,18 +1274,14 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
               <label htmlFor="staffPassword">Password</label>
               <input id="staffPassword" type="password" required minLength={6} value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Your password" />
+                autoComplete="current-password" placeholder="Your password" />
             </div>
           </div>
           {msg && <div role="alert" className="mt-5 rounded-2xl border border-slate-200 bg-mist p-4 text-sm font-semibold text-brand-950">{msg}</div>}
           <button disabled={busy} className="btn-primary mt-6 w-full text-base">
-            {busy ? "Please wait…" : mode === "in" ? "Sign in securely →" : "Create account →"}
+            {busy ? "Please wait…" : "Sign in securely →"}
           </button>
-          <button type="button" className="mt-4 w-full text-sm font-extrabold text-golddark hover:text-brand-900"
-            onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
-            {mode === "in" ? "No account yet? Create one" : "Already have an account? Sign in"}
-          </button>
-          <p className="mt-5 rounded-xl bg-slate-50 p-3 text-center text-xs leading-5 text-slate-500">Authorized PRG staff only. Candidate and employer data is confidential.</p>
+          <p className="mt-5 rounded-xl bg-slate-50 p-3 text-center text-xs leading-5 text-slate-500">Authorized PRG staff only. New staff accounts are created by the administrator; public sign-up is disabled. Candidate and employer data is confidential.</p>
         </div>
       </form>
     </div>

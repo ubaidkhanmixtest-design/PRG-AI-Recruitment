@@ -458,28 +458,39 @@ function Dashboard({ db, go, goAdd, newDemandCount = 0, newCandidateCount = 0, i
 function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {}, filters = [], extra, onNew, autoAdd = 0 }: any) {
   const [q, setQ] = useState(""); const [f, setF] = useState<Record<string,string>>({});
   const [editing, setEditing] = useState<Rec | null>(null);
+  const [sortKey, setSortKey] = useState(""); const [sortDir, setSortDir] = useState<1|-1>(1);
   useEffect(() => { if (autoAdd) setEditing(onNew ? onNew({}) : {}); }, [autoAdd]);
-  const rows = (db[coll] as Rec[]).filter(r =>
+  const allRows = db[coll] as Rec[];
+  const filtered = allRows.filter(r =>
     (!q || JSON.stringify(r).toLowerCase().includes(q.toLowerCase())) &&
     filters.every((k:string)=>!f[k] || r[k]===f[k]));
+  const rows = sortKey ? [...filtered].sort((a,b)=>{
+    const av=a[sortKey], bv=b[sortKey];
+    const cmp = (typeof av==="number" && typeof bv==="number") ? av-bv : String(av??"").localeCompare(String(bv??""), undefined, {numeric:true});
+    return cmp*sortDir;
+  }) : filtered;
+  const hasFilters = Boolean(q || Object.values(f).some(Boolean));
+  const toggleSort = (k:string)=>{ if(sortKey===k) setSortDir(d=>(d===1?-1:1) as 1|-1); else { setSortKey(k); setSortDir(1); } };
   const label = (k:string)=> fields.find((x:Field)=>x.key===k)?.label || k;
   const cell = (r:Rec,k:string)=> refCols[k] ? nameOf(refCols[k][0], r[k], refCols[k][1])
     : ["status","result","agreement","stage"].includes(k) ? badge(r[k]) : (r[k] ?? "—");
   return (
     <section className="panel">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <input className="max-w-xs" placeholder={`Search ${title.toLowerCase()}s…`} value={q} onChange={e=>setQ(e.target.value)} />
+        <input className="max-w-xs" type="search" aria-label={`Search ${title}s`} placeholder={`Search ${title.toLowerCase()}s…`} value={q} onChange={e=>setQ(e.target.value)} />
         {filters.map((k:string)=>(
-          <select key={k} className="max-w-[180px]" value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})}>
+          <select key={k} aria-label={`Filter by ${label(k)}`} className="max-w-[180px]" value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})}>
             <option value="">All {label(k)}</option>
             {[...new Set((db[coll] as Rec[]).map(r=>r[k]).filter(Boolean))].map((v:any)=><option key={v}>{v}</option>)}
           </select>))}
+        {hasFilters && <button type="button" className="btn-outline" onClick={()=>{setQ("");setF({});}}>Clear filters</button>}
+        <span className="text-sm font-medium text-slate-500" aria-live="polite">{rows.length} of {allRows.length} shown</span>
         <button className="btn-primary ml-auto"
           onClick={()=>setEditing(onNew ? onNew({}) : {})}>+ Add {title}</button>
       </div>
       <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead><tr className="border-b text-left text-xs uppercase tracking-wide text-slate-500">
-          {cols.map((k:string)=><th key={k} className="py-2 pr-3">{label(k)}</th>)}<th className="py-2">Actions</th></tr></thead>
+          {cols.map((k:string)=><th key={k} className="py-2 pr-3" aria-sort={sortKey===k ? (sortDir===1?"ascending":"descending") : undefined}><button type="button" className="font-bold uppercase tracking-wide hover:text-brand-900" onClick={()=>toggleSort(k)} aria-label={`Sort by ${label(k)}`}>{label(k)}{sortKey===k ? (sortDir===1?" ↑":" ↓") : ""}</button></th>)}<th className="py-2">Actions</th></tr></thead>
         <tbody>{rows.map(r=>(
           <tr key={r.id} className="border-b border-slate-100 hover:bg-slate-50">
             {cols.map((k:string)=><td key={k} className="py-2.5 pr-3">{cell(r,k)}{k===cols[0] && extra ? <div>{extra(r)}</div> : null}</td>)}
@@ -487,42 +498,48 @@ function Crud({ db, coll, title, fields, cols, save, remove, nameOf, refCols = {
               <button className="mr-2 font-semibold text-brand-600" onClick={()=>setEditing({...r})}>Edit</button>
               <button className="font-semibold text-red-600" onClick={()=>remove(coll,r.id,title)}>Delete</button>
             </td></tr>))}
-          {rows.length===0 && <tr><td colSpan={cols.length+1} className="py-10 text-center font-medium text-slate-500">No records found. Click “Add {title}”.</td></tr>}
+          {rows.length===0 && <tr><td colSpan={cols.length+1} className="py-10 text-center font-medium text-slate-500">{allRows.length===0 ? <>No {title.toLowerCase()} records yet. Click “Add {title}” to create the first one.</> : <>No records match your search or filters. <button type="button" className="font-bold text-brand-700 underline" onClick={()=>{setQ("");setF({});}}>Clear filters</button></>}</td></tr>}
         </tbody></table></div>
       {editing && <FormModal db={db} title={title} fields={fields} value={editing} close={()=>setEditing(null)}
-        submit={(r:Rec)=>{ save(coll, r, title); setEditing(null); }} />}
+        submit={(r:Rec)=>{ save(coll, r, title); setEditing(null); }} coll={coll} />}
     </section>
   );
 }
 
-function FormModal({ db, title, fields, value, close, submit }: any) {
+function FormModal({ db, title, fields, value, close, submit, coll }: any) {
   const [v, setV] = useState<Rec>(value);
+  const [warned, setWarned] = useState(false);
+  useEffect(()=>{ const h=(e:KeyboardEvent)=>{ if(e.key==="Escape") close(); }; window.addEventListener("keydown",h); return ()=>window.removeEventListener("keydown",h); },[close]);
+  const norm=(x:any)=>String(x??"").trim().toLowerCase().replace(/[\s-]/g,"");
+  const dupKeys=["email","phone","passport","passportNo","cnic","company","name"];
+  const duplicate = coll ? (db[coll] as Rec[]).find((r:Rec)=> r.id!==v.id && dupKeys.some(k=> v[k] && r[k] && norm(v[k])===norm(r[k]) && (k!=="name" || norm(v.phone||v.email)===norm(r.phone||r.email) || (!v.phone && !v.email)))) : null;
   return (
     <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/50 p-4" onClick={close}>
-      <form className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl" onClick={e=>e.stopPropagation()}
-        onSubmit={e=>{e.preventDefault(); submit(v);}}>
+      <form role="dialog" aria-modal="true" aria-label={`${v.id ? "Edit" : "Add"} ${title}`} className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl" onClick={e=>e.stopPropagation()}
+        onSubmit={e=>{e.preventDefault(); if(duplicate && !warned){ setWarned(true); return; } submit(v);}}>
         <h2 className="mb-4 text-lg font-bold text-brand-900">{v.id ? "Edit" : "Add"} {title}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {fields.map((f:Field)=>(
             <div key={f.key} className={f.type==="textarea" ? "sm:col-span-2" : ""}>
-              <label>{f.label}{f.required ? " *" : ""}</label>
+              <label htmlFor={`field-${f.key}`}>{f.label}{f.required ? " *" : ""}</label>
               {f.type==="select" ? (
-                <select required={f.required} value={v[f.key]||""} onChange={e=>setV({...v,[f.key]:e.target.value})}>
+                <select id={`field-${f.key}`} required={f.required} value={v[f.key]||""} onChange={e=>setV({...v,[f.key]:e.target.value})}>
                   <option value="">— Select —</option>
                   {(f.from ? (db[f.from] as Rec[]).map(r=>[r.id, r[f.labelKey||"name"]]) : (f.options||[]).map(o=>[o,o]))
                     .map(([val,lab]:any)=><option key={val} value={val}>{lab}</option>)}
                 </select>
               ) : f.type==="textarea" ? (
-                <textarea rows={3} value={v[f.key]||""} onChange={e=>setV({...v,[f.key]:e.target.value})} />
+                <textarea id={`field-${f.key}`} rows={3} value={v[f.key]||""} onChange={e=>setV({...v,[f.key]:e.target.value})} />
               ) : (
-                <input type={f.type||"text"} required={f.required} value={v[f.key]??""}
+                <input id={`field-${f.key}`} type={f.type||"text"} required={f.required} value={v[f.key]??""} inputMode={f.type==="number"?"numeric":f.type==="tel"?"tel":f.type==="email"?"email":undefined}
                   onChange={e=>setV({...v,[f.key]: f.type==="number" ? Number(e.target.value) : e.target.value})} />
               )}
             </div>))}
         </div>
+        {duplicate && <div role="alert" className="mt-5 rounded-2xl border border-gold/50 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">Possible duplicate: an existing {title.toLowerCase()} record already uses the same email, phone, passport/CNIC or name. Check before saving{warned ? " — press Save again only if this is a separate record." : "."}</div>}
         <div className="mt-6 flex justify-end gap-3">
           <button type="button" className="btn-outline" onClick={close}>Cancel</button>
-          <button className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-white">Save</button>
+          <button className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-white">{duplicate && warned ? "Save anyway" : "Save"}</button>
         </div>
       </form>
     </div>
@@ -640,9 +657,12 @@ function groupCount(rows: Rec[], key: string) {
 }
 function downloadCsv(name: string, rows: Rec[]) {
   if (!rows.length) return;
-  const keys = Object.keys(rows[0]).filter(k=>typeof rows[0][k]!=="object");
-  const csv = [keys.join(","), ...rows.map(r=>keys.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = name; a.click();
+  const keys = [...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>rows.some(r=>typeof r[k]!=="object"));
+  const cell = (x:any)=>{ let t=String(x??""); if(/^[=+\-@\t\r]/.test(t)) t="'"+t; return `"${t.replace(/"/g,'""')}"`; };
+  const csv = "\uFEFF" + [keys.map(cell).join(","), ...rows.map(r=>keys.map(k=>cell(typeof r[k]==="object" ? "" : r[k])).join(","))].join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
 }
 function ReportBox({ title, rows }: any) {
   const max = Math.max(1,...rows.map((r:any)=>r[1]));
@@ -655,9 +675,9 @@ function Reports({ db, nameOf }: any) {
   const byEmployer = groupCount(db.applications.map((a:Rec)=>({e:nameOf("employers",db.vacancies.find((v:Rec)=>v.id===a.vacancyId)?.employerId,"company")})),"e");
   return (<>
     <div className="flex flex-wrap gap-3">
-      <button className="btn-primary" onClick={()=>downloadCsv("candidates.csv",db.candidates)}>⬇ Export Candidates CSV</button>
+      <button className="btn-primary" disabled={!db.candidates.length} title={db.candidates.length?"":"No candidates to export yet"} onClick={()=>downloadCsv("candidates.csv",db.candidates)}>⬇ Export Candidates CSV</button>
       <button className="btn-primary" onClick={()=>downloadCsv("applications.csv",db.applications.map((a:Rec)=>({candidate:nameOf("candidates",a.candidateId),vacancy:nameOf("vacancies",a.vacancyId,"title"),stage:a.stage,notes:a.notes})))}>⬇ Export Applications CSV</button>
-      <button className="btn-primary" onClick={()=>downloadCsv("payments.csv",db.payments)}>⬇ Export Payments CSV</button>
+      <button className="btn-primary" disabled={!db.payments.length} title={db.payments.length?"":"No payments to export yet"} onClick={()=>downloadCsv("payments.csv",db.payments)}>⬇ Export Payments CSV</button>
     </div>
     <div className="grid gap-4 xl:grid-cols-2">
       <ReportBox title="Candidates by Target Country" rows={groupCount(db.candidates,"country")} />

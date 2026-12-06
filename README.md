@@ -34,7 +34,7 @@ The existing project is **PRG-AI-Recruitment** at `https://opoknurudummifziivdm.
 2. **Copy the anon/publishable key:** Supabase Dashboard → PRG-AI-Recruitment → Project Settings → API Keys → copy the **anon / publishable** key. Never copy the service-role key or database password into the app or chat.
 3. **Local:** copy `.env.example` to `.env.local` and paste the key as `NEXT_PUBLIC_SUPABASE_ANON_KEY` (URL is already filled in). Restart `npm run dev`.
 4. **Netlify (live site):** Netlify → prg-ai-recruitment site → Site settings → Environment variables → add `NEXT_PUBLIC_SUPABASE_URL` = `https://opoknurudummifziivdm.supabase.co` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the copied key → then redeploy the site (Deploys → Trigger deploy, or upload a fresh static build). Env vars only apply after a redeploy.
-5. **Staff users:** open the site, click **Staff Login**. The first staff account has been created and confirmed. Supabase Auth Site URL / redirect URLs are already set to `https://prg-ai-recruitment.netlify.app`. Consider disabling public staff sign-ups in Supabase Auth settings now that the first account exists, and create any extra staff accounts deliberately.
+5. **Staff users:** open the site, click **Staff Login**. The first staff account has been created and confirmed. Supabase Auth Site URL / redirect URLs are already set to `https://prg-ai-recruitment.netlify.app`. Public staff sign-ups are disabled in Supabase Auth and the login screen is sign-in only; create any extra staff accounts deliberately through the administrator.
 6. **Later hardening:** private Supabase Storage bucket for document files (signed URLs only), per-role RLS policies (Admin / Recruiter / Accounts), database backups.
 
 ## Website settings (complete, free only)
@@ -44,7 +44,7 @@ The existing project is **PRG-AI-Recruitment** at `https://opoknurudummifziivdm.
 - **Crawler files:** `public/robots.txt` and `public/sitemap.xml` for the live URL.
 - **Netlify:** `netlify.toml` sets build command `npm run build`, publish directory `out`, safe security headers (nosniff, referrer policy, same-origin framing, restricted permissions) and cache headers for hashed static assets. No CSP is added, to avoid breaking Supabase Auth/API in the browser.
 - **Accessibility/performance:** semantic header/main/footer/sections, labelled form fields, focus-visible rings, touch-friendly 44px controls, responsive mobile-first layout, system fonts only, no heavy dependencies.
-- **Live settings handled outside the repo:** Netlify env vars, Supabase Auth redirect (already set to the Netlify URL), running the `employer_inquiries` and `candidate_inquiries` SQL from `supabase/schema.sql`, and optionally disabling public staff sign-ups after the first account.
+- **Live settings handled outside the repo:** Netlify env vars, Supabase Auth redirect (already set to the Netlify URL), running the `employer_inquiries` and `candidate_inquiries` SQL from `supabase/schema.sql`, and public staff sign-ups disabled after the first account.
 
 ## Modules
 
@@ -67,7 +67,7 @@ Current AI Recruitment page uses honest rule-based smart matching (trade + skill
 ## Roadmap status
 
 - ✅ Phase 2–4 core modules: employers, demands, vacancies, candidates, pipeline, interviews, documents, medical/visa, agents, payments, communication, reports.
-- ✅ Supabase integration in code: login/sign-up, load/save all modules, RLS authenticated-only, employers public policies removed in schema.
+- ✅ Supabase integration in code: staff sign-in only (public sign-up disabled), load/save all modules, RLS authenticated-only, employers public policies removed in schema.
 - ✅ Live: Netlify deployment, Supabase Auth/data, first staff login verified.
 - ✅ `employer_inquiries` and `candidate_inquiries` SQL run in live Supabase; website submissions save with anonymous INSERT only and authenticated staff read/update.
 - ✅ Staff Demand Inbox and Candidate Inbox with New badges, search/filter/detail/status workflow and conversion into Employer + Demand / Candidate records.

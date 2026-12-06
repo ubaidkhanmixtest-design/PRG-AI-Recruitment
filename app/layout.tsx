@@ -40,9 +40,11 @@ export const metadata: Metadata = {
     url: "https://prg-ai-recruitment.netlify.app",
     siteName: "Prime Recruitment Group",
     locale: "en_US",
+    images: [{ url: "/images/business-meeting.webp", width: 1920, height: 1280, alt: "Prime Recruitment Group — overseas manpower recruitment from Pakistan" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/images/business-meeting.webp"],
     title: "Prime Recruitment Group (PRG) | Overseas Manpower Recruitment",
     description:
       "Submit a manpower demand and follow a clear recruitment process from screening to deployment.",
@@ -50,6 +52,40 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://prg-ai-recruitment.netlify.app/#organization",
+      name: "Prime Recruitment Group",
+      alternateName: "PRG",
+      url: "https://prg-ai-recruitment.netlify.app",
+      logo: "https://prg-ai-recruitment.netlify.app/icon.svg",
+      description:
+        "Overseas manpower recruitment from Pakistan for construction, manufacturing, hospitality and skilled and general workforce roles.",
+      areaServed: ["Saudi Arabia", "Bulgaria", "Serbia", "Turkey"],
+      knowsAbout: ["Overseas manpower recruitment", "Construction workforce", "Manufacturing workforce", "Hospitality workforce"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://prg-ai-recruitment.netlify.app/#website",
+      url: "https://prg-ai-recruitment.netlify.app",
+      name: "Prime Recruitment Group",
+      publisher: { "@id": "https://prg-ai-recruitment.netlify.app/#organization" },
+      inLanguage: "en",
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preload" as="image" href="/images/business-meeting.webp" fetchPriority="high" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }
