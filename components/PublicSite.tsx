@@ -228,7 +228,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <div className="flex items-center gap-2">
               <a href="#candidates" className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">Candidate Registration</a>
               <a href="#demand" className="btn-gold hidden sm:inline-flex">Hire Workforce</a>
-              <button className="inline-flex min-h-[44px] items-center rounded-xl border border-white/25 px-3 text-sm font-bold text-white xl:hidden"
+              <InstallAppButton className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:px-3 sm:text-sm xl:hidden" />
+              <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-2.5 text-sm font-bold text-white sm:px-3 xl:hidden"
                 onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ Menu</button>
             </div>
           </div>

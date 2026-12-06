@@ -9,7 +9,8 @@ type BeforeInstallPromptEvent = Event & {
 
 type Platform = "ios" | "android" | "desktop";
 
-const DISMISS_KEY = "prg-install-dismissed-at";
+// v2: earlier dismissal must not hide the banner from iPhone users again.
+const DISMISS_KEY = "prg-install-dismissed-at-v2";
 const DISMISS_DAYS = 7;
 const OPEN_INSTALL_EVENT = "prg-open-install";
 
@@ -27,7 +28,8 @@ function isDismissedRecently() {
 
 function detectPlatform(): Platform {
   const ua = window.navigator.userAgent;
-  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  // iPadOS 13+ reports as Macintosh; touch points give it away.
+  if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && window.navigator.maxTouchPoints > 1)) return "ios";
   if (/android/i.test(ua)) return "android";
   return "desktop";
 }
@@ -72,7 +74,7 @@ const ANDROID_STEPS = [
 
 const IOS_STEPS = [
   "Ye link Safari browser mein kholo.",
-  "Neeche Share button dabao.",
+  "Neeche Share button dabao (box se upar nikalta arrow wala icon).",
   "“Add to Home Screen” dabao.",
   "“Add” dabao — PRG app home screen par aa jayegi.",
 ];
@@ -276,11 +278,22 @@ export default function InstallPrompt() {
                   </button>
                 )}
                 <div className="mt-4 grid gap-3">
-                  {stepsSection("Android (Chrome)", ANDROID_STEPS, platform === "android")}
-                  {stepsSection("iPhone (Safari)", IOS_STEPS, platform === "ios")}
+                  {platform === "ios" ? (
+                    <>
+                      {stepsSection("iPhone (Safari)", IOS_STEPS, true)}
+                      {stepsSection("Android (Chrome)", ANDROID_STEPS, false)}
+                    </>
+                  ) : (
+                    <>
+                      {stepsSection("Android (Chrome)", ANDROID_STEPS, platform === "android")}
+                      {stepsSection("iPhone (Safari)", IOS_STEPS, false)}
+                    </>
+                  )}
                 </div>
                 <p className="mt-4 text-xs leading-5 text-slate-400">
-                  Agar “Install app” nazar na aaye to pehle link ko Chrome mein kholo, phir menu ⋮ mein dekho.
+                  {platform === "ios"
+                    ? "Agar “Add to Home Screen” nazar na aaye to link ko Safari mein kholo, phir Share button dabao."
+                    : "Agar “Install app” nazar na aaye to pehle link ko Chrome mein kholo, phir menu ⋮ mein dekho."}
                 </p>
               </>
             )}
