@@ -1,0 +1,528 @@
+"use client";
+// Employer + Candidate portals.
+//
+// These talk to Supabase Auth + the portal tables defined in
+// supabase/portal-schema.sql. Until that SQL is applied and public sign-ups
+// are enabled in Supabase Auth, registration will return an honest error
+// from Supabase (shown to the user) instead of pretending to work.
+// RLS guarantees employers/candidates only ever see their own rows.
+import { useCallback, useEffect, useState } from "react";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { getSupabase } from "@/lib/supabase";
+
+export type PortalKind = "employer" | "candidate";
+
+export const DEMAND_STATUSES = [
+  "Submitted", "Under Review", "Approved", "Recruitment in Progress",
+  "Interview Stage", "Selected", "Documentation", "Visa Processing",
+  "Completed", "On Hold", "Rejected",
+] as const;
+
+interface Profile {
+  user_id: string;
+  role: string;
+  full_name: string | null;
+  company_name: string | null;
+  contact_person: string | null;
+  designation: string | null;
+  email: string | null;
+  phone: string | null;
+  country: string | null;
+  city: string | null;
+  website: string | null;
+}
+
+interface PortalDemand {
+  id: string;
+  reference: string;
+  company_name: string;
+  status: string;
+  positions: Array<Record<string, string>>;
+  document_paths: string[];
+  created_at: string;
+}
+
+interface CandidateApplication {
+  id: string;
+  job_title: string;
+  industry: string | null;
+  preferred_country: string | null;
+  status: string;
+  created_at: string;
+}
+
+const inputCls =
+  "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
+const labelCls = "mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500";
+const btnGold =
+  "rounded-xl bg-gold px-5 py-2.5 text-sm font-extrabold text-brand-950 transition hover:bg-goldlight disabled:opacity-60";
+const btnGhost =
+  "rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-gold disabled:opacity-60";
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className={labelCls}>{label}</span>
+      {children}
+    </label>
+  );
+}
+
+const referenceNumber = () =>
+  `PRG-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.random()
+    .toString(36).slice(2, 8).toUpperCase()}`;
+
+export default function Portal({ kind }: { kind: PortalKind }) {
+  const sb = getSupabase();
+  const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+  const [auth, setAuth] = useState({ name: "", company: "", phone: "", email: "", password: "" });
+  const [demands, setDemands] = useState<PortalDemand[]>([]);
+  const [applications, setApplications] = useState<CandidateApplication[]>([]);
+  const [demand, setDemand] = useState({
+    industry: "Construction", position: "", workers: "10", salary: "",
+    joining: "", interview: "Online", notes: "",
+  });
+  const [cand, setCand] = useState({
+    full_name: "", phone: "", city: "", trade: "", experience: "",
+    education: "", skills: "", languages: "", country: "", passport: "Valid passport",
+  });
+  const [apply, setApply] = useState({ job_title: "", industry: "Construction", country: "", message: "" });
+
+  const title = kind === "employer" ? "Employer Portal" : "Candidate Portal";
+
+  const loadData = useCallback(async (client: SupabaseClient, u: User) => {
+    const { data: prof } = await client
+      .from("profiles").select("*").eq("user_id", u.id).maybeSingle();
+    setProfile((prof as Profile) || null);
+    if (kind === "employer") {
+      const { data } = await client
+        .from("portal_demands")
+        .select("id,reference,company_name,status,positions,document_paths,created_at")
+        .order("created_at", { ascending: false });
+      setDemands((data || []) as PortalDemand[]);
+    } else {
+      const { data: cp } = await client
+        .from("candidate_profiles").select("*").eq("owner_id", u.id).maybeSingle();
+      if (cp) {
+        setCand({
+          full_name: cp.full_name || "", phone: cp.phone || "", city: cp.city || "",
+          trade: cp.trade || "", experience: cp.experience_years?.toString() || "",
+          education: cp.education || "", skills: cp.skills || "",
+          languages: cp.languages || "", country: cp.preferred_country || "",
+          passport: cp.passport_status || "Valid passport",
+        });
+      }
+      const { data } = await client
+        .from("candidate_applications").select("*")
+        .order("created_at", { ascending: false });
+      setApplications((data || []) as CandidateApplication[]);
+    }
+  }, [kind]);
+
+  useEffect(() => {
+    if (!sb) return;
+    sb.auth.getSession().then(({ data }) => {
+      const u = data.session?.user || null;
+      setUser(u);
+      if (u) loadData(sb, u);
+    });
+    const { data: sub } = sb.auth.onAuthStateChange((_e, session) => {
+      const u = session?.user || null;
+      setUser(u);
+      if (u) loadData(sb, u);
+      else { setProfile(null); setDemands([]); setApplications([]); }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [sb, loadData]);
+
+  async function ensureProfile(client: SupabaseClient, u: User) {
+    const { data: existing } = await client
+      .from("profiles").select("user_id").eq("user_id", u.id).maybeSingle();
+    if (existing) return;
+    await client.from("profiles").insert({
+      user_id: u.id,
+      role: kind,
+      full_name: auth.name || u.user_metadata?.full_name || null,
+      company_name: kind === "employer" ? auth.company || u.user_metadata?.company_name || null : null,
+      contact_person: kind === "employer" ? auth.name || null : null,
+      email: u.email,
+      phone: auth.phone || null,
+    });
+  }
+
+  async function submitAuth(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sb) { setError("Portal is not configured yet. Please contact PRG."); return; }
+    setBusy(true); setError(""); setNotice("");
+    try {
+      if (mode === "forgot") {
+        const { error: err } = await sb.auth.resetPasswordForEmail(auth.email, {
+          redirectTo: window.location.origin,
+        });
+        if (err) throw err;
+        setNotice("Password reset email sent. Please check your inbox.");
+      } else if (mode === "up") {
+        const { data, error: err } = await sb.auth.signUp({
+          email: auth.email,
+          password: auth.password,
+          options: { data: { full_name: auth.name, company_name: auth.company, role: kind } },
+        });
+        if (err) throw err;
+        if (data.user && data.session) {
+          await ensureProfile(sb, data.user);
+          setNotice("Account created. Welcome to the PRG portal.");
+        } else {
+          setNotice("Account created. Please verify your email, then sign in.");
+          setMode("in");
+        }
+      } else {
+        const { data, error: err } = await sb.auth.signInWithPassword({
+          email: auth.email, password: auth.password,
+        });
+        if (err) throw err;
+        if (data.user) await ensureProfile(sb, data.user);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function uploadFile(bucket: string, file: File): Promise<string> {
+    if (!sb || !user) throw new Error("Please sign in first.");
+    const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, "_")}`;
+    const { error: err } = await sb.storage.from(bucket).upload(path, file);
+    if (err) throw err;
+    return path;
+  }
+
+  async function submitDemand(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sb || !user) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const ref = referenceNumber();
+      const { error: err } = await sb.from("portal_demands").insert({
+        owner_id: user.id,
+        reference: ref,
+        company_name: profile?.company_name || auth.company || "My Company",
+        contact_person: profile?.contact_person || profile?.full_name,
+        email: user.email,
+        phone: profile?.phone,
+        positions: [{
+          industry: demand.industry, position: demand.position,
+          workers: demand.workers, salary: demand.salary,
+        }],
+        details: { joining: demand.joining, interview: demand.interview, notes: demand.notes },
+        status: "Submitted",
+      });
+      if (err) throw err;
+      setNotice(`Demand submitted. Your reference number is ${ref}.`);
+      setDemand({ ...demand, position: "", notes: "" });
+      loadData(sb, user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not submit demand.");
+    } finally { setBusy(false); }
+  }
+
+  async function attachDocument(demandId: string, file: File) {
+    if (!sb || !user) return;
+    setBusy(true); setError("");
+    try {
+      const path = await uploadFile("employer-documents", file);
+      const row = demands.find((d) => d.id === demandId);
+      const { error: err } = await sb.from("portal_demands")
+        .update({ document_paths: [...(row?.document_paths || []), path] })
+        .eq("id", demandId);
+      if (err) throw err;
+      setNotice("Document uploaded securely.");
+      loadData(sb, user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed.");
+    } finally { setBusy(false); }
+  }
+
+  async function saveCandidate(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sb || !user) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const { error: err } = await sb.from("candidate_profiles").upsert({
+        owner_id: user.id,
+        full_name: cand.full_name, phone: cand.phone, email: user.email,
+        city: cand.city, trade: cand.trade,
+        experience_years: cand.experience ? Number(cand.experience) : null,
+        education: cand.education, skills: cand.skills, languages: cand.languages,
+        preferred_country: cand.country, passport_status: cand.passport,
+        updated_at: new Date().toISOString(),
+      });
+      if (err) throw err;
+      setNotice("Profile saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save profile.");
+    } finally { setBusy(false); }
+  }
+
+  async function uploadCv(file: File) {
+    if (!sb || !user) return;
+    setBusy(true); setError("");
+    try {
+      const path = await uploadFile("candidate-cvs", file);
+      const { error: err } = await sb.from("candidate_profiles")
+        .upsert({ owner_id: user.id, email: user.email, cv_path: path });
+      if (err) throw err;
+      setNotice("CV uploaded securely.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "CV upload failed.");
+    } finally { setBusy(false); }
+  }
+
+  async function submitApplication(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sb || !user) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const { error: err } = await sb.from("candidate_applications").insert({
+        owner_id: user.id, job_title: apply.job_title, industry: apply.industry,
+        preferred_country: apply.country, message: apply.message, status: "Submitted",
+      });
+      if (err) throw err;
+      setNotice("Application submitted. PRG will review it against live demands.");
+      setApply({ ...apply, job_title: "", message: "" });
+      loadData(sb, user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not submit application.");
+    } finally { setBusy(false); }
+  }
+
+  return (
+    <section className="mx-auto w-full max-w-5xl px-4 py-10">
+      <div className="rounded-3xl bg-brand-950 p-6 text-white shadow-xl sm:p-8">
+        <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-goldlight">
+          Prime Recruitment Group
+        </p>
+        <h2 className="mt-2 text-3xl font-black">{title}</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+          {kind === "employer"
+            ? "Submit manpower demands, upload company documents and track recruitment progress securely."
+            : "Create your profile, upload your CV and track your application status securely."}
+        </p>
+      </div>
+
+      {notice && <p role="status" className="mt-4 rounded-xl bg-gold/10 p-3 text-sm font-semibold text-golddark">{notice}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800">{error}</p>}
+
+      {!user ? (
+        <form onSubmit={submitAuth} className="mt-6 grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+          {mode === "up" && (
+            <>
+              <Field label={kind === "employer" ? "Contact Person" : "Full Name"}>
+                <input required className={inputCls} value={auth.name}
+                  onChange={(e) => setAuth({ ...auth, name: e.target.value })} />
+              </Field>
+              {kind === "employer" && (
+                <Field label="Company Name">
+                  <input required className={inputCls} value={auth.company}
+                    onChange={(e) => setAuth({ ...auth, company: e.target.value })} />
+                </Field>
+              )}
+              <Field label="Phone / WhatsApp">
+                <input required type="tel" className={inputCls} value={auth.phone}
+                  onChange={(e) => setAuth({ ...auth, phone: e.target.value })} />
+              </Field>
+            </>
+          )}
+          <Field label="Email">
+            <input required type="email" className={inputCls} value={auth.email}
+              onChange={(e) => setAuth({ ...auth, email: e.target.value })} />
+          </Field>
+          {mode !== "forgot" && (
+            <Field label="Password">
+              <input required type="password" minLength={8} className={inputCls} value={auth.password}
+                onChange={(e) => setAuth({ ...auth, password: e.target.value })} />
+            </Field>
+          )}
+          <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+            <button className={btnGold} disabled={busy} aria-busy={busy}>
+              {busy ? "Please wait…" : mode === "in" ? "Sign In" : mode === "up" ? "Create Account" : "Send Reset Email"}
+            </button>
+            {mode !== "up" && (
+              <button type="button" className={btnGhost} onClick={() => setMode("up")}>Register</button>
+            )}
+            {mode !== "in" && (
+              <button type="button" className={btnGhost} onClick={() => setMode("in")}>Sign In</button>
+            )}
+            {mode !== "forgot" && (
+              <button type="button" className="text-sm font-bold text-golddark underline"
+                onClick={() => setMode("forgot")}>Forgot password?</button>
+            )}
+          </div>
+        </form>
+      ) : (
+        <div className="mt-6 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <p className="text-sm font-semibold text-slate-700">
+              Signed in as {profile?.company_name || profile?.full_name || user.email}
+              {profile?.role ? ` · ${profile.role}` : ""}
+            </p>
+            <button className={btnGhost} onClick={() => sb?.auth.signOut()}>Sign Out</button>
+          </div>
+
+          {kind === "employer" ? (
+            <>
+              <form onSubmit={submitDemand} className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+                <h3 className="text-lg font-black text-brand-950 sm:col-span-2">Submit New Demand</h3>
+                <Field label="Industry">
+                  <select className={inputCls} value={demand.industry}
+                    onChange={(e) => setDemand({ ...demand, industry: e.target.value })}>
+                    {["Construction", "Manufacturing", "Hospitality", "Engineering",
+                      "Technical Workforce", "General Labour", "Industrial Projects"].map((i) => (
+                      <option key={i}>{i}</option>))}
+                  </select>
+                </Field>
+                <Field label="Job Position">
+                  <input required className={inputCls} value={demand.position}
+                    onChange={(e) => setDemand({ ...demand, position: e.target.value })} />
+                </Field>
+                <Field label="Workers Required">
+                  <input required type="number" min={1} className={inputCls} value={demand.workers}
+                    onChange={(e) => setDemand({ ...demand, workers: e.target.value })} />
+                </Field>
+                <Field label="Monthly Salary Offered">
+                  <input className={inputCls} value={demand.salary}
+                    onChange={(e) => setDemand({ ...demand, salary: e.target.value })} />
+                </Field>
+                <Field label="Expected Joining Date">
+                  <input type="date" className={inputCls} value={demand.joining}
+                    onChange={(e) => setDemand({ ...demand, joining: e.target.value })} />
+                </Field>
+                <Field label="Interview Method">
+                  <select className={inputCls} value={demand.interview}
+                    onChange={(e) => setDemand({ ...demand, interview: e.target.value })}>
+                    <option>Online</option><option>In Person</option><option>Trade Test</option>
+                  </select>
+                </Field>
+                <div className="sm:col-span-2">
+                  <Field label="Additional Instructions">
+                    <textarea rows={3} className={inputCls} value={demand.notes}
+                      onChange={(e) => setDemand({ ...demand, notes: e.target.value })} />
+                  </Field>
+                </div>
+                <div className="sm:col-span-2">
+                  <button className={btnGold} disabled={busy}>Submit Demand</button>
+                </div>
+              </form>
+
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 className="text-lg font-black text-brand-950">My Demands</h3>
+                {demands.length === 0 ? (
+                  <p className="mt-3 text-sm text-slate-500">No demands yet. Submit your first manpower demand above.</p>
+                ) : (
+                  <ul className="mt-4 space-y-3">
+                    {demands.map((d) => (
+                      <li key={d.id} className="rounded-2xl border border-slate-200 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-extrabold text-brand-950">{d.reference}</p>
+                          <span className="rounded-full bg-gold/20 px-3 py-1 text-xs font-extrabold text-golddark">{d.status}</span>
+                        </div>
+                        <p className="mt-1 text-sm text-slate-600">
+                          {d.positions.map((p) => `${p.workers || ""} × ${p.position || p.industry}`).join(", ")}
+                          {" · "}{new Date(d.created_at).toLocaleDateString()}
+                          {d.document_paths.length ? ` · ${d.document_paths.length} document(s)` : ""}
+                        </p>
+                        <label className="mt-3 inline-block cursor-pointer text-sm font-bold text-golddark underline">
+                          Upload demand letter / company document
+                          <input type="file" className="hidden"
+                            accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                            onChange={(e) => e.target.files?.[0] && attachDocument(d.id, e.target.files[0])} />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <form onSubmit={saveCandidate} className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+                <h3 className="text-lg font-black text-brand-950 sm:col-span-2">My Profile</h3>
+                <Field label="Full Name"><input required className={inputCls} value={cand.full_name} onChange={(e) => setCand({ ...cand, full_name: e.target.value })} /></Field>
+                <Field label="Phone / WhatsApp"><input required type="tel" className={inputCls} value={cand.phone} onChange={(e) => setCand({ ...cand, phone: e.target.value })} /></Field>
+                <Field label="City"><input className={inputCls} value={cand.city} onChange={(e) => setCand({ ...cand, city: e.target.value })} /></Field>
+                <Field label="Trade / Profession"><input required className={inputCls} value={cand.trade} onChange={(e) => setCand({ ...cand, trade: e.target.value })} /></Field>
+                <Field label="Experience (Years)"><input type="number" min={0} max={60} className={inputCls} value={cand.experience} onChange={(e) => setCand({ ...cand, experience: e.target.value })} /></Field>
+                <Field label="Education"><input className={inputCls} value={cand.education} onChange={(e) => setCand({ ...cand, education: e.target.value })} /></Field>
+                <Field label="Skills"><input className={inputCls} value={cand.skills} onChange={(e) => setCand({ ...cand, skills: e.target.value })} /></Field>
+                <Field label="Languages"><input className={inputCls} value={cand.languages} onChange={(e) => setCand({ ...cand, languages: e.target.value })} /></Field>
+                <Field label="Preferred Country"><input className={inputCls} value={cand.country} onChange={(e) => setCand({ ...cand, country: e.target.value })} /></Field>
+                <Field label="Passport Status">
+                  <select className={inputCls} value={cand.passport} onChange={(e) => setCand({ ...cand, passport: e.target.value })}>
+                    <option>Valid passport</option><option>Passport in process</option><option>No passport yet</option>
+                  </select>
+                </Field>
+                <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+                  <button className={btnGold} disabled={busy}>Save Profile</button>
+                  <label className={`${btnGhost} cursor-pointer`}>
+                    Upload CV
+                    <input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                      onChange={(e) => e.target.files?.[0] && uploadCv(e.target.files[0])} />
+                  </label>
+                </div>
+              </form>
+
+              <form onSubmit={submitApplication} className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+                <h3 className="text-lg font-black text-brand-950 sm:col-span-2">Apply / Express Interest</h3>
+                <p className="text-sm text-slate-500 sm:col-span-2">
+                  Tell PRG which job you are looking for. Your application is matched
+                  against live employer demands; registration does not guarantee selection.
+                </p>
+                <Field label="Job Title"><input required className={inputCls} value={apply.job_title} onChange={(e) => setApply({ ...apply, job_title: e.target.value })} /></Field>
+                <Field label="Industry">
+                  <select className={inputCls} value={apply.industry} onChange={(e) => setApply({ ...apply, industry: e.target.value })}>
+                    {["Construction", "Manufacturing", "Hospitality", "Engineering",
+                      "Technical Workforce", "General Labour", "Industrial Projects"].map((i) => (
+                      <option key={i}>{i}</option>))}
+                  </select>
+                </Field>
+                <Field label="Preferred Country"><input className={inputCls} value={apply.country} onChange={(e) => setApply({ ...apply, country: e.target.value })} /></Field>
+                <Field label="Message"><input className={inputCls} value={apply.message} onChange={(e) => setApply({ ...apply, message: e.target.value })} /></Field>
+                <div className="sm:col-span-2"><button className={btnGold} disabled={busy}>Submit Application</button></div>
+              </form>
+
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 className="text-lg font-black text-brand-950">My Applications</h3>
+                {applications.length === 0 ? (
+                  <p className="mt-3 text-sm text-slate-500">No applications yet.</p>
+                ) : (
+                  <ul className="mt-4 space-y-3">
+                    {applications.map((a) => (
+                      <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 p-4">
+                        <p className="font-bold text-brand-950">
+                          {a.job_title}
+                          <span className="block text-sm font-normal text-slate-500">
+                            {a.industry || ""}{a.preferred_country ? ` · ${a.preferred_country}` : ""}
+                            {" · "}{new Date(a.created_at).toLocaleDateString()}
+                          </span>
+                        </p>
+                        <span className="rounded-full bg-gold/20 px-3 py-1 text-xs font-extrabold text-golddark">{a.status}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function EmployerPortal() { return <Portal kind="employer" />; }
+export function CandidatePortal() { return <Portal kind="candidate" />; }
