@@ -59,6 +59,7 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<any>(null);
   const [authReady, setAuthReady] = useState(!supabaseConfigured);
+  const [isStaff, setIsStaff] = useState<boolean | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [syncError, setSyncError] = useState("");
   const [employerInquiries, setEmployerInquiries] = useState<EmployerInquiry[]>([]);
@@ -103,9 +104,19 @@ export default function App() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Security gate: only admin/staff profiles may open the staff dashboard.
+  // Employer/candidate portal accounts are denied here (RLS also blocks data).
+  useEffect(() => {
+    if (!sb || !session) { setIsStaff(null); return; }
+    let cancelled = false;
+    sb.from("profiles").select("role").eq("user_id", session.user.id).maybeSingle()
+      .then(({ data }) => { if (!cancelled) setIsStaff(data?.role === "admin" || data?.role === "staff"); });
+    return () => { cancelled = true; };
+  }, [session?.user?.id]);
+
   // Supabase mode + logged in: load real data and website inboxes once per session.
   useEffect(() => {
-    if (!sb || !session) {
+    if (!sb || !session || !isStaff) {
       setLoaded(false);
       setEmployerInquiries([]);
       setCandidateInquiries([]);
@@ -129,7 +140,7 @@ export default function App() {
       },
     );
     return () => { cancelled = true; };
-  }, [session?.user?.id]);
+  }, [session?.user?.id, isStaff]);
 
   // Supabase mode: diff-sync UI changes back to the tables (debounced).
   useEffect(() => {
@@ -150,6 +161,22 @@ export default function App() {
     return <PublicSite sb={sb} />;
   if (!supabaseConfigured && showPublic)
     return <PublicSite sb={null} demoMode onOpenDemo={() => setShowPublic(false)} />;
+  if (supabaseConfigured && session && isStaff === null)
+    return <div className="flex min-h-screen items-center justify-center text-slate-500">Checking access…</div>;
+  if (supabaseConfigured && session && isStaff === false)
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-brand-950 px-4">
+        <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-premium">
+          <h1 className="text-2xl font-black text-brand-950">Staff Access Only</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">This dashboard is only for authorized PRG staff. Employer and candidate accounts cannot view PRG candidates, employers or internal data.</p>
+          <div className="mt-6 grid gap-3">
+            <a href="/employer-portal" className="rounded-xl bg-brand-950 px-4 py-3 text-sm font-bold text-white">Employer Portal</a>
+            <a href="/candidate-portal" className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-brand-950">Candidate Portal</a>
+            <button onClick={() => sb?.auth.signOut()} className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-500">Sign out</button>
+          </div>
+        </div>
+      </div>
+    );
   if (supabaseConfigured && session && !loaded)
     return <div className="flex min-h-screen items-center justify-center text-slate-500">Loading your data from Supabase…</div>;
 

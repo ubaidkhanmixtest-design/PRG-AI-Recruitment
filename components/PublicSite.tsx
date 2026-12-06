@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { COUNTRIES, TRADES } from "@/lib/data";
 import Logo from "@/components/Logo";
 import { InstallAppButton } from "@/components/InstallPrompt";
+import LanguageSelector from "@/components/LanguageSelector";
+import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } from "@/lib/i18n";
 
 const SERVICES = [
   {
@@ -224,6 +226,41 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
   const [resourceFilter, setResourceFilter] = useState("All");
   const [readiness, setReadiness] = useState<string[]>([]);
   const [countriesOpen, setCountriesOpen] = useState(false);
+  const [lang, setLang] = useState("en");
+  const [detectedLang, setDetectedLang] = useState<string | null>(null);
+  const t = (key: DictKey) => translate(lang, key);
+  const changeLang = (code: string) => {
+    setLang(code);
+    try { window.localStorage.setItem("prg-language", code); } catch {}
+  };
+  useEffect(() => {
+    const supported = (code?: string | null) => {
+      const base = (code || "").toLowerCase().split("-")[0];
+      return LANGUAGES.some((l) => l.code === base) ? base : null;
+    };
+    try {
+      const stored = supported(window.localStorage.getItem("prg-language"));
+      if (stored) setLang(stored);
+    } catch {}
+    const browserLang = supported(navigator.language) || supported(navigator.languages?.[0]);
+    if (browserLang) setDetectedLang(browserLang);
+    // IP-based suggestion (free, CORS-friendly); never blocks rendering.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 3500);
+    fetch("https://ipapi.co/json/", { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const byCountry = data?.country_code ? COUNTRY_LANGUAGE[String(data.country_code).toUpperCase()] : null;
+        if (byCountry) setDetectedLang(byCountry);
+      })
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timer));
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = languageByCode(lang).rtl ? "rtl" : "ltr";
+  }, [lang]);
   const [countrySearch, setCountrySearch] = useState("");
   const toggleReadiness = (item: string) =>
     setReadiness((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
@@ -292,12 +329,13 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         <div className="bg-brand-900 text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] font-bold sm:px-6 sm:text-xs lg:px-8">
             <span className="truncate">Overseas Manpower Recruitment from Pakistan</span>
-            <span className="flex shrink-0 items-center gap-3">
+            <span className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <LanguageSelector lang={lang} detected={detectedLang} onChange={changeLang} />
               <InstallAppButton className="rounded-full bg-gold px-3 py-1 font-extrabold text-brand-950 transition hover:bg-goldlight" />
-              <a href="#candidates" className="hidden hover:text-goldlight sm:inline">For Candidates</a>
+              <a href="#candidates" className="hidden hover:text-goldlight sm:inline">{t("forCandidates")}</a>
               {demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="hover:text-goldlight">Staff Demo</button>
-                : <button onClick={openLogin} className="hover:text-goldlight">Staff Login</button>}
+                : <button onClick={openLogin} className="hover:text-goldlight">{t("staffLogin")}</button>}
             </span>
           </div>
         </div>
@@ -306,33 +344,33 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <a href="#top" className="shrink-0" aria-label="Prime Recruitment Group home"><Logo tone="light" size="compact" /></a>
             <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
-              <a className="nav-link font-bold" href="#top" onMouseEnter={() => setOpenMenu(null)}>Home</a>
-              <a className="nav-link font-bold" href="#about" onMouseEnter={() => setOpenMenu(null)}>About Us</a>
+              <a className="nav-link font-bold" href="#top" onMouseEnter={() => setOpenMenu(null)}>{t("home")}</a>
+              <a className="nav-link font-bold" href="#about" onMouseEnter={() => setOpenMenu(null)}>{t("about")}</a>
               {menus.filter((menu) => menu.key !== "jobseekers").map((menu) => (
                 <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
                   onMouseEnter={() => setOpenMenu(menu.key)}
                   onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
                   className={`rounded-full px-3 py-2 text-sm font-bold transition ${openMenu === menu.key ? "bg-white text-brand-950" : "text-slate-100 hover:bg-white/10 hover:text-white"}`}>
-                  {menu.label} <span aria-hidden="true">⌄</span>
+                  {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
                 </button>
               ))}
-              <a className="nav-link font-bold" href="#demand" onMouseEnter={() => setOpenMenu(null)}>Employers</a>
+              <a className="nav-link font-bold" href="#demand" onMouseEnter={() => setOpenMenu(null)}>{t("employers")}</a>
               {menus.filter((menu) => menu.key === "jobseekers").map((menu) => (
                 <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
                   onMouseEnter={() => setOpenMenu(menu.key)}
                   onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
                   className={`rounded-full px-3 py-2 text-sm font-bold transition ${openMenu === menu.key ? "bg-white text-brand-950" : "text-slate-100 hover:bg-white/10 hover:text-white"}`}>
-                  {menu.label} <span aria-hidden="true">⌄</span>
+                  {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
                 </button>
               ))}
-              <a className="nav-link font-bold" href="#contact" onMouseEnter={() => setOpenMenu(null)}>Contact Us</a>
+              <a className="nav-link font-bold" href="#contact" onMouseEnter={() => setOpenMenu(null)}>{t("contact")}</a>
             </nav>
             <div className="flex items-center gap-2">
-              <a href="/employer-portal" className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">Employer Login</a>
-              <a href="#demand" className="btn-gold hidden sm:inline-flex">Submit Manpower Demand</a>
+              <a href="/employer-portal" className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 md:inline-flex">{t("employerLogin")}</a>
+              <a href="#demand" className="btn-gold hidden sm:inline-flex">{t("submitDemand")}</a>
               <InstallAppButton className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:px-3 sm:text-sm xl:hidden" />
               <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-2.5 text-sm font-bold text-white sm:px-3 xl:hidden"
-                onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ Menu</button>
+                onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ {t("menu")}</button>
             </div>
           </div>
 
@@ -344,7 +382,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                     <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-goldlight">Prime Recruitment Group</p>
                     <h2 className="mt-3 text-2xl font-black leading-tight">{menu.heading}</h2>
                     <p className="mt-3 text-sm leading-6 text-slate-300">{menu.intro}</p>
-                    <a href="#demand" onClick={closeMenus} className="btn-gold mt-5">Hire Workforce →</a>
+                    <a href="#demand" onClick={closeMenus} className="btn-gold mt-5">{t("hireWorkforce")} →</a>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     {menu.links.map((link) => (
@@ -382,17 +420,17 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-white/10 px-4 py-3 font-extrabold text-white hover:bg-white/10">{label}</a>
                 ))}
                 <div className="mt-2 grid grid-cols-2 gap-2">
-                  <a href="#demand" onClick={closeMenus} className="btn-gold w-full">Hire Workforce</a>
-                  <a href="#candidates" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Register Candidate</a>
+                  <a href="#demand" onClick={closeMenus} className="btn-gold w-full">{t("hireWorkforce")}</a>
+                  <a href="#candidates" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("registerCandidate")}</a>
                 </div>
                 <div className="mt-1 grid grid-cols-2 gap-2">
-                  <a href="/employer-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Employer Login</a>
-                  <a href="/candidate-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Candidate Portal</a>
+                  <a href="/employer-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("employerLogin")}</a>
+                  <a href="/candidate-portal" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("candidatePortal")}</a>
                 </div>
                 <InstallAppButton className="mt-1 w-full rounded-xl bg-gold px-4 py-3 font-extrabold text-brand-950 transition hover:bg-goldlight" />
                 {demoMode && onOpenDemo
                   ? <button onClick={onOpenDemo} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Open Staff Demo</button>
-                  : <button onClick={openLogin} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Staff Login</button>}
+                  : <button onClick={openLogin} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">{t("staffLogin")}</button>}
               </div>
             </nav>
           )}
@@ -414,20 +452,20 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   Pakistan → International Employers
                 </p>
                 <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                  Your Trusted Global <span className="text-goldlight">Manpower Recruitment Partner</span>
+                  {t("heroTitle")}
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-                  Connecting International Employers with Skilled, Qualified and Reliable Workforce from Pakistan.
+                  {t("heroSub")}
                 </p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   <a href="#demand" className="group rounded-3xl border border-gold/60 bg-gradient-to-br from-goldlight via-gold to-golddark p-5 text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:brightness-110">
-                    <span className="text-xs font-black uppercase tracking-[0.18em]">For Employers</span>
-                    <span className="mt-2 block text-xl font-black">SUBMIT MANPOWER DEMAND →</span>
+                    <span className="text-xs font-black uppercase tracking-[0.18em]">{t("employers")}</span>
+                    <span className="mt-2 block text-xl font-black">{t("submitDemand").toUpperCase()} →</span>
                     <span className="mt-1 block text-sm font-semibold leading-6 text-brand-900/80">Submit trade, quantity, salary and terms for review.</span>
                   </a>
                   <a href="#services" className="group rounded-3xl border border-white/25 bg-white/[0.08] p-5 text-white shadow-premium backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/[0.14]">
-                    <span className="text-xs font-black uppercase tracking-[0.18em] text-goldlight">Our Services</span>
-                    <span className="mt-2 block text-xl font-black">EXPLORE OUR SERVICES →</span>
+                    <span className="text-xs font-black uppercase tracking-[0.18em] text-goldlight">{t("services")}</span>
+                    <span className="mt-2 block text-xl font-black">{t("exploreServices").toUpperCase()} →</span>
                     <span className="mt-1 block text-sm font-semibold leading-6 text-slate-200">Bulk, skilled, semi-skilled, unskilled and project-based recruitment.</span>
                   </a>
                 </div>
@@ -502,7 +540,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         <section id="services" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
-              <p className="eyebrow">Employer Services</p>
+              <p className="eyebrow">{t("services")}</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Recruitment support built around your job order.</h2>
             </div>
             <p className="leading-7 text-slate-600">Choose a service to see how PRG coordinates each stage. The goal is simple: suitable candidates, employer-led selection, and visible progress until deployment.</p>
@@ -549,7 +587,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         <section id="sectors" className="scroll-mt-32 bg-mist py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="eyebrow">Workforce Sectors</p>
+              <p className="eyebrow">{t("industries")}</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Manpower for the industries that build, produce and serve.</h2>
               <p className="mt-4 leading-7 text-slate-600">Share your job order and required skills. Candidates are screened and shortlisted against your actual vacancy — not sent at random.</p>
             </div>
@@ -614,12 +652,12 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         <section id="countries" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
-              <p className="eyebrow">Countries & Markets</p>
+              <p className="eyebrow">{t("countries")}</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Employers across the Gulf, Europe and beyond.</h2>
             </div>
             <div>
               <p className="leading-7 text-slate-600">PRG can support employer requirements across the complete Gulf, European countries, Malaysia, Turkey and South Africa, subject to employer demand and the official process for each destination. Every requirement is reviewed against the country, trade, salary and terms in the job order.</p>
-              <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
+              <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">{t("viewAllCountries")} ({ALL_COUNTRIES_COUNT}) →</button>
             </div>
           </div>
           <div className="mt-9 grid overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200 lg:grid-cols-[1.15fr_0.85fr]">
@@ -651,7 +689,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 ))}
               </div>
               <p className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">Featured markets are shown above. PRG also supports requirements across the Gulf, Europe, Malaysia, Turkey and South Africa, subject to demand and the official process.</p>
-              <button type="button" onClick={openCountries} className="btn-gold mt-4 w-full px-7">View All Countries →</button>
+              <button type="button" onClick={openCountries} className="btn-gold mt-4 w-full px-7">{t("viewAllCountries")} →</button>
             </div>
           </div>
           <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-9">
@@ -691,7 +729,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                     {MARKETS.map((m,i)=>(<button key={m.name} type="button" onClick={()=>setActiveMarket(i)} className={`rounded-full px-4 py-2 text-sm font-extrabold ring-1 ${activeMarket===i?"bg-gold text-brand-950 ring-gold":"bg-white/10 text-white ring-white/20 hover:bg-white/20"}`}>{m.name}</button>))}
                   </div>
                   <p className="mt-4 text-sm leading-6 text-slate-300">Selected market: <strong className="text-goldlight">{MARKETS[activeMarket].name}</strong> — {MARKETS[activeMarket].text}</p>
-                  <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
+                  <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">{t("viewAllCountries")} ({ALL_COUNTRIES_COUNT}) →</button>
                 </div>
               </article>
             </div>
@@ -748,7 +786,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         {/* Process */}
         <section id="process" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Simple, Professional Process</p>
+            <p className="eyebrow">{t("process")}</p>
             <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">You approve the workers. PRG coordinates the journey.</h2>
             <p className="mt-4 leading-7 text-slate-600">A clear seven-step process keeps employers informed and candidates moving toward deployment.</p>
           </div>
@@ -785,7 +823,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.9fr]">
               <div className="max-w-3xl">
-                <p className="eyebrow">Why Companies Choose PRG</p>
+                <p className="eyebrow">{t("whyChoose")}</p>
                 <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Professional coordination, visible progress, confident decisions.</h2>
                 <p className="mt-4 leading-7 text-slate-600">PRG combines structured recruitment operations with AI-assisted matching and secure tracking, so employers can focus on selecting the right people.</p>
               </div>
@@ -816,7 +854,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <p className="eyebrow">Our Team</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Meet the PRG Team</h2>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">{t("ourTeam")}</h2>
               <p className="mt-4 leading-7 text-slate-600">A dedicated recruitment team coordinating employers, candidates, documentation and deployment with professionalism and care.</p>
             </div>
 
@@ -936,7 +974,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
               <div>
-                <p className="eyebrow">Resources & Insights</p>
+                <p className="eyebrow">{t("resources")}</p>
                 <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Practical guidance before you hire or apply.</h2>
               </div>
               <p className="leading-7 text-slate-600">Original PRG checklists for employers and candidates. Open any guide to see the key points; final job terms always depend on the confirmed employer demand and official process.</p>
@@ -987,15 +1025,15 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <span className="text-4xl" aria-hidden="true">🏢</span>
               <h3 className="mt-5 text-2xl font-black">I am an Employer</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">Submit your company manpower demand with trade, quantity, salary and terms for PRG review.</p>
-              <a href="#demand" className="btn-gold mt-6 w-full">Hire Workforce →</a>
-              <a href="/employer-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Employer Login →</a>
+              <a href="#demand" className="btn-gold mt-6 w-full">{t("hireWorkforce")} →</a>
+              <a href="/employer-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("employerLogin")} →</a>
             </article>
             <article className="rounded-[2rem] bg-brand-900 p-7 text-white shadow-premium ring-1 ring-gold/50">
               <span className="text-4xl" aria-hidden="true">👷</span>
               <h3 className="mt-5 text-2xl font-black">I am a Candidate</h3>
               <p className="mt-3 text-sm leading-7 text-[#FBF8F1]">Register your trade, experience, preferred country and passport status for suitable opportunities.</p>
               <a href="#candidates" className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-950 shadow-sm hover:bg-[#FBF8F1]">Candidate Registration →</a>
-              <a href="/candidate-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Candidate Portal →</a>
+              <a href="/candidate-portal" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("candidatePortal")} →</a>
             </article>
             <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-card">
               <span className="text-4xl" aria-hidden="true">🔐</span>
@@ -1003,7 +1041,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <p className="mt-3 text-sm leading-7 text-slate-600">Authorized team members can securely access employers, candidates, pipeline, documents and reports.</p>
               {demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="btn-navy mt-6 w-full">Open Staff Demo →</button>
-                : <button onClick={openLogin} className="btn-navy mt-6 w-full">Staff Login →</button>}
+                : <button onClick={openLogin} className="btn-navy mt-6 w-full">{t("staffLogin")} →</button>}
             </article>
           </div>
         </section>
@@ -1014,7 +1052,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="relative overflow-hidden rounded-[2rem] bg-brand-950 p-8 text-center text-white shadow-premium sm:p-12">
             <GlobalWallpaper subtle />
             <div className="relative mx-auto max-w-3xl">
-              <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Looking for Reliable Manpower?</h2>
+              <h2 className="text-3xl font-black tracking-tight sm:text-4xl">{t("looking")}</h2>
               <p className="mt-4 leading-7 text-slate-300">Tell us your workforce requirements. Our recruitment team will review your demand and contact you.</p>
               <a href="#demand" className="btn-gold mt-7 px-8 py-3.5 text-base">SUBMIT YOUR MANPOWER REQUIREMENT →</a>
             </div>
@@ -1038,7 +1076,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 </ul>
                 <div className="mt-10 border-t border-white/15 pt-6">
                   <p className="text-sm text-slate-300">Already working with PRG?</p>
-                  <a href="/employer-portal" className="mt-2 inline-block font-extrabold text-goldlight hover:text-white">Employer Login →</a>
+                  <a href="/employer-portal" className="mt-2 inline-block font-extrabold text-goldlight hover:text-white">{t("employerLogin")} →</a>
                 </div>
               </div>
             </div>
@@ -1050,11 +1088,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         <section id="privacy" className="mx-auto max-w-7xl scroll-mt-32 bg-white px-4 pb-10 sm:px-6 lg:px-8">
           <div className="grid gap-5 lg:grid-cols-2">
             <article className="rounded-3xl border border-slate-200 bg-mist p-7">
-              <h2 className="text-2xl font-black text-brand-950">Privacy Policy</h2>
+              <h2 className="text-2xl font-black text-brand-950">{t("privacy")}</h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">Information submitted through employer and candidate forms is used to review manpower demands, assess candidate suitability and coordinate recruitment stages. Access is limited to authorised PRG staff. Do not submit passwords or OTP codes through any form. Verified company contact details for privacy requests will be published here once supplied.</p>
             </article>
             <article id="terms" className="scroll-mt-32 rounded-3xl border border-slate-200 bg-mist p-7">
-              <h2 className="text-2xl font-black text-brand-950">Terms and Conditions</h2>
+              <h2 className="text-2xl font-black text-brand-950">{t("terms")}</h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">Submitting a demand or registration does not guarantee worker supply, job placement or selection. Final terms depend on the confirmed job order, employer selection, official documentation, medical and visa processes. Verify all job and payment requests through official PRG channels.</p>
             </article>
           </div>
@@ -1067,7 +1105,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <a href="#top" className="inline-block" aria-label="Prime Recruitment Group home"><Logo tone="light" /></a>
             <p className="mt-5 max-w-sm text-sm leading-7">Overseas manpower recruitment from Pakistan with a transparent process from demand to deployment.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#demand" className="btn-gold">Hire Workforce</a>
+              <a href="#demand" className="btn-gold">{t("hireWorkforce")}</a>
               <a href="#candidates" className="inline-flex min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Candidate Registration</a>
               <InstallAppButton className="inline-flex min-h-[44px] items-center rounded-xl bg-gold px-4 py-2.5 text-sm font-extrabold text-brand-950 transition hover:bg-goldlight" />
             </div>
@@ -1088,7 +1126,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <h3 className="mt-7 font-black text-white">Countries</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {MARKETS.map((market) => <li key={market.name}><a href="#countries" className="hover:text-goldlight">{market.name}</a></li>)}
-              <li><button type="button" onClick={openCountries} className="font-extrabold text-goldlight hover:text-white">View All Countries →</button></li>
+              <li><button type="button" onClick={openCountries} className="font-extrabold text-goldlight hover:text-white">{t("viewAllCountries")} →</button></li>
             </ul>
           </nav>
           <nav aria-label="Footer resources">
@@ -1107,15 +1145,15 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
               <li><a href="#vision" className="hover:text-goldlight">Vision, Mission & Values</a></li>
               <li><a href="#why-prg" className="hover:text-goldlight">Why PRG</a></li>
               <li><a href="#team" className="hover:text-goldlight">Our Team</a></li>
-              <li><a href="#contact" className="hover:text-goldlight">Contact Us</a></li><li><a href="#privacy" className="hover:text-goldlight">Privacy Policy</a></li><li><a href="#terms" className="hover:text-goldlight">Terms and Conditions</a></li><li className="text-slate-400">Official email: to be added</li><li className="text-slate-400">WhatsApp: to be added</li><li className="text-slate-400">Social media: to be added</li>
+              <li><a href="#contact" className="hover:text-goldlight">{t("contact")}</a></li><li><a href="#privacy" className="hover:text-goldlight">{t("privacy")}</a></li><li><a href="#terms" className="hover:text-goldlight">{t("terms")}</a></li><li className="text-slate-400">Official email: to be added</li><li className="text-slate-400">WhatsApp: to be added</li><li className="text-slate-400">Social media: to be added</li>
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a href="/employer-portal" className="hover:text-goldlight">Employer Login</a></li>
-              <li><a href="/candidate-portal" className="hover:text-goldlight">Candidate Portal</a></li>
+              <li><a href="/employer-portal" className="hover:text-goldlight">{t("employerLogin")}</a></li>
+              <li><a href="/candidate-portal" className="hover:text-goldlight">{t("candidatePortal")}</a></li>
               <li>{demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
-                : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">Staff Login →</button>}</li>
+                : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">{t("staffLogin")} →</button>}</li>
             </ul>
           </nav>
         </div>
@@ -1127,7 +1165,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
       {!loginOpen && (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-brand-950/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(6,26,48,0.28)] backdrop-blur lg:hidden" aria-label="Quick actions">
           <div className="mx-auto grid max-w-xl grid-cols-2 gap-2">
-            <a href="#demand" className="btn-gold w-full px-3">Hire Workforce</a>
+            <a href="#demand" className="btn-gold w-full px-3">{t("hireWorkforce")}</a>
             <a href="#candidates" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-900 px-3 py-2.5 text-center text-sm font-extrabold text-white shadow-sm hover:bg-gold">Register as Candidate</a>
           </div>
         </nav>
@@ -1178,7 +1216,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
         </div>
       )}
 
-      {loginOpen && <StaffLogin sb={sb} close={() => setLoginOpen(false)} />}
+      {loginOpen && <StaffLogin sb={sb} lang={lang} close={() => setLoginOpen(false)} />}
     </div>
   );
 }
@@ -1544,7 +1582,8 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
   );
 }
 
-function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
+function StaffLogin({ sb, lang = "en", close }: { sb: any; lang?: string; close: () => void }) {
+  const t = (key: DictKey) => translate(lang, key);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -1565,8 +1604,8 @@ function StaffLogin({ sb, close }: { sb: any; close: () => void }) {
           <button type="button" onClick={close} aria-label="Close staff login" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white hover:bg-white/20">×</button>
           <div className="relative">
             <Logo tone="light" size="compact" />
-            <h2 className="mt-6 text-2xl font-black">Staff Login</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">Authorized PRG staff sign in here. Employers and candidates use their separate portals: <a href="/employer-portal" className="font-extrabold text-goldlight hover:text-white">Employer Login</a> · <a href="/candidate-portal" className="font-extrabold text-goldlight hover:text-white">Candidate Portal</a>.</p>
+            <h2 className="mt-6 text-2xl font-black">{t("staffLogin")}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Authorized PRG staff sign in here. Employers and candidates use their separate portals: <a href="/employer-portal" className="font-extrabold text-goldlight hover:text-white">{t("employerLogin")}</a> · <a href="/candidate-portal" className="font-extrabold text-goldlight hover:text-white">{t("candidatePortal")}</a>.</p>
           </div>
         </div>
         <div className="p-7">

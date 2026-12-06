@@ -6,9 +6,9 @@
   command = "npm run build"
   publish = "out"
 
-# Security headers. No Content-Security-Policy is set here on purpose: a strict
-# CSP could break Supabase Auth/API calls from the browser. These headers are
-# safe for the static site + Supabase client.
+# Security headers, including a CSP that allows only this site plus Supabase
+# Auth/API/storage (https + wss). Inline script/style are required by the
+# Next.js static export; no external scripts, frames or objects are allowed.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -16,6 +16,8 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ipapi.co https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
 # Long-lived cache for hashed Next.js static assets.
 [[headers]]

@@ -3,7 +3,7 @@
 -- (https://opoknurudummifziivdm.supabase.co): the first six tables already
 -- exist there with these exact columns; the rest are added by this script.
 -- Safe to re-run: creates missing tables, enables RLS everywhere, ensures an
--- authenticated-only policy per table, and REMOVES the old public/anonymous
+-- staff-only policy per table (requires portal-schema.sql profiles/is_prg_staff), and REMOVES the old public/anonymous
 -- policies on employers (security fix approved by the owner).
 -- Run in Supabase Dashboard -> SQL Editor. Free plan is fine.
 
@@ -106,8 +106,9 @@ drop policy if exists "anon can submit employer inquiry" on public.employer_inqu
 create policy "anon can submit employer inquiry"
   on public.employer_inquiries for insert to anon with check (true);
 drop policy if exists "authenticated full access employer inquiries" on public.employer_inquiries;
-create policy "authenticated full access employer inquiries"
-  on public.employer_inquiries for all to authenticated using (true) with check (true);
+drop policy if exists "staff manage employer inquiries" on public.employer_inquiries;
+create policy "staff manage employer inquiries"
+  on public.employer_inquiries for all to authenticated using (public.is_prg_staff()) with check (public.is_prg_staff());
 
 -- Public website candidate registrations. Anonymous visitors may INSERT a
 -- registration only; they cannot read, update, or delete registrations.
@@ -131,8 +132,9 @@ drop policy if exists "anon can submit candidate inquiry" on public.candidate_in
 create policy "anon can submit candidate inquiry"
   on public.candidate_inquiries for insert to anon with check (true);
 drop policy if exists "authenticated full access candidate inquiries" on public.candidate_inquiries;
-create policy "authenticated full access candidate inquiries"
-  on public.candidate_inquiries for all to authenticated using (true) with check (true);
+drop policy if exists "staff manage candidate inquiries" on public.candidate_inquiries;
+create policy "staff manage candidate inquiries"
+  on public.candidate_inquiries for all to authenticated using (public.is_prg_staff()) with check (public.is_prg_staff());
 
 -- ===== Security: RLS on, authenticated staff only, no anonymous access =====
 -- Remove the old public policies on employers (anyone could view/add).
@@ -153,12 +155,13 @@ begin
     -- this adds one only if a table has no authenticated policy yet is not
     -- easily checkable, so use a distinct name and drop it first (idempotent).
     execute format('drop policy if exists "authenticated full access (app)" on public.%I', t);
-    execute format('create policy "authenticated full access (app)" on public.%I
-      for all to authenticated using (true) with check (true)', t);
+    execute format('drop policy if exists "staff only access" on public.%I', t);
+    execute format('create policy "staff only access" on public.%I
+      for all to authenticated using (public.is_prg_staff()) with check (public.is_prg_staff())', t);
   end loop;
 end $$;
 
--- Note: per-role policies (Admin/Recruiter/Accounts) are a later hardening
--- step; for now any signed-in staff user has full access. The only anonymous
--- access is INSERT into employer_inquiries and candidate_inquiries for the
--- public website forms.
+-- Note: staff tables are admin/staff-profile only (portal-schema.sql defines
+-- profiles + is_prg_staff(); run it before this file on a fresh project).
+-- Employer/candidate portal accounts cannot read staff tables. The only
+-- anonymous access is INSERT into employer_inquiries/candidate_inquiries.
