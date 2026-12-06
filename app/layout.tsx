@@ -10,8 +10,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://prg-ai-recruitment.netlify.app"),
-  alternates: { canonical: "https://prg-ai-recruitment.netlify.app" },
+  metadataBase: new URL("https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment"),
+  alternates: { canonical: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment" },
   manifest: `${BASE_PATH}/manifest.webmanifest`,
   icons: {
     icon: [
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     description:
       "A professional, transparent manpower recruitment partner for employers hiring skilled and general workforce from Pakistan.",
     type: "website",
-    url: "https://prg-ai-recruitment.netlify.app",
+    url: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment",
     siteName: "Prime Recruitment Group",
     locale: "en_US",
     images: [{ url: "/images/business-meeting.webp", width: 1920, height: 1280, alt: "Prime Recruitment Group — overseas manpower recruitment from Pakistan" }],
@@ -64,6 +64,7 @@ export const metadata: Metadata = {
       "Submit a manpower demand and follow a clear recruitment process from screening to deployment.",
   },
   robots: { index: true, follow: true },
+  verification: { google: "pDIY9GCpPPY-TT0WC72A0sQo0mYAeWW3wacqr-3t6bE" },
 };
 
 const structuredData = {
@@ -71,11 +72,11 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://prg-ai-recruitment.netlify.app/#organization",
+      "@id": "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/#organization",
       name: "Prime Recruitment Group",
       alternateName: "PRG",
-      url: "https://prg-ai-recruitment.netlify.app",
-      logo: "https://prg-ai-recruitment.netlify.app/icon.svg",
+      url: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment",
+      logo: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/icon.svg",
       description:
         "Overseas manpower recruitment from Pakistan for construction, manufacturing, hospitality and skilled and general workforce roles.",
       areaServed: ["Saudi Arabia", "Bulgaria", "Serbia", "Turkey"],
@@ -83,10 +84,10 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://prg-ai-recruitment.netlify.app/#website",
-      url: "https://prg-ai-recruitment.netlify.app",
+      "@id": "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/#website",
+      url: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment",
       name: "Prime Recruitment Group",
-      publisher: { "@id": "https://prg-ai-recruitment.netlify.app/#organization" },
+      publisher: { "@id": "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/#organization" },
       inLanguage: "en",
     },
   ],

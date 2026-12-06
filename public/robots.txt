@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prg-ai-recruitment.netlify.app/sitemap.xml
+Sitemap: https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/sitemap.xml
