@@ -1,0 +1,3344 @@
+{
+ "countries": [
+  {
+   "name": "Saudi Arabia",
+   "slug": "saudi-arabia",
+   "group": "Gulf"
+  },
+  {
+   "name": "United Arab Emirates",
+   "slug": "united-arab-emirates",
+   "group": "Gulf"
+  },
+  {
+   "name": "Qatar",
+   "slug": "qatar",
+   "group": "Gulf"
+  },
+  {
+   "name": "Kuwait",
+   "slug": "kuwait",
+   "group": "Gulf"
+  },
+  {
+   "name": "Oman",
+   "slug": "oman",
+   "group": "Gulf"
+  },
+  {
+   "name": "Bahrain",
+   "slug": "bahrain",
+   "group": "Gulf"
+  },
+  {
+   "name": "Albania",
+   "slug": "albania",
+   "group": "Europe"
+  },
+  {
+   "name": "Andorra",
+   "slug": "andorra",
+   "group": "Europe"
+  },
+  {
+   "name": "Austria",
+   "slug": "austria",
+   "group": "Europe"
+  },
+  {
+   "name": "Belarus",
+   "slug": "belarus",
+   "group": "Europe"
+  },
+  {
+   "name": "Belgium",
+   "slug": "belgium",
+   "group": "Europe"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "slug": "bosnia-and-herzegovina",
+   "group": "Europe"
+  },
+  {
+   "name": "Bulgaria",
+   "slug": "bulgaria",
+   "group": "Europe"
+  },
+  {
+   "name": "Croatia",
+   "slug": "croatia",
+   "group": "Europe"
+  },
+  {
+   "name": "Cyprus",
+   "slug": "cyprus",
+   "group": "Europe"
+  },
+  {
+   "name": "Czechia",
+   "slug": "czechia",
+   "group": "Europe"
+  },
+  {
+   "name": "Denmark",
+   "slug": "denmark",
+   "group": "Europe"
+  },
+  {
+   "name": "Estonia",
+   "slug": "estonia",
+   "group": "Europe"
+  },
+  {
+   "name": "Finland",
+   "slug": "finland",
+   "group": "Europe"
+  },
+  {
+   "name": "France",
+   "slug": "france",
+   "group": "Europe"
+  },
+  {
+   "name": "Germany",
+   "slug": "germany",
+   "group": "Europe"
+  },
+  {
+   "name": "Greece",
+   "slug": "greece",
+   "group": "Europe"
+  },
+  {
+   "name": "Hungary",
+   "slug": "hungary",
+   "group": "Europe"
+  },
+  {
+   "name": "Iceland",
+   "slug": "iceland",
+   "group": "Europe"
+  },
+  {
+   "name": "Ireland",
+   "slug": "ireland",
+   "group": "Europe"
+  },
+  {
+   "name": "Italy",
+   "slug": "italy",
+   "group": "Europe"
+  },
+  {
+   "name": "Kosovo",
+   "slug": "kosovo",
+   "group": "Europe"
+  },
+  {
+   "name": "Latvia",
+   "slug": "latvia",
+   "group": "Europe"
+  },
+  {
+   "name": "Liechtenstein",
+   "slug": "liechtenstein",
+   "group": "Europe"
+  },
+  {
+   "name": "Lithuania",
+   "slug": "lithuania",
+   "group": "Europe"
+  },
+  {
+   "name": "Luxembourg",
+   "slug": "luxembourg",
+   "group": "Europe"
+  },
+  {
+   "name": "Malta",
+   "slug": "malta",
+   "group": "Europe"
+  },
+  {
+   "name": "Moldova",
+   "slug": "moldova",
+   "group": "Europe"
+  },
+  {
+   "name": "Monaco",
+   "slug": "monaco",
+   "group": "Europe"
+  },
+  {
+   "name": "Montenegro",
+   "slug": "montenegro",
+   "group": "Europe"
+  },
+  {
+   "name": "Netherlands",
+   "slug": "netherlands",
+   "group": "Europe"
+  },
+  {
+   "name": "North Macedonia",
+   "slug": "north-macedonia",
+   "group": "Europe"
+  },
+  {
+   "name": "Norway",
+   "slug": "norway",
+   "group": "Europe"
+  },
+  {
+   "name": "Poland",
+   "slug": "poland",
+   "group": "Europe"
+  },
+  {
+   "name": "Portugal",
+   "slug": "portugal",
+   "group": "Europe"
+  },
+  {
+   "name": "Romania",
+   "slug": "romania",
+   "group": "Europe"
+  },
+  {
+   "name": "Russia",
+   "slug": "russia",
+   "group": "Europe"
+  },
+  {
+   "name": "San Marino",
+   "slug": "san-marino",
+   "group": "Europe"
+  },
+  {
+   "name": "Serbia",
+   "slug": "serbia",
+   "group": "Europe"
+  },
+  {
+   "name": "Slovakia",
+   "slug": "slovakia",
+   "group": "Europe"
+  },
+  {
+   "name": "Slovenia",
+   "slug": "slovenia",
+   "group": "Europe"
+  },
+  {
+   "name": "Spain",
+   "slug": "spain",
+   "group": "Europe"
+  },
+  {
+   "name": "Sweden",
+   "slug": "sweden",
+   "group": "Europe"
+  },
+  {
+   "name": "Switzerland",
+   "slug": "switzerland",
+   "group": "Europe"
+  },
+  {
+   "name": "Ukraine",
+   "slug": "ukraine",
+   "group": "Europe"
+  },
+  {
+   "name": "United Kingdom",
+   "slug": "united-kingdom",
+   "group": "Europe"
+  },
+  {
+   "name": "Vatican City",
+   "slug": "vatican-city",
+   "group": "Europe"
+  },
+  {
+   "name": "Malaysia",
+   "slug": "malaysia",
+   "group": "Asia"
+  },
+  {
+   "name": "Turkey",
+   "slug": "turkey",
+   "group": "Asia & Transcontinental"
+  },
+  {
+   "name": "South Africa",
+   "slug": "south-africa",
+   "group": "Africa"
+  }
+ ],
+ "services": [
+  {
+   "slug": "bulk-manpower-recruitment",
+   "title": "Bulk Manpower Recruitment",
+   "short": "Large-volume hiring for projects and operations that need many workers on a clear timeline.",
+   "best": "Best for employers who need workforce in quantity \u2014 sourced, screened and prepared through one organised pipeline."
+  },
+  {
+   "slug": "skilled-workforce-recruitment",
+   "title": "Skilled Workforce Recruitment",
+   "short": "Trade-tested skilled workers matched to exact job requirements and employer selection criteria.",
+   "best": "Best for employers who need proven tradespeople \u2014 welders, electricians, fabricators and other skilled roles."
+  },
+  {
+   "slug": "semi-skilled-workforce",
+   "title": "Semi-Skilled Workforce Recruitment",
+   "short": "Semi-skilled workers with practical experience, screened for reliability, adaptability and document readiness.",
+   "best": "Best for employers who need experienced helpers and operators who can start producing quickly."
+  },
+  {
+   "slug": "unskilled-workforce",
+   "title": "Unskilled Workforce Recruitment",
+   "short": "General workforce for labour, cleaning, loading, site support and other entry-level requirements.",
+   "best": "Best for employers who need dependable general workers in any quantity."
+  },
+  {
+   "slug": "project-based-recruitment",
+   "title": "Project-Based Recruitment",
+   "short": "Workforce planning and supply built around a specific project, site or contract period.",
+   "best": "Best for project employers who need the right mix of trades delivered in phases."
+  },
+  {
+   "slug": "international-manpower-supply",
+   "title": "International Manpower Supply",
+   "short": "End-to-end manpower supply from Pakistan for international employers, from demand to deployment.",
+   "best": "Best for employers hiring across borders who want one accountable recruitment partner."
+  }
+ ],
+ "industries": [
+  {
+   "slug": "construction",
+   "name": "Construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing",
+   "name": "Manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality",
+   "name": "Hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering",
+   "name": "Engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce",
+   "name": "Technical Workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects",
+   "name": "Industrial Projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce",
+   "name": "Skilled & General Workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  }
+ ],
+ "cities": [
+  {
+   "slug": "rawalpindi",
+   "name": "Rawalpindi",
+   "note": "Punjab \u2014 twin city of Islamabad, one of Pakistan's strongest overseas employment hubs"
+  },
+  {
+   "slug": "islamabad",
+   "name": "Islamabad",
+   "note": "the federal capital, with a large pool of skilled and educated workers"
+  },
+  {
+   "slug": "lahore",
+   "name": "Lahore",
+   "note": "Punjab \u2014 Pakistan's second-largest city with deep trade and technical talent"
+  },
+  {
+   "slug": "karachi",
+   "name": "Karachi",
+   "note": "Sindh \u2014 Pakistan's largest city and industrial centre"
+  },
+  {
+   "slug": "peshawar",
+   "name": "Peshawar",
+   "note": "Khyber Pakhtunkhwa \u2014 known for hardworking construction and general workforce"
+  },
+  {
+   "slug": "multan",
+   "name": "Multan",
+   "note": "South Punjab \u2014 a growing source of agricultural, trade and general workers"
+  },
+  {
+   "slug": "faisalabad",
+   "name": "Faisalabad",
+   "note": "Punjab \u2014 Pakistan's textile and manufacturing hub"
+  },
+  {
+   "slug": "gujranwala",
+   "name": "Gujranwala",
+   "note": "Punjab \u2014 known for manufacturing, engineering and trade skills"
+  },
+  {
+   "slug": "sialkot",
+   "name": "Sialkot",
+   "note": "Punjab \u2014 famous for manufacturing craftsmanship and skilled workers"
+  },
+  {
+   "slug": "quetta",
+   "name": "Quetta",
+   "note": "Balochistan \u2014 a key source of construction and general workforce"
+  },
+  {
+   "slug": "hyderabad",
+   "name": "Hyderabad",
+   "note": "Sindh \u2014 a growing pool of technical and general workers"
+  },
+  {
+   "slug": "bahawalpur",
+   "name": "Bahawalpur",
+   "note": "South Punjab \u2014 an emerging source of motivated overseas workers"
+  }
+ ],
+ "combos": [
+  {
+   "slug": "construction-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-saudi-arabia",
+   "country": "Saudi Arabia",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-united-arab-emirates",
+   "country": "United Arab Emirates",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-qatar",
+   "country": "Qatar",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-kuwait",
+   "country": "Kuwait",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-oman",
+   "country": "Oman",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-oman",
+   "country": "Oman",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-oman",
+   "country": "Oman",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-oman",
+   "country": "Oman",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-oman",
+   "country": "Oman",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-oman",
+   "country": "Oman",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-oman",
+   "country": "Oman",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-bahrain",
+   "country": "Bahrain",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-malaysia",
+   "country": "Malaysia",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-turkey",
+   "country": "Turkey",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-south-africa",
+   "country": "South Africa",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-bulgaria",
+   "country": "Bulgaria",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-romania",
+   "country": "Romania",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-romania",
+   "country": "Romania",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-romania",
+   "country": "Romania",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-romania",
+   "country": "Romania",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-romania",
+   "country": "Romania",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-romania",
+   "country": "Romania",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-romania",
+   "country": "Romania",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-serbia",
+   "country": "Serbia",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-croatia",
+   "country": "Croatia",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-poland",
+   "country": "Poland",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-poland",
+   "country": "Poland",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-poland",
+   "country": "Poland",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-poland",
+   "country": "Poland",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-poland",
+   "country": "Poland",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-poland",
+   "country": "Poland",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-poland",
+   "country": "Poland",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-germany",
+   "country": "Germany",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-germany",
+   "country": "Germany",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-germany",
+   "country": "Germany",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-germany",
+   "country": "Germany",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-germany",
+   "country": "Germany",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-germany",
+   "country": "Germany",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-germany",
+   "country": "Germany",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-united-kingdom",
+   "country": "United Kingdom",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-italy",
+   "country": "Italy",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-italy",
+   "country": "Italy",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-italy",
+   "country": "Italy",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-italy",
+   "country": "Italy",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-italy",
+   "country": "Italy",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-italy",
+   "country": "Italy",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-italy",
+   "country": "Italy",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-spain",
+   "country": "Spain",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-spain",
+   "country": "Spain",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-spain",
+   "country": "Spain",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-spain",
+   "country": "Spain",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-spain",
+   "country": "Spain",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-spain",
+   "country": "Spain",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-spain",
+   "country": "Spain",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-greece",
+   "country": "Greece",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-greece",
+   "country": "Greece",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-greece",
+   "country": "Greece",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-greece",
+   "country": "Greece",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-greece",
+   "country": "Greece",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-greece",
+   "country": "Greece",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-greece",
+   "country": "Greece",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-hungary",
+   "country": "Hungary",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-slovakia",
+   "country": "Slovakia",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-czechia",
+   "country": "Czechia",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-netherlands",
+   "country": "Netherlands",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  },
+  {
+   "slug": "construction-workers-for-france",
+   "country": "France",
+   "industry": "Construction",
+   "industrySlug": "construction",
+   "roles": [
+    "Mason",
+    "Steel Fixer",
+    "Shuttering Carpenter",
+    "Scaffolder",
+    "Plasterer",
+    "Tile Fixer",
+    "General Labour",
+    "Site Helper"
+   ],
+   "focus": "Trade testing, site safety awareness and physical readiness for project work."
+  },
+  {
+   "slug": "manufacturing-workers-for-france",
+   "country": "France",
+   "industry": "Manufacturing",
+   "industrySlug": "manufacturing",
+   "roles": [
+    "Machine Operator",
+    "Assembly Worker",
+    "Production Helper",
+    "Packer",
+    "Quality Helper",
+    "Warehouse Worker",
+    "Forklift Operator",
+    "Line Worker"
+   ],
+   "focus": "Production discipline, shift readiness and consistent output standards."
+  },
+  {
+   "slug": "hospitality-workers-for-france",
+   "country": "France",
+   "industry": "Hospitality",
+   "industrySlug": "hospitality",
+   "roles": [
+    "Waiter",
+    "Housekeeping Staff",
+    "Kitchen Helper",
+    "Cook Helper",
+    "Cleaner",
+    "Room Attendant",
+    "Dishwasher",
+    "Front Desk Helper"
+   ],
+   "focus": "Presentation, service attitude, hygiene standards and communication basics."
+  },
+  {
+   "slug": "engineering-workers-for-france",
+   "country": "France",
+   "industry": "Engineering",
+   "industrySlug": "engineering",
+   "roles": [
+    "Welder",
+    "Fabricator",
+    "Industrial Electrician",
+    "Plumber",
+    "HVAC Technician",
+    "Pipe Fitter",
+    "Maintenance Technician",
+    "Turner"
+   ],
+   "focus": "Certified trade skills, drawing reading and precision work standards."
+  },
+  {
+   "slug": "technical-workforce-workers-for-france",
+   "country": "France",
+   "industry": "Technical Workforce",
+   "industrySlug": "technical-workforce",
+   "roles": [
+    "Mechanic",
+    "Auto Electrician",
+    "Diesel Mechanic",
+    "Equipment Operator",
+    "Generator Technician",
+    "Workshop Helper",
+    "Tyre Technician",
+    "Painter"
+   ],
+   "focus": "Hands-on technical experience, tool knowledge and troubleshooting ability."
+  },
+  {
+   "slug": "industrial-projects-workers-for-france",
+   "country": "France",
+   "industry": "Industrial Projects",
+   "industrySlug": "industrial-projects",
+   "roles": [
+    "Rigger",
+    "Grinder",
+    "Fitter",
+    "Insulator",
+    "Sand Blaster",
+    "Industrial Helper",
+    "Crane Signalman",
+    "Store Keeper"
+   ],
+   "focus": "Industrial safety practice, teamwork on large sites and endurance for project schedules."
+  },
+  {
+   "slug": "general-workforce-workers-for-france",
+   "country": "France",
+   "industry": "Skilled & General Workforce",
+   "industrySlug": "general-workforce",
+   "roles": [
+    "Cleaner",
+    "Loader",
+    "Gardener",
+    "Office Helper",
+    "Delivery Helper",
+    "Security Helper",
+    "Caretaker",
+    "General Helper"
+   ],
+   "focus": "Reliability, adaptability, document readiness and employer requirements."
+  }
+ ]
+}
