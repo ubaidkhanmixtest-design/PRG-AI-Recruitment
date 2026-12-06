@@ -61,14 +61,14 @@ test("View All Countries modal opens and search filters", async ({ page }) => {
     .getByRole("button", { name: /View All Countries \(55\)/ })
     .first()
     .click();
-  await expect(page.getByText(/All Countries \(55\)/)).toBeVisible();
+  await expect(page.locator("#all-countries-title")).toBeVisible();
   const search = page.getByPlaceholder(/Search country/i);
   await search.fill("Saudi");
   await expect(page.getByText("Saudi Arabia").first()).toBeVisible();
   await search.fill("Bulgaria");
   await expect(page.getByText("Bulgaria").first()).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByText(/All Countries \(55\)/)).toBeHidden();
+  await expect(page.locator("#all-countries-title")).toBeHidden();
 });
 
 test("employer portal page loads with register/sign-in", async ({ page }) => {
