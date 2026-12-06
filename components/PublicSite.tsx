@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { COUNTRIES, TRADES } from "@/lib/data";
 import Logo from "@/components/Logo";
 import { InstallAppButton } from "@/components/InstallPrompt";
@@ -115,6 +115,40 @@ const MARKETS = [
   { name: "Other International Markets", region: "Employer-led requirements", text: "Tell PRG your country, trade and terms. Each requirement is reviewed against the actual job order." },
 ] as const;
 
+const COUNTRY_GROUPS = [
+  {
+    region: "Gulf",
+    note: "Complete Gulf employer markets",
+    countries: ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Oman", "Bahrain"],
+  },
+  {
+    region: "Europe",
+    note: "European employer markets",
+    countries: [
+      "Albania", "Andorra", "Austria", "Belarus", "Belgium", "Bosnia and Herzegovina",
+      "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland",
+      "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy",
+      "Kosovo", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta",
+      "Moldova", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway",
+      "Poland", "Portugal", "Romania", "Russia", "San Marino", "Serbia", "Slovakia",
+      "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom",
+      "Vatican City",
+    ],
+  },
+  {
+    region: "Asia & Transcontinental",
+    note: "Malaysia and Turkey (transcontinental)",
+    countries: ["Malaysia", "Turkey"],
+  },
+  {
+    region: "Africa",
+    note: "South African employer market",
+    countries: ["South Africa"],
+  },
+] as const;
+
+const ALL_COUNTRIES_COUNT = COUNTRY_GROUPS.reduce((total, group) => total + group.countries.length, 0);
+
 const PROCESS = [
   ["Employer Submits Demand", "The employer submits the manpower demand with positions, quantity, salary and terms."],
   ["PRG Reviews Requirements", "PRG reviews the job requirements, destination country and selection criteria."],
@@ -189,12 +223,27 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
   const [activeStage, setActiveStage] = useState(0);
   const [resourceFilter, setResourceFilter] = useState("All");
   const [readiness, setReadiness] = useState<string[]>([]);
+  const [countriesOpen, setCountriesOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
   const toggleReadiness = (item: string) =>
     setReadiness((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
   const openLogin = () => { setMobileOpen(false); setOpenMenu(null); setLoginOpen(true); };
   const closeMenus = () => { setMobileOpen(false); setOpenMenu(null); };
+  const openCountries = () => { closeMenus(); setCountrySearch(""); setCountriesOpen(true); };
+  useEffect(() => {
+    if (!countriesOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setCountriesOpen(false); };
+    document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = previousOverflow; };
+  }, [countriesOpen]);
+  const filteredCountryGroups = COUNTRY_GROUPS.map((group) => ({
+    ...group,
+    countries: group.countries.filter((country) => country.toLowerCase().includes(countrySearch.trim().toLowerCase())),
+  })).filter((group) => group.countries.length > 0);
 
-  const menus: { key: Exclude<MenuKey, null>; label: string; heading: string; intro: string; links: { label: string; href: string; text: string; serviceIndex?: number }[] }[] = [
+  const menus: { key: Exclude<MenuKey, null>; label: string; heading: string; intro: string; links: { label: string; href: string; text: string; serviceIndex?: number; action?: "countries" }[] }[] = [
     {
       key: "services", label: "Our Services", heading: "Employer recruitment services",
       intro: "One coordinated route from manpower demand to deployment.",
@@ -207,8 +256,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
     },
     {
       key: "countries", label: "Countries", heading: "Employer markets",
-      intro: "International demand coordination from Pakistan.",
-      links: MARKETS.map((market) => ({ label: market.name, href: "#countries", text: market.region })),
+      intro: "Complete Gulf, Europe, Malaysia, Turkey, South Africa and other international markets — subject to employer demand and the official process.",
+      links: [
+        { label: "View All Countries", href: "#countries", text: `See all ${ALL_COUNTRIES_COUNT} countries grouped by region.`, action: "countries" as const },
+        ...MARKETS.map((market) => ({ label: market.name, href: "#countries", text: market.region })),
+      ],
     },
     {
       key: "resources", label: "Resources", heading: "Guides for employers and candidates",
@@ -280,7 +332,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   <div className="grid grid-cols-2 gap-3">
                     {menu.links.map((link) => (
                       <a key={`${menu.key}-${link.label}`} href={link.href}
-                        onClick={() => { if (typeof link.serviceIndex === "number") setActiveService(link.serviceIndex); closeMenus(); }}
+                        onClick={(e) => { if (link.action === "countries") { e.preventDefault(); openCountries(); return; } if (typeof link.serviceIndex === "number") setActiveService(link.serviceIndex); closeMenus(); }}
                         className="group rounded-2xl border border-slate-200 p-4 transition hover:border-gold/60 hover:bg-[#FBF8F1]">
                         <span className="font-black text-brand-950 group-hover:text-golddark">{link.label} →</span>
                         <span className="mt-1 block text-sm leading-6 text-slate-600">{link.text}</span>
@@ -303,7 +355,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                     <div className="grid gap-1 px-2 pb-3">
                       {menu.links.map((link) => (
                         <a key={`${menu.key}-${link.label}`} href={link.href}
-                          onClick={() => { if (typeof link.serviceIndex === "number") setActiveService(link.serviceIndex); closeMenus(); }}
+                          onClick={(e) => { if (link.action === "countries") { e.preventDefault(); openCountries(); return; } if (typeof link.serviceIndex === "number") setActiveService(link.serviceIndex); closeMenus(); }}
                           className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white">{link.label}</a>
                       ))}
                     </div>
@@ -415,7 +467,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 <p className="mt-3 text-sm leading-6 text-slate-500">Company registration, licence and contact details will be published here once verified information is supplied. No unverified figures are displayed.</p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                {[["Recruitment Expertise","Demand review, sourcing, screening and employer-led selection."],["Industries Served","Construction, manufacturing, hospitality, engineering, technical and industrial workforce."],["International Markets","Saudi Arabia, Bulgaria, Serbia, Turkey and other employer markets."],["Workforce Solutions","Bulk, project-based and international manpower supply in one pipeline."]].map(([t,x])=>(
+                {[["Recruitment Expertise","Demand review, sourcing, screening and employer-led selection."],["Industries Served","Construction, manufacturing, hospitality, engineering, technical and industrial workforce."],["International Markets","Complete Gulf, all of Europe, Malaysia, Turkey, South Africa and other international employer markets."],["Workforce Solutions","Bulk, project-based and international manpower supply in one pipeline."]].map(([t,x])=>(
                   <article key={t} className="rounded-3xl border border-slate-200 bg-mist p-6 shadow-card">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-goldlight to-golddark font-black text-brand-950">✓</span>
                     <h3 className="mt-4 font-black text-brand-950">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{x}</p>
@@ -542,9 +594,12 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
               <p className="eyebrow">Countries & Markets</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Focused on employers across key overseas markets.</h2>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Employers across the Gulf, Europe and beyond.</h2>
             </div>
-            <p className="leading-7 text-slate-600">PRG reviews each manpower requirement against the destination country, trade, salary and terms in the job order. No requirement is treated as a generic request.</p>
+            <div>
+              <p className="leading-7 text-slate-600">PRG can support employer requirements across the complete Gulf, European countries, Malaysia, Turkey and South Africa, subject to employer demand and the official process for each destination. Every requirement is reviewed against the country, trade, salary and terms in the job order.</p>
+              <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
+            </div>
           </div>
           <div className="mt-9 grid overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="relative min-h-[360px] overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
@@ -574,7 +629,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   </button>
                 ))}
               </div>
-              <p className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">Every requirement is reviewed against the actual country, trade, salary and terms in the job order.</p>
+              <p className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">Featured markets are shown above. PRG also supports requirements across the Gulf, Europe, Malaysia, Turkey and South Africa, subject to demand and the official process.</p>
+              <button type="button" onClick={openCountries} className="btn-gold mt-4 w-full px-7">View All Countries →</button>
             </div>
           </div>
           <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-9">
@@ -604,8 +660,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                 <GlobalWallpaper subtle />
                 <div className="relative">
                   <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">International Reach</p>
-                  <h2 className="mt-3 text-3xl font-black tracking-tight">Pakistan to key employer markets.</h2>
-                  <svg viewBox="0 0 520 180" className="mt-6 w-full" role="img" aria-label="Stylised route map from Pakistan to Saudi Arabia, Turkey, Serbia and Bulgaria">
+                  <h2 className="mt-3 text-3xl font-black tracking-tight">Pakistan to Gulf, Europe and beyond.</h2>
+                  <svg viewBox="0 0 520 180" className="mt-6 w-full" role="img" aria-label="Stylised route map from Pakistan to Gulf, European and other international employer markets">
                     <path d="M70 130 C160 60 250 150 330 80 S450 45 490 70" fill="none" stroke="#D6B25E" strokeWidth="3" strokeDasharray="6 8"/>
                     {[[70,130,"Pakistan"],[205,105,"Saudi Arabia"],[330,80,"Turkey"],[420,62,"Serbia"],[490,70,"Bulgaria"]].map(([x,y,label]:any)=>(
                       <g key={label}><circle cx={x} cy={y} r="8" fill="#D6B25E"/><text x={x} y={Number(y)+28} textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{label}</text></g>))}
@@ -614,6 +670,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                     {MARKETS.map((m,i)=>(<button key={m.name} type="button" onClick={()=>setActiveMarket(i)} className={`rounded-full px-4 py-2 text-sm font-extrabold ring-1 ${activeMarket===i?"bg-gold text-brand-950 ring-gold":"bg-white/10 text-white ring-white/20 hover:bg-white/20"}`}>{m.name}</button>))}
                   </div>
                   <p className="mt-4 text-sm leading-6 text-slate-300">Selected market: <strong className="text-goldlight">{MARKETS[activeMarket].name}</strong> — {MARKETS[activeMarket].text}</p>
+                  <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
                 </div>
               </article>
             </div>
@@ -1010,6 +1067,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <h3 className="mt-7 font-black text-white">Countries</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {MARKETS.map((market) => <li key={market.name}><a href="#countries" className="hover:text-goldlight">{market.name}</a></li>)}
+              <li><button type="button" onClick={openCountries} className="font-extrabold text-goldlight hover:text-white">View All Countries →</button></li>
             </ul>
           </nav>
           <nav aria-label="Footer resources">
@@ -1050,6 +1108,51 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <a href="#candidates" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-900 px-3 py-2.5 text-center text-sm font-extrabold text-white shadow-sm hover:bg-gold">Register as Candidate</a>
           </div>
         </nav>
+      )}
+
+
+      {countriesOpen && (
+        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-brand-950/80 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="all-countries-title" onClick={() => setCountriesOpen(false)}>
+          <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-[2rem] bg-white shadow-premium sm:rounded-[2rem]" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 z-10 border-b border-slate-200 bg-brand-950 px-5 py-5 text-white sm:px-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">International Markets</p>
+                  <h2 id="all-countries-title" className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">All Countries ({ALL_COUNTRIES_COUNT})</h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Target markets PRG can support, subject to employer demand, destination rules and the official recruitment process. Deployment is never guaranteed for any country.</p>
+                </div>
+                <button type="button" onClick={() => setCountriesOpen(false)} aria-label="Close countries list" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl font-black text-white ring-1 ring-white/20 hover:bg-white/20">✕</button>
+              </div>
+              <label className="mt-4 block">
+                <span className="sr-only">Search countries</span>
+                <input value={countrySearch} onChange={(e) => setCountrySearch(e.target.value)} type="search" placeholder="Search country…" autoFocus
+                  className="w-full rounded-2xl border border-white/20 bg-white px-4 py-3 font-semibold text-brand-950 outline-none placeholder:text-slate-400 focus:border-gold focus:ring-2 focus:ring-gold/40" />
+              </label>
+            </div>
+            <div className="grid gap-7 px-5 py-6 sm:px-8 sm:py-8">
+              {filteredCountryGroups.length === 0 ? (
+                <p className="rounded-2xl bg-mist p-5 text-center font-bold text-brand-950">No country matches “{countrySearch}”. Try another name, or submit your requirement and PRG will review it.</p>
+              ) : filteredCountryGroups.map((group) => (
+                <section key={group.region} aria-label={`${group.region} countries`}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-xl font-black text-brand-950">{group.region}</h3>
+                    <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-golddark">{group.countries.length} {group.countries.length === 1 ? "country" : "countries"}</span>
+                  </div>
+                  <p className="mt-1 text-sm font-semibold text-slate-500">{group.note}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {group.countries.map((country) => (
+                      <li key={country} className="rounded-full bg-mist px-3.5 py-2 text-sm font-bold text-brand-950 ring-1 ring-slate-200">{country}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+              <div className="rounded-3xl bg-brand-950 p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5">
+                <p className="font-bold leading-6">Your country is not listed, or you have a specific demand?</p>
+                <a href="#demand" onClick={() => setCountriesOpen(false)} className="btn-gold mt-4 shrink-0 px-6 sm:mt-0">Submit Manpower Demand →</a>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {loginOpen && <StaffLogin sb={sb} close={() => setLoginOpen(false)} />}
