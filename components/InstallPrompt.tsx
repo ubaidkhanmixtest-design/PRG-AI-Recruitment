@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -11,6 +11,7 @@ type Platform = "ios" | "android" | "desktop";
 
 const DISMISS_KEY = "prg-install-dismissed-at";
 const DISMISS_DAYS = 7;
+const OPEN_INSTALL_EVENT = "prg-open-install";
 
 function isDismissedRecently() {
   try {
@@ -24,11 +25,64 @@ function isDismissedRecently() {
   }
 }
 
+function detectPlatform(): Platform {
+  const ua = window.navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  if (/android/i.test(ua)) return "android";
+  return "desktop";
+}
+
+function isStandalone() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+/**
+ * Permanent "Install App" button for the header/footer. It opens the install
+ * help modal managed by <InstallPrompt /> (mounted once in the root layout),
+ * which also triggers the native install prompt when the browser offers one.
+ */
+export function InstallAppButton({
+  className = "",
+  label = "Install App",
+}: {
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event(OPEN_INSTALL_EVENT))}
+      className={className}
+      aria-haspopup="dialog"
+    >
+      <span aria-hidden="true">⬇</span> {label}
+    </button>
+  );
+}
+
+const ANDROID_STEPS = [
+  "Ye link Chrome browser mein kholo. WhatsApp ya Facebook ke andar wale browser se install nahi hota.",
+  "Upar right side par menu ⋮ dabao.",
+  "“Install app” ya “Add to Home screen” dabao.",
+  "“Install” ya “Add” dabao — PRG app home screen par aa jayegi.",
+];
+
+const IOS_STEPS = [
+  "Ye link Safari browser mein kholo.",
+  "Neeche Share button dabao.",
+  "“Add to Home Screen” dabao.",
+  "“Add” dabao — PRG app home screen par aa jayegi.",
+];
+
 export default function InstallPrompt() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [platform, setPlatform] = useState<Platform>("desktop");
-  const [showInstructions, setShowInstructions] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
     // Register the service worker only in production.
@@ -36,127 +90,211 @@ export default function InstallPrompt() {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    if (standalone || isDismissedRecently()) return;
+    setPlatform(detectPlatform());
+    const standalone = isStandalone();
+    setInstalled(standalone);
 
-    const ua = window.navigator.userAgent;
-    if (/iphone|ipad|ipod/i.test(ua)) setPlatform("ios");
-    else if (/android/i.test(ua)) setPlatform("android");
-    else setPlatform("desktop");
-
-    // Show the banner reliably. Chrome may delay or never fire
-    // beforeinstallprompt, so do not wait for it.
-    const timer = window.setTimeout(() => setVisible(true), 600);
-
+    // Always listen for the native prompt so the header/footer button can
+    // use it too, even if the banner was dismissed earlier.
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
-      setVisible(true);
+      if (!isStandalone() && !isDismissedRecently()) setVisible(true);
     };
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
 
-    const onInstalled = () => setVisible(false);
+    const onInstalled = () => {
+      setInstalled(true);
+      setVisible(false);
+      setModalOpen(false);
+      setDeferred(null);
+    };
     window.addEventListener("appinstalled", onInstalled);
 
+    const onOpenInstall = () => setModalOpen(true);
+    window.addEventListener(OPEN_INSTALL_EVENT, onOpenInstall);
+
+    // Show the banner reliably. Chrome may delay or never fire
+    // beforeinstallprompt, so do not wait for it.
+    let timer: number | undefined;
+    if (!standalone && !isDismissedRecently()) {
+      timer = window.setTimeout(() => setVisible(true), 600);
+    }
+
     return () => {
-      window.clearTimeout(timer);
+      if (timer) window.clearTimeout(timer);
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener(OPEN_INSTALL_EVENT, onOpenInstall);
     };
   }, []);
 
-  if (!visible) return null;
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [modalOpen]);
 
-  const dismiss = () => {
+  const dismiss = useCallback(() => {
     setVisible(false);
     try {
       window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
     } catch {
       /* ignore */
     }
-  };
+  }, []);
 
-  const install = async () => {
-    if (!deferred) {
-      setShowInstructions((current) => !current);
-      return;
-    }
+  const nativeInstall = useCallback(async () => {
+    if (!deferred) return false;
     await deferred.prompt();
     const choice = await deferred.userChoice.catch(() => null);
     setDeferred(null);
-    if (choice?.outcome === "accepted") setVisible(false);
-    else setShowInstructions(true);
+    if (choice?.outcome === "accepted") {
+      setVisible(false);
+      setModalOpen(false);
+      return true;
+    }
+    return false;
+  }, [deferred]);
+
+  const bannerInstall = async () => {
+    // Native prompt when available; otherwise open the simple steps modal.
+    if (deferred && (await nativeInstall())) return;
+    setModalOpen(true);
   };
 
-  const instructions =
-    platform === "ios"
-      ? [
-          "Tap the Share button in Safari.",
-          "Scroll down and tap “Add to Home Screen”.",
-          "Tap “Add” — PRG will appear on your home screen.",
-        ]
-      : platform === "android"
-        ? [
-            "Tap Chrome’s menu ⋮ at the top right.",
-            "Tap “Install app” or “Add to Home screen”.",
-            "Tap “Install” — PRG will appear on your home screen.",
-          ]
-        : [
-            "Open your browser menu.",
-            "Choose “Install app” or “Add to Home screen” if available.",
-            "Confirm Install to add PRG to your device.",
-          ];
+  const stepsSection = (title: string, steps: string[], highlight: boolean) => (
+    <div
+      className={`rounded-2xl border p-4 ${
+        highlight ? "border-[#B08D57]/70 bg-[#B08D57]/10" : "border-white/10 bg-white/[0.04]"
+      }`}
+    >
+      <h3 className="text-sm font-extrabold text-white">
+        {title}
+        {highlight && <span className="ml-2 rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] font-extrabold text-[#07182E]">Aap ke phone ke liye</span>}
+      </h3>
+      <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-6 text-slate-200">
+        {steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+    </div>
+  );
 
   return (
-    <div
-      role="region"
-      aria-label="Install PRG app"
-      className="fixed inset-x-3 bottom-[calc(4.9rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-2xl border border-[#B08D57]/50 bg-[#07182E] p-4 text-white shadow-2xl sm:inset-x-auto sm:right-5 sm:mx-0 lg:bottom-5"
-    >
-      <div className="flex items-start gap-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-extrabold">Install PRG App</p>
-          <p className="mt-0.5 text-xs leading-5 text-slate-300">
-            Add Prime Recruitment Group to your home screen for quick access.
-          </p>
-          {showInstructions && (
-            <ol className="mt-3 list-decimal space-y-1 pl-5 text-xs leading-5 text-slate-200">
-              {instructions.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          )}
-          <div className="mt-3 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={install}
-              aria-expanded={!deferred ? showInstructions : undefined}
-              className="rounded-full bg-[#B08D57] px-4 py-2 text-xs font-extrabold text-[#07182E] transition hover:bg-[#D6B25E]"
-            >
-              {deferred ? "Install App" : showInstructions ? "Hide Steps" : "Install App"}
-            </button>
+    <>
+      {visible && !installed && (
+        <div
+          role="region"
+          aria-label="Install PRG app"
+          className="fixed inset-x-3 bottom-[calc(4.9rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-2xl border border-[#B08D57]/50 bg-[#07182E] p-4 text-white shadow-2xl sm:inset-x-auto sm:right-5 sm:mx-0 lg:bottom-5"
+        >
+          <div className="flex items-start gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-extrabold">Install PRG App</p>
+              <p className="mt-0.5 text-xs leading-5 text-slate-300">
+                Add Prime Recruitment Group to your home screen for quick access.
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={bannerInstall}
+                  className="rounded-full bg-[#B08D57] px-4 py-2 text-xs font-extrabold text-[#07182E] transition hover:bg-[#D6B25E]"
+                >
+                  Install App
+                </button>
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  className="rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10"
+                >
+                  Not now
+                </button>
+              </div>
+            </div>
             <button
               type="button"
               onClick={dismiss}
-              className="rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10"
+              aria-label="Dismiss install prompt"
+              className="shrink-0 rounded-full px-2 py-1 text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
-              Not now
+              ✕
             </button>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Dismiss install prompt"
-          className="shrink-0 rounded-full px-2 py-1 text-slate-300 transition hover:bg-white/10 hover:text-white"
+      )}
+
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-[#07182E]/80 p-3 backdrop-blur-sm sm:items-center"
+          onClick={() => setModalOpen(false)}
         >
-          ✕
-        </button>
-      </div>
-    </div>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prg-install-title"
+            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#B08D57]/50 bg-[#07182E] p-5 text-white shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons/icon-192.png" alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-2xl" />
+              <div className="min-w-0 flex-1">
+                <h2 id="prg-install-title" className="text-lg font-black">PRG App Install Karo</h2>
+                <p className="mt-1 text-sm leading-6 text-slate-300">
+                  Bilkul free hai. Install karne ke baad PRG home screen se app ki tarah khulegi.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Band karo"
+                className="shrink-0 rounded-full px-2 py-1 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+
+            {installed ? (
+              <p className="mt-4 rounded-2xl border border-[#B08D57]/60 bg-[#B08D57]/10 p-4 text-sm font-bold text-slate-100">
+                PRG app pehle se install hai. Home screen par PRG icon se kholo.
+              </p>
+            ) : (
+              <>
+                {deferred && (
+                  <button
+                    type="button"
+                    onClick={nativeInstall}
+                    className="mt-4 w-full rounded-full bg-[#B08D57] px-5 py-3 text-sm font-extrabold text-[#07182E] transition hover:bg-[#D6B25E]"
+                  >
+                    ⬇ Abhi Install Karo
+                  </button>
+                )}
+                <div className="mt-4 grid gap-3">
+                  {stepsSection("Android (Chrome)", ANDROID_STEPS, platform === "android")}
+                  {stepsSection("iPhone (Safari)", IOS_STEPS, platform === "ios")}
+                </div>
+                <p className="mt-4 text-xs leading-5 text-slate-400">
+                  Agar “Install app” nazar na aaye to pehle link ko Chrome mein kholo, phir menu ⋮ mein dekho.
+                </p>
+              </>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              className="mt-5 w-full rounded-full border border-white/25 px-5 py-3 text-sm font-extrabold text-slate-100 transition hover:bg-white/10"
+            >
+              Band Karo
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

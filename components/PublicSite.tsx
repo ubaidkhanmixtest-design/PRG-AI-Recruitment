@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { COUNTRIES, TRADES } from "@/lib/data";
 import Logo from "@/components/Logo";
+import { InstallAppButton } from "@/components/InstallPrompt";
 
 const SERVICES = [
   {
@@ -200,6 +201,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] font-bold sm:px-6 sm:text-xs lg:px-8">
             <span className="truncate">Overseas Manpower Recruitment from Pakistan</span>
             <span className="flex shrink-0 items-center gap-3">
+              <InstallAppButton className="rounded-full bg-gold px-3 py-1 font-extrabold text-brand-950 transition hover:bg-goldlight" />
               <a href="#candidates" className="hidden hover:text-goldlight sm:inline">For Candidates</a>
               {demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="hover:text-goldlight">Staff Demo</button>
@@ -280,6 +282,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
                   <a href="#demand" onClick={closeMenus} className="btn-gold w-full">Hire Workforce</a>
                   <a href="#candidates" onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">Register Candidate</a>
                 </div>
+                <InstallAppButton className="mt-1 w-full rounded-xl bg-gold px-4 py-3 font-extrabold text-brand-950 transition hover:bg-goldlight" />
                 {demoMode && onOpenDemo
                   ? <button onClick={onOpenDemo} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Open Staff Demo</button>
                   : <button onClick={openLogin} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Staff Login</button>}
@@ -863,6 +866,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo }: { sb: a
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#demand" className="btn-gold">Hire Workforce</a>
               <a href="#candidates" className="inline-flex min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Candidate Registration</a>
+              <InstallAppButton className="inline-flex min-h-[44px] items-center rounded-xl bg-gold px-4 py-2.5 text-sm font-extrabold text-brand-950 transition hover:bg-goldlight" />
             </div>
           </div>
           <nav aria-label="Footer services">
