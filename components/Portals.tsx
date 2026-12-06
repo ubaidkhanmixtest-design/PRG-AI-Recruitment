@@ -13,6 +13,7 @@ import LanguageSelector from "@/components/LanguageSelector";
 import AutoTranslate from "@/components/AutoTranslate";
 import { LANGUAGES, languageByCode } from "@/lib/i18n";
 import { BASE_PATH } from "@/lib/basePath";
+import { extractCv, type ExtractedCv } from "@/lib/cvExtract";
 
 export type PortalKind = "employer" | "candidate";
 
@@ -64,7 +65,7 @@ interface PortalMessage {
 }
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
-const ALLOWED_FILE_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "webp", "doc", "docx"];
+const ALLOWED_FILE_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "webp", "doc", "docx", "txt"];
 
 const inputCls =
   "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
@@ -112,6 +113,8 @@ export default function Portal({ kind }: { kind: PortalKind }) {
     education: "", skills: "", languages: "", country: "", passport: "Valid passport",
   });
   const [apply, setApply] = useState({ job_title: "", industry: "Construction", country: "", message: "" });
+  const [cvExtract, setCvExtract] = useState<ExtractedCv | null>(null);
+  const [cvExtractError, setCvExtractError] = useState("");
 
   const title = kind === "employer" ? "Employer Portal" : "Candidate Portal";
   const [lang, setLang] = useState("en");
@@ -290,7 +293,7 @@ export default function Portal({ kind }: { kind: PortalKind }) {
       : "";
     if (!ALLOWED_FILE_EXTENSIONS.includes(extension)) {
       throw new Error(
-        "File type not allowed. Please upload a PDF, JPG, PNG, WebP, DOC or DOCX file."
+        "File type not allowed. Please upload a PDF, JPG, PNG, WebP, DOC, DOCX or TXT file."
       );
     }
     const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, "_")}`;
@@ -382,16 +385,43 @@ export default function Portal({ kind }: { kind: PortalKind }) {
 
   async function uploadCv(file: File) {
     if (!sb || !user) return;
-    setBusy(true); setError("");
+    setBusy(true); setError(""); setCvExtract(null); setCvExtractError("");
     try {
       const path = await uploadFile("candidate-cvs", file);
       const { error: err } = await sb.from("candidate_profiles")
         .upsert({ owner_id: user.id, email: user.email, cv_path: path });
       if (err) throw err;
       setNotice("CV uploaded securely.");
+      // Best-effort free client-side extraction (PDF/DOCX/TXT). Failure
+      // never blocks the upload; candidate fills the form manually.
+      try {
+        setCvExtract(await extractCv(file));
+      } catch (extractErr) {
+        setCvExtractError(
+          extractErr instanceof Error
+            ? extractErr.message
+            : "Could not read this CV automatically. Please fill your profile manually.",
+        );
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "CV upload failed.");
     } finally { setBusy(false); }
+  }
+
+  function applyCvExtract() {
+    if (!cvExtract) return;
+    setCand((prev) => ({
+      ...prev,
+      full_name: cvExtract.full_name || prev.full_name,
+      phone: cvExtract.phone || prev.phone,
+      city: cvExtract.city || prev.city,
+      trade: cvExtract.trade || prev.trade,
+      experience: cvExtract.experience || prev.experience,
+      education: cvExtract.education || prev.education,
+      skills: cvExtract.skills || prev.skills,
+      languages: cvExtract.languages || prev.languages,
+    }));
+    setNotice("CV details filled in the form. Please check, edit if needed, then press Save Profile.");
   }
 
   async function submitApplication(e: React.FormEvent) {
@@ -644,11 +674,41 @@ export default function Portal({ kind }: { kind: PortalKind }) {
                   <button className={btnGold} disabled={busy}>Save Profile</button>
                   <label className={`${btnGhost} cursor-pointer`}>
                     Upload CV
-                    <input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                    <input type="file" className="hidden" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,.doc"
                       onChange={(e) => e.target.files?.[0] && uploadCv(e.target.files[0])} />
                   </label>
                 </div>
               </form>
+
+              {(cvExtract || cvExtractError) && (
+                <div className="rounded-3xl border border-gold/50 bg-[#FBF8F1] p-6 shadow-sm">
+                  <h3 className="text-lg font-black text-brand-950">Details found in your CV</h3>
+                  {cvExtractError && <p className="mt-2 text-sm text-slate-600">{cvExtractError}</p>}
+                  {cvExtract && (
+                    <>
+                      <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                        {([
+                          ["Full Name", cvExtract.full_name], ["Email", cvExtract.email],
+                          ["Phone", cvExtract.phone], ["City", cvExtract.city],
+                          ["Trade", cvExtract.trade], ["Experience (Years)", cvExtract.experience],
+                          ["Education", cvExtract.education], ["Skills", cvExtract.skills],
+                          ["Languages", cvExtract.languages],
+                        ] as const).filter(([, v]) => v).map(([label, v]) => (
+                          <div key={label}><dt className="font-bold text-slate-500">{label}</dt><dd className="text-slate-800">{v}</dd></div>
+                        ))}
+                      </dl>
+                      {cvExtract.textPreview && (
+                        <p className="mt-3 max-h-28 overflow-y-auto whitespace-pre-wrap rounded-xl bg-white p-3 text-xs leading-5 text-slate-500">{cvExtract.textPreview}</p>
+                      )}
+                      <div className="mt-4 flex flex-wrap gap-3">
+                        <button type="button" className={btnGold} onClick={applyCvExtract}>Fill My Profile From CV</button>
+                        <button type="button" className={btnGhost} onClick={() => setCvExtract(null)}>Dismiss</button>
+                      </div>
+                      <p className="mt-2 text-xs text-slate-500">Nothing is saved until you check the form and press Save Profile.</p>
+                    </>
+                  )}
+                </div>
+              )}
 
               <form onSubmit={submitApplication} className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
                 <h3 className="text-lg font-black text-brand-950 sm:col-span-2">Apply / Express Interest</h3>

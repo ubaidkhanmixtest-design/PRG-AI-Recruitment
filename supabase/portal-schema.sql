@@ -52,6 +52,11 @@ returns boolean language sql stable security definer set search_path = public as
   select coalesce(public.current_profile_role() in ('admin','staff'), false)
 $$;
 
+create or replace function public.is_prg_admin()
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce(public.current_profile_role() = 'admin', false)
+$$;
+
 drop policy if exists "own profile read" on public.profiles;
 create policy "own profile read" on public.profiles
   for select to authenticated
@@ -62,22 +67,25 @@ create policy "own profile create employer candidate" on public.profiles
   for insert to authenticated
   with check (
     (user_id = auth.uid() and role in ('employer','candidate'))
-    or public.is_prg_staff()
+    or public.is_prg_admin()
   );
 
 drop policy if exists "own profile update" on public.profiles;
 create policy "own profile update" on public.profiles
   for update to authenticated
-  using (user_id = auth.uid() or public.is_prg_staff())
+  using (user_id = auth.uid() or public.is_prg_admin())
   with check (
-    -- users cannot promote themselves; staff can manage any profile
-    public.is_prg_staff()
+    -- Only an admin may change any role (including their own row's role
+    -- via another admin); everyone else may edit only their own profile
+    -- without changing role. Staff cannot promote themselves to admin.
+    public.is_prg_admin()
     or (user_id = auth.uid() and role = public.current_profile_role())
   );
 
 drop policy if exists "staff delete profiles" on public.profiles;
-create policy "staff delete profiles" on public.profiles
-  for delete to authenticated using (public.is_prg_staff());
+drop policy if exists "admin delete profiles" on public.profiles;
+create policy "admin delete profiles" on public.profiles
+  for delete to authenticated using (public.is_prg_admin());
 
 -- ----------------------------------------------------------------------------
 -- 2. Seed the existing staff account as admin.
@@ -409,3 +417,70 @@ create policy "staff manage candidate inquiries" on public.candidate_inquiries
 -- Database > Policies: every staff table should show only "staff only access"
 -- (plus the two anon-insert inquiry policies). Delete any leftover
 -- "authenticated ... using (true)" policy you find.
+
+
+-- ----------------------------------------------------------------------------
+-- 7. Staff notifications: a row is created by trigger for every new portal
+--    demand / candidate application, and shown in the staff dashboard
+--    (Notifications). email_status stays 'pending_setup' until a real
+--    email provider is connected -- see docs/email-notifications.md.
+--    No email is sent by this schema; Supabase Auth email only covers
+--    auth messages (confirmation/reset), not custom notifications.
+-- ----------------------------------------------------------------------------
+create table if not exists public.staff_notifications (
+  id uuid primary key default gen_random_uuid(),
+  type text not null check (type in ('portal_demand','candidate_application')),
+  title text not null,
+  body text not null default '',
+  related_id uuid,
+  owner_id uuid,
+  is_read boolean not null default false,
+  email_status text not null default 'pending_setup'
+    check (email_status in ('pending_setup','queued','sent','failed')),
+  created_at timestamptz not null default now()
+);
+alter table public.staff_notifications enable row level security;
+
+drop policy if exists "staff read notifications" on public.staff_notifications;
+create policy "staff read notifications" on public.staff_notifications
+  for select to authenticated using (public.is_prg_staff());
+drop policy if exists "staff update notifications" on public.staff_notifications;
+create policy "staff update notifications" on public.staff_notifications
+  for update to authenticated
+  using (public.is_prg_staff()) with check (public.is_prg_staff());
+drop policy if exists "admin delete notifications" on public.staff_notifications;
+create policy "admin delete notifications" on public.staff_notifications
+  for delete to authenticated using (public.is_prg_admin());
+-- No INSERT policy for app users: rows come only from the triggers below
+-- (security definer), so portal users cannot forge staff notifications.
+
+create or replace function public.notify_staff_new_portal_demand()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.staff_notifications (type, title, body, related_id, owner_id)
+  values ('portal_demand',
+          'New employer demand ' || new.reference,
+          coalesce(new.company_name,'Employer') || ' submitted a manpower demand.',
+          new.id, new.owner_id);
+  return new;
+end $$;
+drop trigger if exists trg_notify_staff_portal_demand on public.portal_demands;
+create trigger trg_notify_staff_portal_demand
+  after insert on public.portal_demands
+  for each row execute function public.notify_staff_new_portal_demand();
+
+create or replace function public.notify_staff_new_candidate_application()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.staff_notifications (type, title, body, related_id, owner_id)
+  values ('candidate_application',
+          'New candidate application: ' || coalesce(new.job_title,''),
+          'A candidate applied' ||
+            case when new.industry is not null then ' for ' || new.industry else '' end || '.',
+          new.id, new.owner_id);
+  return new;
+end $$;
+drop trigger if exists trg_notify_staff_candidate_application on public.candidate_applications;
+create trigger trg_notify_staff_candidate_application
+  after insert on public.candidate_applications
+  for each row execute function public.notify_staff_new_candidate_application();

@@ -28,10 +28,16 @@ import {
 import PublicSite from "@/components/PublicSite";
 import InquiryInbox from "@/components/Inboxes";
 import PortalInbox from "@/components/PortalInbox";
+import {
+  StaffNotification,
+  loadNotifications,
+  markAllNotificationsRead,
+  markNotificationRead,
+} from "@/lib/notifications";
 import Logo from "@/components/Logo";
 
 const NAV = [
-  ["dashboard","🏠 Dashboard"],["demandInbox","📥 Demand Inbox"],["candidateInbox","🧑‍🏭 Candidate Inbox"],["portalInbox","🗂️ Portal Inbox"],
+  ["dashboard","🏠 Dashboard"],["demandInbox","📥 Demand Inbox"],["candidateInbox","🧑‍🏭 Candidate Inbox"],["portalInbox","🗂️ Portal Inbox"],["notifications","🔔 Notifications"],
   ["employers","🏢 Employers"],["demands","📋 Demands / Job Orders"],
   ["vacancies","💼 Vacancies"],["candidates","👷 Candidates"],["pipeline","🔀 Pipeline & Applications"],
   ["interviews","🎤 Interviews"],["documents","🗂️ Documents"],["medical","🩺 Medical & Visa"],
@@ -73,6 +79,9 @@ export default function App() {
   const [session, setSession] = useState<any>(null);
   const [authReady, setAuthReady] = useState(!supabaseConfigured);
   const [isStaff, setIsStaff] = useState<boolean | null>(null);
+  const [staffRole, setStaffRole] = useState<"admin" | "staff" | null>(null);
+  const [notifications, setNotifications] = useState<StaffNotification[]>([]);
+  const [notificationError, setNotificationError] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [syncError, setSyncError] = useState("");
   const [employerInquiries, setEmployerInquiries] = useState<EmployerInquiry[]>([]);
@@ -139,7 +148,11 @@ export default function App() {
     if (!sb || !session) { setIsStaff(null); return; }
     let cancelled = false;
     sb.from("profiles").select("role").eq("user_id", session.user.id).maybeSingle()
-      .then(({ data }) => { if (!cancelled) setIsStaff(data?.role === "admin" || data?.role === "staff"); });
+      .then(({ data }) => {
+        if (cancelled) return;
+        setIsStaff(data?.role === "admin" || data?.role === "staff");
+        setStaffRole(data?.role === "admin" || data?.role === "staff" ? data.role : null);
+      });
     return () => { cancelled = true; };
   }, [session?.user?.id]);
 
@@ -157,8 +170,8 @@ export default function App() {
     let cancelled = false;
     setInboxLoading(true);
     setPortalLoading(true);
-    Promise.all([loadFromSupabase(sb), loadInquiries(sb), loadPortalInbox(sb)]).then(
-      ([{ db: loadedDb, docIds: ids, errors }, inquiries, portal]) => {
+    Promise.all([loadFromSupabase(sb), loadInquiries(sb), loadPortalInbox(sb), loadNotifications(sb)]).then(
+      ([{ db: loadedDb, docIds: ids, errors }, inquiries, portal, notif]) => {
         if (cancelled) return;
         docIds.current = ids;
         lastSynced.current = loadedDb;
@@ -169,6 +182,8 @@ export default function App() {
         setInboxLoading(false);
         setPortalData(portal);
         setPortalError(portal.errors.join("; "));
+        setNotifications(notif.notifications);
+        setNotificationError(notif.error);
         setPortalLoading(false);
         setSyncError(errors.length ? "Some tables could not load: " + errors.join("; ") : "");
         setLoaded(true);
@@ -234,10 +249,14 @@ export default function App() {
   const newPortalCount =
     portalData.demands.filter(item => item.status === "Submitted").length +
     portalData.applications.filter(item => item.status === "Submitted").length;
+  const unreadNotifications = notifications.filter(n => !n.is_read).length;
   const inboxBadge = (viewKey: View) =>
     viewKey === "demandInbox" ? newDemandCount :
     viewKey === "candidateInbox" ? newCandidateCount :
-    viewKey === "portalInbox" ? newPortalCount : 0;
+    viewKey === "portalInbox" ? newPortalCount :
+    viewKey === "notifications" ? unreadNotifications : 0;
+  const isAdmin = !supabaseConfigured || staffRole === "admin";
+  const visibleNav = NAV.filter(([k]) => k !== "settings" || isAdmin);
 
   const handleInquiryStatus = async (kind: InquiryKind, id: string, status: InquiryStatus) => {
     if (!sb || !session) throw new Error("Staff login is required to update inquiries.");
@@ -363,7 +382,7 @@ export default function App() {
           <div className="mt-4 rounded-2xl bg-white/[0.07] p-3 text-xs leading-5 text-slate-300 ring-1 ring-white/10">Demand → screening → interview → medical → visa → deployment</div>
         </div>
         <nav className="p-3 space-y-1">
-          {NAV.map(([k, label]) => (
+          {visibleNav.map(([k, label]) => (
             <button key={k} onClick={() => { setView(k); setMenu(false); }}
               className={`flex min-h-[44px] w-full items-center rounded-xl px-3 py-2.5 text-left text-sm font-bold ${view === k ? "bg-white text-brand-950 shadow-md ring-1 ring-gold/60" : "text-slate-200 hover:bg-white/10 hover:text-white"}`}>
               <span className="min-w-0 flex-1">{label}</span>
@@ -377,7 +396,7 @@ export default function App() {
         </nav>
         <div className="m-3 rounded-2xl bg-white/[0.07] p-4 text-xs leading-5 text-slate-300 ring-1 ring-white/10">
           {supabaseConfigured
-            ? <>Connected to Supabase{session?.user?.email ? <> as <b>{session.user.email}</b></> : null}. Data saves to the live database.</>
+            ? <>Connected to Supabase{session?.user?.email ? <> as <b>{session.user.email}</b></> : null}{staffRole ? <> ({staffRole})</> : null}. Data saves to the live database.</>
             : "Local demo data (browser storage). Connect Supabase for live multi-user data — see README."}
         </div>
       </aside>
@@ -483,7 +502,34 @@ export default function App() {
             cols={["date","partyType","party","channel","summary"]} />}
           {view === "reports" && <Reports db={db} nameOf={nameOf} />}
           {view === "ai" && <AI db={db} nameOf={nameOf} />}
-          {view === "settings" && <Settings supabaseMode={supabaseConfigured} />}
+          {view === "notifications" && (
+            <Notifications
+              items={notifications}
+              error={notificationError}
+              demoMode={!supabaseConfigured}
+              onRefresh={async () => {
+                if (!sb) return;
+                const r = await loadNotifications(sb);
+                setNotifications(r.notifications); setNotificationError(r.error);
+              }}
+              onMarkRead={async (id: string) => {
+                if (!sb) return;
+                const err = await markNotificationRead(sb, id);
+                if (err) { setNotificationError(err); return; }
+                setNotifications(prev => prev.map(n => n.id === id ? { ...n, is_read: true } : n));
+              }}
+              onMarkAll={async () => {
+                if (!sb) return;
+                const err = await markAllNotificationsRead(sb);
+                if (err) { setNotificationError(err); return; }
+                setNotifications(prev => prev.map(n => ({ ...n, is_read: true })));
+              }}
+              go={setView}
+            />
+          )}
+          {view === "settings" && (isAdmin
+            ? <Settings supabaseMode={supabaseConfigured} sb={sb} currentUserId={session?.user?.id} />
+            : <section className="panel"><h2 className="mb-2 font-bold text-brand-900">Admin Only</h2><p className="text-sm text-slate-500">Settings and role management are restricted to the PRG admin account. Staff accounts cannot change roles or settings.</p></section>)}
         </div>
       </main>
     </div>
@@ -920,31 +966,132 @@ function AI({ db, nameOf }: any) {
   </>);
 }
 
-function Settings({ supabaseMode }: any) {
+function Notifications({ items, error, demoMode, onRefresh, onMarkRead, onMarkAll, go }: any) {
+  return (
+    <section className="panel">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-bold text-brand-900">🔔 Staff Notifications</h2>
+        <div className="flex gap-2">
+          <button className="btn-outline" onClick={onRefresh} disabled={demoMode}>Refresh</button>
+          <button className="btn-navy" onClick={onMarkAll} disabled={demoMode || !items.some((n: any) => !n.is_read)}>Mark all read</button>
+        </div>
+      </div>
+      <p className="mb-4 text-sm text-slate-500">
+        New employer demands and candidate applications appear here automatically.
+        Email alerts are not live yet (email provider setup pending — see
+        docs/email-notifications.md), so check this list for new submissions.
+      </p>
+      {demoMode && <p className="text-sm text-slate-500">Demo mode: notifications need the live Supabase database.</p>}
+      {error && <p role="alert" className="mb-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800">{error}</p>}
+      {!demoMode && items.length === 0 && !error && (
+        <p className="text-sm text-slate-500">No notifications yet.</p>
+      )}
+      <ul className="space-y-3">
+        {items.map((n: any) => (
+          <li key={n.id} className={`rounded-2xl border p-4 ${n.is_read ? "border-slate-200" : "border-gold/60 bg-[#FBF8F1]"}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-extrabold text-brand-950">{n.is_read ? "" : "● "}{n.title}</p>
+              <span className="text-xs text-slate-500">{new Date(n.created_at).toLocaleString()}</span>
+            </div>
+            <p className="mt-1 text-sm text-slate-600">{n.body}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button className="btn-outline" onClick={() => go("portalInbox")}>Open Portal Inbox</button>
+              {!n.is_read && <button className="btn-navy" onClick={() => onMarkRead(n.id)}>Mark read</button>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Settings({ supabaseMode, sb, currentUserId }: any) {
+  const [profiles, setProfiles] = useState<any[]>([]);
+  const [profileError, setProfileError] = useState("");
+  const [savingId, setSavingId] = useState("");
+  const loadProfiles = useCallback(async () => {
+    if (!sb) return;
+    const { data, error } = await sb.from("profiles")
+      .select("user_id,role,full_name,company_name,email")
+      .order("created_at", { ascending: true }).limit(200);
+    if (error) setProfileError(error.message);
+    else { setProfiles(data || []); setProfileError(""); }
+  }, [sb]);
+  useEffect(() => { loadProfiles(); }, [loadProfiles]);
+
+  async function changeRole(userId: string, role: string) {
+    if (!sb) return;
+    if (!confirm(`Change this account role to ${role}?`)) { loadProfiles(); return; }
+    setSavingId(userId); setProfileError("");
+    const { data, error } = await sb.from("profiles")
+      .update({ role, updated_at: new Date().toISOString() })
+      .eq("user_id", userId).select("user_id").maybeSingle();
+    setSavingId("");
+    if (error || !data) {
+      setProfileError(error?.message || "Role was not changed (admin permission may have been denied).");
+      loadProfiles();
+      return;
+    }
+    setProfiles(prev => prev.map(pr => pr.user_id === userId ? { ...pr, role } : pr));
+  }
+
   const roles: [string, Record<string,string>][] = [
     ["Admin", {Employers:"Full",Candidates:"Full",Pipeline:"Full",Payments:"Full",Reports:"Full",Users:"Full"}],
-    ["Recruiter", {Employers:"View/Edit",Candidates:"Full",Pipeline:"Full",Payments:"View",Reports:"View",Users:"—"}],
-    ["Accounts", {Employers:"View",Candidates:"View",Pipeline:"View",Payments:"Full",Reports:"Full",Users:"—"}],
+    ["Staff", {Employers:"View/Edit",Candidates:"Full",Pipeline:"Full",Payments:"View",Reports:"View",Users:"—"}],
   ];
   const mods = ["Employers","Candidates","Pipeline","Payments","Reports","Users"];
   return (<>
     <section className="panel overflow-x-auto">
-      <h2 className="mb-2 font-bold text-brand-900">Users & Permissions (planned roles)</h2>
+      <h2 className="mb-2 font-bold text-brand-900">Users &amp; Permissions</h2>
       <p className="mb-4 text-sm text-slate-500">{supabaseMode
-        ? "Login is enforced by Supabase Auth and every table has Row Level Security (authenticated staff only). Per-role enforcement (Admin/Recruiter/Accounts) is the next hardening step — currently any signed-in staff user has full access."
-        : "This is the role design. Real login and enforcement come with Supabase Auth + Row Level Security (see README + supabase/schema.sql) — this local demo version has no login yet, so do not put real confidential data in it until Supabase is connected."}</p>
+        ? "Only the admin can open Settings and change roles (enforced in the UI and by Row Level Security). Staff cannot promote themselves or change settings."
+        : "Demo mode: role design only. Real enforcement needs Supabase Auth + Row Level Security."}</p>
       <table className="w-full text-sm"><thead><tr className="border-b text-left text-xs uppercase text-slate-500"><th className="py-2 pr-3">Role</th>{mods.map(m=><th key={m} className="pr-3">{m}</th>)}</tr></thead>
       <tbody>{roles.map(([r,p])=>(<tr key={r} className="border-b border-slate-100"><td className="py-2.5 pr-3 font-semibold">{r}</td>{mods.map(m=><td key={m} className="pr-3">{p[m]}</td>)}</tr>))}</tbody></table>
     </section>
+    {supabaseMode && (
+      <section className="panel overflow-x-auto">
+        <h2 className="mb-2 font-bold text-brand-900">Account Roles (Admin Only)</h2>
+        {profileError && <p role="alert" className="mb-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800">{profileError}</p>}
+        <table className="w-full text-sm">
+          <thead><tr className="border-b text-left text-xs uppercase text-slate-500">
+            <th className="py-2 pr-3">Account</th><th className="pr-3">Email</th><th className="pr-3">Role</th>
+          </tr></thead>
+          <tbody>
+            {profiles.map(pr => (
+              <tr key={pr.user_id} className="border-b border-slate-100">
+                <td className="py-2.5 pr-3 font-semibold">{pr.company_name || pr.full_name || "—"}{pr.user_id === currentUserId ? " (you)" : ""}</td>
+                <td className="pr-3">{pr.email || "—"}</td>
+                <td className="pr-3">
+                  <select
+                    aria-label={`Role for ${pr.email || pr.user_id}`}
+                    value={pr.role}
+                    disabled={savingId === pr.user_id || pr.user_id === currentUserId}
+                    title={pr.user_id === currentUserId ? "You cannot change your own role" : undefined}
+                    onChange={e => changeRole(pr.user_id, e.target.value)}
+                    className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-semibold"
+                  >
+                    <option value="admin">admin</option>
+                    <option value="staff">staff</option>
+                    <option value="employer">employer</option>
+                    <option value="candidate">candidate</option>
+                  </select>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {profiles.length === 0 && !profileError && <p className="mt-3 text-sm text-slate-500">Loading accounts…</p>}
+      </section>
+    )}
     <section className="panel">
-      <h2 className="mb-3 font-bold text-brand-900">🔐 Security Checklist (before real data)</h2>
+      <h2 className="mb-3 font-bold text-brand-900">🔐 Security Checklist</h2>
       <ul className="list-disc space-y-1.5 pl-5 text-sm">
-        <li>Connect Supabase and run <code>supabase/schema.sql</code> (RLS enabled, authenticated-only policies — no public anonymous access).</li>
-        <li>Enable Supabase Auth; create Admin / Recruiter / Accounts users; never share passwords or secret keys in chat.</li>
-        <li>Keep keys only in <code>.env.local</code> (see <code>.env.example</code>); never commit real keys to GitHub.</li>
-        <li>Store candidate documents in a private Supabase Storage bucket with signed URLs.</li>
-        <li>Turn on database backups in Supabase; test restore once.</li>
-        <li>Review audit logs (activity table) regularly.</li>
+        <li>Staff data is Row Level Security protected (admin/staff profiles only).</li>
+        <li>Only the admin can change roles; staff cannot open Settings.</li>
+        <li>Never share passwords or secret keys in chat.</li>
+        <li>Candidate documents live in private storage buckets with signed URLs.</li>
+        <li>Keep the complete backup updated and test restore once.</li>
       </ul>
     </section>
   </>);
