@@ -8,8 +8,9 @@ import LanguageSelector from "@/components/LanguageSelector";
 import AutoTranslate from "@/components/AutoTranslate";
 import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } from "@/lib/i18n";
 
-const WHATSAPP_DISPLAY = "+92 310 5415474";
-const WHATSAPP_URL = "https://wa.me/923105415474";
+import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
+import { WhatsAppChooser } from "@/components/WhatsAppChooser";
+
 const EMAIL_DISPLAY = "info@prg.com.pk";
 const EMAIL_URL = "mailto:info@prg.com.pk";
 
@@ -1370,7 +1371,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <p className="text-sm font-semibold text-slate-600">Message PRG on WhatsApp for a quick response.</p>
               </div>
             </div>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#128C4B] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#0E7A40]">{WHATSAPP_DISPLAY}</a>
+            <div className="flex shrink-0 flex-wrap justify-center gap-2">
+              {WHATSAPP_NUMBERS.map((n) => (
+                <a key={n.display} href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#128C4B] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#0E7A40]">{n.display}</a>
+              ))}
+            </div>
           </div>
           <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-[2rem] border border-gold/40 bg-[#FBF8F1] px-6 py-5 text-center sm:flex-row sm:text-left">
             <div className="flex items-center gap-4">
@@ -1506,7 +1511,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Vision, Mission & Values</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Why PRG</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Our Team</a></li>
-              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{WHATSAPP_DISPLAY}</a></li><li className="text-slate-400">Social media: to be added</li>
+              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{n.display}</a></span>))}</li><li className="text-slate-400">Social media: to be added</li>
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -1542,10 +1547,10 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-950 text-goldlight shadow-[0_14px_35px_rgba(7,24,46,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
           <MailIcon className="h-6 w-6" />
         </a>
-        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with PRG on WhatsApp" title="Chat on WhatsApp"
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_14px_35px_rgba(18,140,75,0.45)] ring-2 ring-white transition hover:scale-105 hover:bg-[#1EBE5B] focus:outline-none focus:ring-4 focus:ring-emerald-300">
+        <WhatsAppChooser aria-label="Chat with PRG on WhatsApp" title="Chat on WhatsApp"
+          triggerClassName="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_14px_35px_rgba(18,140,75,0.45)] ring-2 ring-white transition hover:scale-105 hover:bg-[#1EBE5B] focus:outline-none focus:ring-4 focus:ring-emerald-300">
           <WhatsAppIcon className="h-8 w-8" />
-        </a>
+        </WhatsAppChooser>
       </div>
 
       {countriesOpen && (
@@ -1670,13 +1675,13 @@ function QuickApplyForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [waUrl, setWaUrl] = useState("");
+  const [waText, setWaText] = useState("");
   const set = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
   const allCountries = COUNTRY_GROUPS.flatMap((g) => g.countries);
 
   const submit = async (e: any) => {
     e.preventDefault();
-    setError(""); setSuccess(""); setWaUrl("");
+    setError(""); setSuccess(""); setWaText("");
     if (!form.fullName.trim() || !form.phone.trim() || !form.trade || !form.country) {
       setError("Please complete all fields marked with *.");
       return;
@@ -1690,8 +1695,8 @@ function QuickApplyForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       setError("Experience must be a whole number between 0 and 60 years.");
       return;
     }
-    const waText = `Hello PRG, I applied on your website (Quick Apply).\nName: ${form.fullName.trim()}\nPhone / WhatsApp: ${form.phone.trim()}\nTrade: ${form.trade}\nCountry of interest: ${form.country}\nExperience: ${experienceYears === null ? "Not shared" : experienceYears + " years"}`;
-    setWaUrl(`https://wa.me/923105415474?text=${encodeURIComponent(waText)}`);
+    const waMessage = `Hello PRG, I applied on your website (Quick Apply).\nName: ${form.fullName.trim()}\nPhone / WhatsApp: ${form.phone.trim()}\nTrade: ${form.trade}\nCountry of interest: ${form.country}\nExperience: ${experienceYears === null ? "Not shared" : experienceYears + " years"}`;
+    setWaText(encodeURIComponent(waMessage));
     if (demoMode || !sb) {
       setSuccess("Demo mode: your quick application is valid, but it was not sent because this preview is not connected to the live database. You can still send your details on WhatsApp below.");
       return;
@@ -1714,7 +1719,7 @@ function QuickApplyForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       setError("We could not submit your application just now. Please try again shortly, or send your details on WhatsApp.");
       return;
     }
-    setSuccess("Thank you. Your quick application has been received. Tap the WhatsApp button below to send your details to PRG instantly.");
+    setSuccess("Thank you. Your quick application has been received. Tap a WhatsApp button below to send your details to PRG instantly.");
     setForm({ fullName: "", phone: "", trade: "", country: "", experienceYears: "" });
   };
 
@@ -1757,11 +1762,11 @@ function QuickApplyForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       {success && <div role="status" className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">{success}</div>}
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="submit" disabled={busy} className="btn-gold px-8 disabled:opacity-60">{busy ? "Sending…" : "Send My Application →"}</button>
-        {waUrl && (
-          <a href={waUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1EBE5B]">
-            <WhatsAppIcon className="h-5 w-5" /> Send via WhatsApp
+        {waText && WHATSAPP_NUMBERS.map((n) => (
+          <a key={n.display} href={`${n.url}?text=${waText}`} target="_blank" rel="noreferrer" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1EBE5B]">
+            <WhatsAppIcon className="h-5 w-5" /> Send via WhatsApp · <span dir="ltr">{n.display}</span>
           </a>
-        )}
+        ))}
       </div>
       <p className="mt-4 text-xs leading-5 text-slate-500">No account needed. For a full profile and CV upload, use the <a href={`${BASE_PATH}/candidate-portal`} className="font-bold text-golddark underline">Candidate Portal</a>.</p>
     </form>

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { BASE_PATH } from "@/lib/basePath";
+import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
+import { WhatsAppChooser } from "@/components/WhatsAppChooser";
 
 export const SITE = "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment";
-export const WA = "https://wa.me/923105415474";
 
 export function pageMeta(title: string, description: string, path: string) {
   return {
@@ -58,7 +59,7 @@ export default function SeoPage({
           <p className="mt-4 max-w-2xl text-base text-white/80">{intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href={`${BASE_PATH}/employers`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</Link>
-            <a href={WA} target="_blank" rel="noreferrer" className="rounded-full border border-white/40 px-6 py-3 text-sm font-bold hover:border-[#D6B25E] hover:text-[#D6B25E]">WhatsApp PRG</a>
+            <WhatsAppChooser triggerClassName="rounded-full border border-white/40 px-6 py-3 text-sm font-bold hover:border-[#D6B25E] hover:text-[#D6B25E]">WhatsApp PRG</WhatsAppChooser>
           </div>
         </div>
       </header>
@@ -117,7 +118,7 @@ export default function SeoPage({
       )}
 
       <footer className="bg-[#07182E] py-8 text-center text-sm text-white/70">
-        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp +92 310 5415474 · info@prg.com.pk
+        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-white/90 underline hover:text-[#D6B25E]">{n.display}</a></span>))} · info@prg.com.pk
       </footer>
     </main>
   );
