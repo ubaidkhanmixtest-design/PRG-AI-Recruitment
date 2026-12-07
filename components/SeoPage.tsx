@@ -42,6 +42,8 @@ export default function SeoPage({
             <Link href={`${BASE_PATH}/countries/`} className="hover:text-[#D6B25E]">Countries</Link>
             <Link href={`${BASE_PATH}/services/`} className="hover:text-[#D6B25E]">Services</Link>
             <Link href={`${BASE_PATH}/industries/`} className="hover:text-[#D6B25E]">Industries</Link>
+            <Link href={`${BASE_PATH}/about/`} className="hover:text-[#D6B25E]">About</Link>
+            <Link href={`${BASE_PATH}/contact/`} className="hover:text-[#D6B25E]">Contact</Link>
             <Link href={`${BASE_PATH}/employer-portal/`} className="hover:text-[#D6B25E]">Employer Portal</Link>
             <Link href={`${BASE_PATH}/candidate-portal/`} className="hover:text-[#D6B25E]">Candidate Portal</Link>
           </nav>
@@ -51,7 +53,7 @@ export default function SeoPage({
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">{title}</h1>
           <p className="mt-4 max-w-2xl text-base text-white/80">{intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={`${BASE_PATH}/#demand`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</Link>
+            <Link href={`${BASE_PATH}/employers`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</Link>
             <a href={WA} target="_blank" rel="noreferrer" className="rounded-full border border-white/40 px-6 py-3 text-sm font-bold hover:border-[#D6B25E] hover:text-[#D6B25E]">WhatsApp PRG</a>
           </div>
         </div>
