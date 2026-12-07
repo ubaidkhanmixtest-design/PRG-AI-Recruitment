@@ -23,6 +23,33 @@ function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
   );
 }
 
+function MailIcon({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M4 7.5 12 13l8-5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ApplyIcon({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M14 3v5h5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="m9 14 2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// Country flag from the free flagcdn.com CDN. Hides itself if the image fails.
+function Flag({ code, name, className = "h-5 w-7" }: { code: string; name: string; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`https://flagcdn.com/w40/${code}.png`} alt={`${name} flag`} loading="lazy" className={`${className} shrink-0 rounded-[3px] object-cover ring-1 ring-slate-200`} onError={() => setFailed(true)} />;
+}
+
 const SERVICES = [
   {
     id: "bulk-manpower",
@@ -134,37 +161,128 @@ const MARKETS = [
   { name: "Other International Markets", region: "Employer-led requirements", text: "Tell PRG your country, trade and terms. Each requirement is reviewed against the actual job order." },
 ] as const;
 
-const COUNTRY_GROUPS = [
+const COUNTRY_GROUPS: { region: string; note: string; countries: { name: string; code: string; slug: string }[] }[] = [
   {
     region: "Gulf",
     note: "Complete Gulf employer markets",
-    countries: ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Oman", "Bahrain"],
+    countries: [
+      { name: "Bahrain", code: "bh", slug: "bahrain" },
+      { name: "Kuwait", code: "kw", slug: "kuwait" },
+      { name: "Oman", code: "om", slug: "oman" },
+      { name: "Qatar", code: "qa", slug: "qatar" },
+      { name: "Saudi Arabia", code: "sa", slug: "saudi-arabia" },
+      { name: "United Arab Emirates", code: "ae", slug: "united-arab-emirates" },
+    ],
   },
   {
     region: "Europe",
     note: "European employer markets",
     countries: [
-      "Albania", "Andorra", "Austria", "Belarus", "Belgium", "Bosnia and Herzegovina",
-      "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland",
-      "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy",
-      "Kosovo", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta",
-      "Moldova", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway",
-      "Poland", "Portugal", "Romania", "Russia", "San Marino", "Serbia", "Slovakia",
-      "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom",
-      "Vatican City",
+      { name: "Albania", code: "al", slug: "albania" },
+      { name: "Andorra", code: "ad", slug: "andorra" },
+      { name: "Austria", code: "at", slug: "austria" },
+      { name: "Belarus", code: "by", slug: "belarus" },
+      { name: "Belgium", code: "be", slug: "belgium" },
+      { name: "Bosnia and Herzegovina", code: "ba", slug: "bosnia-and-herzegovina" },
+      { name: "Bulgaria", code: "bg", slug: "bulgaria" },
+      { name: "Croatia", code: "hr", slug: "croatia" },
+      { name: "Cyprus", code: "cy", slug: "cyprus" },
+      { name: "Czechia", code: "cz", slug: "czechia" },
+      { name: "Denmark", code: "dk", slug: "denmark" },
+      { name: "Estonia", code: "ee", slug: "estonia" },
+      { name: "Finland", code: "fi", slug: "finland" },
+      { name: "France", code: "fr", slug: "france" },
+      { name: "Germany", code: "de", slug: "germany" },
+      { name: "Greece", code: "gr", slug: "greece" },
+      { name: "Hungary", code: "hu", slug: "hungary" },
+      { name: "Iceland", code: "is", slug: "iceland" },
+      { name: "Ireland", code: "ie", slug: "ireland" },
+      { name: "Italy", code: "it", slug: "italy" },
+      { name: "Kosovo", code: "xk", slug: "kosovo" },
+      { name: "Latvia", code: "lv", slug: "latvia" },
+      { name: "Liechtenstein", code: "li", slug: "liechtenstein" },
+      { name: "Lithuania", code: "lt", slug: "lithuania" },
+      { name: "Luxembourg", code: "lu", slug: "luxembourg" },
+      { name: "Malta", code: "mt", slug: "malta" },
+      { name: "Moldova", code: "md", slug: "moldova" },
+      { name: "Monaco", code: "mc", slug: "monaco" },
+      { name: "Montenegro", code: "me", slug: "montenegro" },
+      { name: "Netherlands", code: "nl", slug: "netherlands" },
+      { name: "North Macedonia", code: "mk", slug: "north-macedonia" },
+      { name: "Norway", code: "no", slug: "norway" },
+      { name: "Poland", code: "pl", slug: "poland" },
+      { name: "Portugal", code: "pt", slug: "portugal" },
+      { name: "Romania", code: "ro", slug: "romania" },
+      { name: "Russia", code: "ru", slug: "russia" },
+      { name: "San Marino", code: "sm", slug: "san-marino" },
+      { name: "Serbia", code: "rs", slug: "serbia" },
+      { name: "Slovakia", code: "sk", slug: "slovakia" },
+      { name: "Slovenia", code: "si", slug: "slovenia" },
+      { name: "Spain", code: "es", slug: "spain" },
+      { name: "Sweden", code: "se", slug: "sweden" },
+      { name: "Switzerland", code: "ch", slug: "switzerland" },
+      { name: "Ukraine", code: "ua", slug: "ukraine" },
+      { name: "United Kingdom", code: "gb", slug: "united-kingdom" },
+      { name: "Vatican City", code: "va", slug: "vatican-city" },
     ],
   },
   {
-    region: "Asia & Transcontinental",
-    note: "Malaysia and Turkey (transcontinental)",
-    countries: ["Malaysia", "Turkey"],
+    region: "Asia & Pacific",
+    note: "Asia & Pacific employer markets",
+    countries: [
+      { name: "Armenia", code: "am", slug: "armenia" },
+      { name: "Azerbaijan", code: "az", slug: "azerbaijan" },
+      { name: "Brunei", code: "bn", slug: "brunei" },
+      { name: "China", code: "cn", slug: "china" },
+      { name: "Georgia", code: "ge", slug: "georgia" },
+      { name: "India", code: "in", slug: "india" },
+      { name: "Indonesia", code: "id", slug: "indonesia" },
+      { name: "Iraq", code: "iq", slug: "iraq" },
+      { name: "Japan", code: "jp", slug: "japan" },
+      { name: "Jordan", code: "jo", slug: "jordan" },
+      { name: "Kazakhstan", code: "kz", slug: "kazakhstan" },
+      { name: "Lebanon", code: "lb", slug: "lebanon" },
+      { name: "Malaysia", code: "my", slug: "malaysia" },
+      { name: "Nepal", code: "np", slug: "nepal" },
+      { name: "Philippines", code: "ph", slug: "philippines" },
+      { name: "Singapore", code: "sg", slug: "singapore" },
+      { name: "South Korea", code: "kr", slug: "south-korea" },
+      { name: "Thailand", code: "th", slug: "thailand" },
+      { name: "Turkey", code: "tr", slug: "turkey" },
+      { name: "Vietnam", code: "vn", slug: "vietnam" },
+    ],
   },
   {
     region: "Africa",
-    note: "South African employer market",
-    countries: ["South Africa"],
+    note: "African employer markets",
+    countries: [
+      { name: "Algeria", code: "dz", slug: "algeria" },
+      { name: "Egypt", code: "eg", slug: "egypt" },
+      { name: "Ethiopia", code: "et", slug: "ethiopia" },
+      { name: "Ghana", code: "gh", slug: "ghana" },
+      { name: "Kenya", code: "ke", slug: "kenya" },
+      { name: "Libya", code: "ly", slug: "libya" },
+      { name: "Mauritius", code: "mu", slug: "mauritius" },
+      { name: "Morocco", code: "ma", slug: "morocco" },
+      { name: "Nigeria", code: "ng", slug: "nigeria" },
+      { name: "South Africa", code: "za", slug: "south-africa" },
+      { name: "Sudan", code: "sd", slug: "sudan" },
+      { name: "Tunisia", code: "tn", slug: "tunisia" },
+    ],
   },
-] as const;
+  {
+    region: "Americas",
+    note: "Employer markets in the Americas",
+    countries: [
+      { name: "Brazil", code: "br", slug: "brazil" },
+      { name: "Canada", code: "ca", slug: "canada" },
+      { name: "Chile", code: "cl", slug: "chile" },
+      { name: "Colombia", code: "co", slug: "colombia" },
+      { name: "Mexico", code: "mx", slug: "mexico" },
+      { name: "United States", code: "us", slug: "united-states" },
+    ],
+  },
+];
 
 const ALL_COUNTRIES_COUNT = COUNTRY_GROUPS.reduce((total, group) => total + group.countries.length, 0);
 
@@ -292,6 +410,9 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
     document.documentElement.dir = languageByCode(lang).rtl ? "rtl" : "ltr";
   }, [lang]);
   const [countrySearch, setCountrySearch] = useState("");
+  const [activeRegion, setActiveRegion] = useState("All");
+  const [homeRegion, setHomeRegion] = useState("Gulf");
+  const [pageRegion, setPageRegion] = useState("Gulf");
   const toggleReadiness = (item: string) =>
     setReadiness((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
   const openLogin = () => { setMobileOpen(false); setOpenMenu(null); setLoginOpen(true); };
@@ -307,8 +428,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
   }, [countriesOpen]);
   const filteredCountryGroups = COUNTRY_GROUPS.map((group) => ({
     ...group,
-    countries: group.countries.filter((country) => country.toLowerCase().includes(countrySearch.trim().toLowerCase())),
-  })).filter((group) => group.countries.length > 0);
+    countries: group.countries.filter((country) => country.name.toLowerCase().includes(countrySearch.trim().toLowerCase())),
+  })).filter((group) => group.countries.length > 0 && (countrySearch.trim() !== "" || activeRegion === "All" || group.region === activeRegion));
 
   const menus: { key: Exclude<MenuKey, null>; label: string; heading: string; intro: string; links: { label: string; href: string; text: string; serviceIndex?: number; action?: "countries" }[] }[] = [
     {
@@ -323,7 +444,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
     },
     {
       key: "countries", label: "Countries", heading: "Employer markets",
-      intro: "Complete Gulf, Europe, Malaysia, Turkey, South Africa and other international markets — subject to employer demand and the official process.",
+      intro: "Gulf, Europe, Asia & Pacific, Africa, the Americas and other international markets — subject to employer demand and the official process.",
       links: [
         { label: "View All Countries", href: `${BASE_PATH}/countries`, text: `See all ${ALL_COUNTRIES_COUNT} countries grouped by region.`, action: "countries" as const },
         ...MARKETS.map((market) => ({ label: market.name, href: `${BASE_PATH}/countries`, text: market.region })),
@@ -513,6 +634,14 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     <span className="mt-1 block text-sm font-semibold leading-6 text-slate-200">Bulk, skilled, semi-skilled, unskilled and project-based recruitment.</span>
                   </a>
                 </div>
+                <a href="#quick-apply" className="mt-3 flex items-center justify-between gap-4 rounded-3xl border border-gold/60 bg-gradient-to-br from-goldlight via-gold to-golddark p-5 text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:brightness-110">
+                  <span>
+                    <span className="block text-xs font-black uppercase tracking-[0.18em]">For Job Seekers</span>
+                    <span className="mt-1 block text-xl font-black">APPLY NOW — IT TAKES 1 MINUTE →</span>
+                    <span className="mt-1 block text-sm font-semibold leading-6 text-brand-900/80">Name, phone, trade, country and experience — then send it to PRG on WhatsApp.</span>
+                  </span>
+                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-950 text-2xl text-gold">✎</span>
+                </a>
               </div>
 
               <aside className="relative self-center rounded-[2rem] border border-white/15 bg-white/[0.08] p-5 shadow-premium backdrop-blur-xl sm:p-7" aria-label="Recruitment journey summary">
@@ -590,6 +719,70 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         </section>
         )}
 
+        {/* Countries on the homepage — regions with flags */}
+        {page === "home" && (
+        <section className="bg-mist py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Countries We Recruit For</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">{ALL_COUNTRIES_COUNT} countries, grouped by region.</h2>
+              <p className="mt-4 leading-7 text-slate-600">Pick a region to see its countries. Every market is subject to employer demand, destination rules and the official recruitment process — deployment is never guaranteed for any country.</p>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Country regions">
+              {COUNTRY_GROUPS.map((group) => (
+                <button key={group.region} type="button" role="tab" aria-selected={homeRegion === group.region} onClick={() => setHomeRegion(group.region)}
+                  className={`rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${homeRegion === group.region ? "bg-brand-950 text-white ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
+                  {group.region} ({group.countries.length})
+                </button>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {COUNTRY_GROUPS.find((g) => g.region === homeRegion)!.countries.map((country) => (
+                <a key={country.slug} href={`${BASE_PATH}/countries/${country.slug}/`} className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-premium">
+                  <Flag code={country.code} name={country.name} className="h-6 w-9" />
+                  <span className="flex-1 font-extrabold text-brand-950 group-hover:text-golddark">{country.name}</span>
+                  <span aria-hidden="true" className="font-black text-golddark">→</span>
+                </a>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={openCountries} className="btn-gold px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
+              <a href={`${BASE_PATH}/countries`} className="btn-navy px-7">Open Countries Page →</a>
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* Quick Apply — short candidate form on the homepage */}
+        {page === "home" && (
+        <section id="quick-apply" className="scroll-mt-32 bg-white py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="overflow-hidden rounded-[2rem] bg-brand-950 text-white shadow-premium">
+              <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+                <div className="relative p-7 sm:p-10">
+                  <GlobalWallpaper subtle />
+                  <div className="relative">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Job Seekers</p>
+                    <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Apply in 1 minute.</h2>
+                    <p className="mt-4 leading-7 text-slate-200">Five short fields — no long form, no account needed. Send it to PRG here, then share it on WhatsApp in one tap.</p>
+                    <ul className="mt-6 space-y-3 text-sm font-semibold text-slate-100">
+                      {["Name, phone, trade, country and experience only", "Your details go straight to PRG for review", "Upload your CV later in the Candidate Portal"].map((x) => (
+                        <li key={x} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-black text-brand-950">✓</span>{x}</li>
+                      ))}
+                    </ul>
+                    <a href={`${BASE_PATH}/candidate-portal`} className="mt-7 inline-flex min-h-[48px] items-center rounded-2xl border border-white/30 px-6 py-3 text-sm font-extrabold text-white hover:bg-white/10">Upload CV in Candidate Portal →</a>
+                    <p className="mt-5 text-xs leading-5 text-slate-400">Applying does not guarantee selection or deployment. PRG contacts you only if a suitable opportunity matches your trade.</p>
+                  </div>
+                </div>
+                <div className="bg-white text-brand-950">
+                  <QuickApplyForm sb={sb} demoMode={demoMode} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        )}
+
         {/* Trust + About (no unverified statistics) */}
         {page === "about" && (
         <section id="about" className="scroll-mt-32 bg-white py-14 lg:py-16">
@@ -602,7 +795,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <p className="mt-3 text-sm leading-6 text-slate-500">Company registration, licence and contact details will be published here once verified information is supplied. No unverified figures are displayed.</p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                {[["Recruitment Expertise","Demand review, sourcing, screening and employer-led selection."],["Industries Served","Construction, manufacturing, hospitality, engineering, technical and industrial workforce."],["International Markets","Complete Gulf, all of Europe, Malaysia, Turkey, South Africa and other international employer markets."],["Workforce Solutions","Bulk, project-based and international manpower supply in one pipeline."]].map(([t,x])=>(
+                {[["Recruitment Expertise","Demand review, sourcing, screening and employer-led selection."],["Industries Served","Construction, manufacturing, hospitality, engineering, technical and industrial workforce."],["International Markets","Complete Gulf, Europe, Asia & Pacific, Africa, the Americas and other international employer markets."],["Workforce Solutions","Bulk, project-based and international manpower supply in one pipeline."]].map(([t,x])=>(
                   <article key={t} className="rounded-3xl border border-slate-200 bg-mist p-6 shadow-card">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-goldlight to-golddark font-black text-brand-950">✓</span>
                     <h3 className="mt-4 font-black text-brand-950">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{x}</p>
@@ -738,7 +931,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Employers across the Gulf, Europe and beyond.</h2>
             </div>
             <div>
-              <p className="leading-7 text-slate-600">PRG can support employer requirements across the complete Gulf, European countries, Malaysia, Turkey and South Africa, subject to employer demand and the official process for each destination. Every requirement is reviewed against the country, trade, salary and terms in the job order.</p>
+              <p className="leading-7 text-slate-600">PRG can support employer requirements across the Gulf, Europe, Asia & Pacific, Africa and the Americas, subject to employer demand and the official process for each destination. Every requirement is reviewed against the country, trade, salary and terms in the job order.</p>
               <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">{t("viewAllCountries")} ({ALL_COUNTRIES_COUNT}) →</button>
             </div>
           </div>
@@ -770,9 +963,36 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   </button>
                 ))}
               </div>
-              <p className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">Featured markets are shown above. PRG also supports requirements across the Gulf, Europe, Malaysia, Turkey and South Africa, subject to demand and the official process.</p>
+              <p className="mt-5 rounded-2xl bg-[#FBF8F1] p-4 text-sm leading-6 text-brand-950 ring-1 ring-gold/25">Featured markets are shown above. PRG also supports requirements across the Gulf, Europe, Asia & Pacific, Africa and the Americas, subject to demand and the official process.</p>
               <button type="button" onClick={openCountries} className="btn-gold mt-4 w-full px-7">{t("viewAllCountries")} →</button>
             </div>
+          </div>
+          <div className="mt-9 rounded-[2rem] bg-mist p-6 shadow-card ring-1 ring-slate-200 sm:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <p className="eyebrow">All {ALL_COUNTRIES_COUNT} Countries</p>
+                <h3 className="mt-2 text-2xl font-black tracking-tight text-brand-950">Browse by region</h3>
+              </div>
+              <button type="button" onClick={openCountries} className="text-sm font-extrabold text-golddark hover:text-brand-950">{t("viewAllCountries")} →</button>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Country regions">
+              {COUNTRY_GROUPS.map((group) => (
+                <button key={group.region} type="button" role="tab" aria-selected={pageRegion === group.region} onClick={() => setPageRegion(group.region)}
+                  className={`rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${pageRegion === group.region ? "bg-brand-950 text-white ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
+                  {group.region} ({group.countries.length})
+                </button>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {COUNTRY_GROUPS.find((g) => g.region === pageRegion)!.countries.map((country) => (
+                <a key={country.slug} href={`${BASE_PATH}/countries/${country.slug}/`} className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-premium">
+                  <Flag code={country.code} name={country.name} className="h-6 w-9" />
+                  <span className="flex-1 font-extrabold text-brand-950 group-hover:text-golddark">{country.name}</span>
+                  <span aria-hidden="true" className="font-black text-golddark">→</span>
+                </a>
+              ))}
+            </div>
+            <p className="mt-6 text-sm leading-6 text-slate-600">Target markets PRG can support, subject to employer demand, destination rules and the official recruitment process. Deployment is never guaranteed for any country.</p>
           </div>
           <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-9">
             <GlobalWallpaper subtle />
@@ -1313,10 +1533,20 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       )}
 
 
-      <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with PRG on WhatsApp" title="Chat on WhatsApp"
-        className="fixed bottom-24 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_14px_35px_rgba(18,140,75,0.45)] ring-2 ring-white transition hover:scale-105 hover:bg-[#1EBE5B] focus:outline-none focus:ring-4 focus:ring-emerald-300 lg:bottom-6 lg:end-6">
-        <WhatsAppIcon className="h-8 w-8" />
-      </a>
+      <div className="fixed bottom-24 end-4 z-40 flex flex-col items-center gap-3 lg:bottom-6 lg:end-6">
+        <a href={`${BASE_PATH}/#quick-apply`} aria-label="Apply now — quick candidate form" title="Apply Now"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-brand-950 shadow-[0_14px_35px_rgba(176,141,87,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
+          <ApplyIcon className="h-6 w-6" />
+        </a>
+        <a href={EMAIL_URL} aria-label="Email PRG" title="Email PRG"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-950 text-goldlight shadow-[0_14px_35px_rgba(7,24,46,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
+          <MailIcon className="h-6 w-6" />
+        </a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with PRG on WhatsApp" title="Chat on WhatsApp"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_14px_35px_rgba(18,140,75,0.45)] ring-2 ring-white transition hover:scale-105 hover:bg-[#1EBE5B] focus:outline-none focus:ring-4 focus:ring-emerald-300">
+          <WhatsAppIcon className="h-8 w-8" />
+        </a>
+      </div>
 
       {countriesOpen && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-brand-950/80 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="all-countries-title" onClick={() => setCountriesOpen(false)}>
@@ -1335,6 +1565,17 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <input value={countrySearch} onChange={(e) => setCountrySearch(e.target.value)} type="search" placeholder="Search country…" autoFocus
                   className="w-full rounded-2xl border border-white/20 bg-white px-4 py-3 font-semibold text-brand-950 outline-none placeholder:text-slate-400 focus:border-gold focus:ring-2 focus:ring-gold/40" />
               </label>
+              <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Country regions">
+                {["All", ...COUNTRY_GROUPS.map((g) => g.region)].map((region) => {
+                  const count = region === "All" ? ALL_COUNTRIES_COUNT : COUNTRY_GROUPS.find((g) => g.region === region)!.countries.length;
+                  return (
+                    <button key={region} type="button" role="tab" aria-selected={activeRegion === region} onClick={() => setActiveRegion(region)}
+                      className={`rounded-full px-4 py-2 text-sm font-extrabold ring-1 transition ${activeRegion === region ? "bg-gold text-brand-950 ring-gold" : "bg-white/10 text-white ring-white/25 hover:bg-white/20"}`}>
+                      {region} ({count})
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             <div className="grid gap-7 px-5 py-6 sm:px-8 sm:py-8">
               {filteredCountryGroups.length === 0 ? (
@@ -1346,9 +1587,15 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-golddark">{group.countries.length} {group.countries.length === 1 ? "country" : "countries"}</span>
                   </div>
                   <p className="mt-1 text-sm font-semibold text-slate-500">{group.note}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {group.countries.map((country) => (
-                      <li key={country} className="rounded-full bg-mist px-3.5 py-2 text-sm font-bold text-brand-950 ring-1 ring-slate-200">{country}</li>
+                      <li key={country.slug}>
+                        <a href={`${BASE_PATH}/countries/${country.slug}/`} onClick={() => setCountriesOpen(false)} className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-card">
+                          <Flag code={country.code} name={country.name} className="h-5 w-8" />
+                          <span className="flex-1 text-sm font-bold text-brand-950 group-hover:text-golddark">{country.name}</span>
+                          <span aria-hidden="true" className="text-sm font-black text-golddark">→</span>
+                        </a>
+                      </li>
                     ))}
                   </ul>
                 </section>
@@ -1415,6 +1662,109 @@ function GlobalWallpaper({ subtle = false }: { subtle?: boolean }) {
         ))}
       </g>
     </svg>
+  );
+}
+
+function QuickApplyForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
+  const [form, setForm] = useState({ fullName: "", phone: "", trade: "", country: "", experienceYears: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [waUrl, setWaUrl] = useState("");
+  const set = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
+  const allCountries = COUNTRY_GROUPS.flatMap((g) => g.countries);
+
+  const submit = async (e: any) => {
+    e.preventDefault();
+    setError(""); setSuccess(""); setWaUrl("");
+    if (!form.fullName.trim() || !form.phone.trim() || !form.trade || !form.country) {
+      setError("Please complete all fields marked with *.");
+      return;
+    }
+    if (form.phone.replace(/\D/g, "").length < 7) {
+      setError("Please enter a valid phone / WhatsApp number.");
+      return;
+    }
+    const experienceYears = form.experienceYears === "" ? null : Number(form.experienceYears);
+    if (experienceYears !== null && (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 60)) {
+      setError("Experience must be a whole number between 0 and 60 years.");
+      return;
+    }
+    const waText = `Hello PRG, I applied on your website (Quick Apply).\nName: ${form.fullName.trim()}\nPhone / WhatsApp: ${form.phone.trim()}\nTrade: ${form.trade}\nCountry of interest: ${form.country}\nExperience: ${experienceYears === null ? "Not shared" : experienceYears + " years"}`;
+    setWaUrl(`https://wa.me/923105415474?text=${encodeURIComponent(waText)}`);
+    if (demoMode || !sb) {
+      setSuccess("Demo mode: your quick application is valid, but it was not sent because this preview is not connected to the live database. You can still send your details on WhatsApp below.");
+      return;
+    }
+    setBusy(true);
+    const { error: insertError } = await sb.from("candidate_inquiries").insert({
+      full_name: form.fullName.trim(),
+      phone: form.phone.trim(),
+      email: null,
+      trade: form.trade,
+      experience_years: experienceYears,
+      preferred_country: form.country,
+      passport_status: "Not shared yet",
+      message: "Submitted via homepage Quick Apply.",
+      status: "New",
+      source: "website-quick-apply",
+    });
+    setBusy(false);
+    if (insertError) {
+      setError("We could not submit your application just now. Please try again shortly, or send your details on WhatsApp.");
+      return;
+    }
+    setSuccess("Thank you. Your quick application has been received. Tap the WhatsApp button below to send your details to PRG instantly.");
+    setForm({ fullName: "", phone: "", trade: "", country: "", experienceYears: "" });
+  };
+
+  return (
+    <form onSubmit={submit} className="p-6 sm:p-10" noValidate>
+      <p className="eyebrow">Quick Apply</p>
+      <h3 className="mt-2 text-2xl font-black text-brand-950">Your details, in 5 fields</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Fields marked * are required. Use your correct phone / WhatsApp number.</p>
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="quickFullName">Full Name *</label>
+          <input id="quickFullName" required value={form.fullName} onChange={(e) => set("fullName", e.target.value)} placeholder="Your full name" autoComplete="name" />
+        </div>
+        <div>
+          <label htmlFor="quickPhone">Phone / WhatsApp *</label>
+          <input id="quickPhone" type="tel" required value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="e.g. 03xx xxxxxxx" autoComplete="tel" inputMode="tel" maxLength={30} />
+        </div>
+        <div>
+          <label htmlFor="quickTrade">Trade / Profession *</label>
+          <select id="quickTrade" required value={form.trade} onChange={(e) => set("trade", e.target.value)}>
+            <option value="">— Select trade —</option>
+            {TRADES.map((t) => <option key={t}>{t}</option>)}
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="quickCountry">Country of Interest *</label>
+          <select id="quickCountry" required value={form.country} onChange={(e) => set("country", e.target.value)}>
+            <option value="">— Select country —</option>
+            {allCountries.map((c) => <option key={c.slug} value={c.name}>{c.name}</option>)}
+            <option>Open to suitable country</option>
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="quickExperience">Experience (years)</label>
+          <input id="quickExperience" type="number" min="0" max="60" step="1" value={form.experienceYears} onChange={(e) => set("experienceYears", e.target.value)} placeholder="e.g. 5" inputMode="numeric" />
+        </div>
+      </div>
+      {error && <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
+      {success && <div role="status" className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">{success}</div>}
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button type="submit" disabled={busy} className="btn-gold px-8 disabled:opacity-60">{busy ? "Sending…" : "Send My Application →"}</button>
+        {waUrl && (
+          <a href={waUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1EBE5B]">
+            <WhatsAppIcon className="h-5 w-5" /> Send via WhatsApp
+          </a>
+        )}
+      </div>
+      <p className="mt-4 text-xs leading-5 text-slate-500">No account needed. For a full profile and CV upload, use the <a href={`${BASE_PATH}/candidate-portal`} className="font-bold text-golddark underline">Candidate Portal</a>.</p>
+    </form>
   );
 }
 

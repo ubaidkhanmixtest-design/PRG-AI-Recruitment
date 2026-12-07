@@ -1,279 +1,544 @@
 {
  "countries": [
   {
-   "name": "Saudi Arabia",
-   "slug": "saudi-arabia",
-   "group": "Gulf"
-  },
-  {
-   "name": "United Arab Emirates",
-   "slug": "united-arab-emirates",
-   "group": "Gulf"
-  },
-  {
-   "name": "Qatar",
-   "slug": "qatar",
-   "group": "Gulf"
+   "name": "Bahrain",
+   "slug": "bahrain",
+   "group": "Gulf",
+   "code": "bh"
   },
   {
    "name": "Kuwait",
    "slug": "kuwait",
-   "group": "Gulf"
+   "group": "Gulf",
+   "code": "kw"
   },
   {
    "name": "Oman",
    "slug": "oman",
-   "group": "Gulf"
+   "group": "Gulf",
+   "code": "om"
   },
   {
-   "name": "Bahrain",
-   "slug": "bahrain",
-   "group": "Gulf"
+   "name": "Qatar",
+   "slug": "qatar",
+   "group": "Gulf",
+   "code": "qa"
+  },
+  {
+   "name": "Saudi Arabia",
+   "slug": "saudi-arabia",
+   "group": "Gulf",
+   "code": "sa"
+  },
+  {
+   "name": "United Arab Emirates",
+   "slug": "united-arab-emirates",
+   "group": "Gulf",
+   "code": "ae"
   },
   {
    "name": "Albania",
    "slug": "albania",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "al"
   },
   {
    "name": "Andorra",
    "slug": "andorra",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ad"
   },
   {
    "name": "Austria",
    "slug": "austria",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "at"
   },
   {
    "name": "Belarus",
    "slug": "belarus",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "by"
   },
   {
    "name": "Belgium",
    "slug": "belgium",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "be"
   },
   {
    "name": "Bosnia and Herzegovina",
    "slug": "bosnia-and-herzegovina",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ba"
   },
   {
    "name": "Bulgaria",
    "slug": "bulgaria",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "bg"
   },
   {
    "name": "Croatia",
    "slug": "croatia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "hr"
   },
   {
    "name": "Cyprus",
    "slug": "cyprus",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "cy"
   },
   {
    "name": "Czechia",
    "slug": "czechia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "cz"
   },
   {
    "name": "Denmark",
    "slug": "denmark",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "dk"
   },
   {
    "name": "Estonia",
    "slug": "estonia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ee"
   },
   {
    "name": "Finland",
    "slug": "finland",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "fi"
   },
   {
    "name": "France",
    "slug": "france",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "fr"
   },
   {
    "name": "Germany",
    "slug": "germany",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "de"
   },
   {
    "name": "Greece",
    "slug": "greece",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "gr"
   },
   {
    "name": "Hungary",
    "slug": "hungary",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "hu"
   },
   {
    "name": "Iceland",
    "slug": "iceland",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "is"
   },
   {
    "name": "Ireland",
    "slug": "ireland",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ie"
   },
   {
    "name": "Italy",
    "slug": "italy",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "it"
   },
   {
    "name": "Kosovo",
    "slug": "kosovo",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "xk"
   },
   {
    "name": "Latvia",
    "slug": "latvia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "lv"
   },
   {
    "name": "Liechtenstein",
    "slug": "liechtenstein",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "li"
   },
   {
    "name": "Lithuania",
    "slug": "lithuania",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "lt"
   },
   {
    "name": "Luxembourg",
    "slug": "luxembourg",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "lu"
   },
   {
    "name": "Malta",
    "slug": "malta",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "mt"
   },
   {
    "name": "Moldova",
    "slug": "moldova",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "md"
   },
   {
    "name": "Monaco",
    "slug": "monaco",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "mc"
   },
   {
    "name": "Montenegro",
    "slug": "montenegro",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "me"
   },
   {
    "name": "Netherlands",
    "slug": "netherlands",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "nl"
   },
   {
    "name": "North Macedonia",
    "slug": "north-macedonia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "mk"
   },
   {
    "name": "Norway",
    "slug": "norway",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "no"
   },
   {
    "name": "Poland",
    "slug": "poland",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "pl"
   },
   {
    "name": "Portugal",
    "slug": "portugal",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "pt"
   },
   {
    "name": "Romania",
    "slug": "romania",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ro"
   },
   {
    "name": "Russia",
    "slug": "russia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ru"
   },
   {
    "name": "San Marino",
    "slug": "san-marino",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "sm"
   },
   {
    "name": "Serbia",
    "slug": "serbia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "rs"
   },
   {
    "name": "Slovakia",
    "slug": "slovakia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "sk"
   },
   {
    "name": "Slovenia",
    "slug": "slovenia",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "si"
   },
   {
    "name": "Spain",
    "slug": "spain",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "es"
   },
   {
    "name": "Sweden",
    "slug": "sweden",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "se"
   },
   {
    "name": "Switzerland",
    "slug": "switzerland",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ch"
   },
   {
    "name": "Ukraine",
    "slug": "ukraine",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "ua"
   },
   {
    "name": "United Kingdom",
    "slug": "united-kingdom",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "gb"
   },
   {
    "name": "Vatican City",
    "slug": "vatican-city",
-   "group": "Europe"
+   "group": "Europe",
+   "code": "va"
+  },
+  {
+   "name": "Armenia",
+   "slug": "armenia",
+   "group": "Asia & Pacific",
+   "code": "am"
+  },
+  {
+   "name": "Azerbaijan",
+   "slug": "azerbaijan",
+   "group": "Asia & Pacific",
+   "code": "az"
+  },
+  {
+   "name": "Brunei",
+   "slug": "brunei",
+   "group": "Asia & Pacific",
+   "code": "bn"
+  },
+  {
+   "name": "China",
+   "slug": "china",
+   "group": "Asia & Pacific",
+   "code": "cn"
+  },
+  {
+   "name": "Georgia",
+   "slug": "georgia",
+   "group": "Asia & Pacific",
+   "code": "ge"
+  },
+  {
+   "name": "India",
+   "slug": "india",
+   "group": "Asia & Pacific",
+   "code": "in"
+  },
+  {
+   "name": "Indonesia",
+   "slug": "indonesia",
+   "group": "Asia & Pacific",
+   "code": "id"
+  },
+  {
+   "name": "Iraq",
+   "slug": "iraq",
+   "group": "Asia & Pacific",
+   "code": "iq"
+  },
+  {
+   "name": "Japan",
+   "slug": "japan",
+   "group": "Asia & Pacific",
+   "code": "jp"
+  },
+  {
+   "name": "Jordan",
+   "slug": "jordan",
+   "group": "Asia & Pacific",
+   "code": "jo"
+  },
+  {
+   "name": "Kazakhstan",
+   "slug": "kazakhstan",
+   "group": "Asia & Pacific",
+   "code": "kz"
+  },
+  {
+   "name": "Lebanon",
+   "slug": "lebanon",
+   "group": "Asia & Pacific",
+   "code": "lb"
   },
   {
    "name": "Malaysia",
    "slug": "malaysia",
-   "group": "Asia"
+   "group": "Asia & Pacific",
+   "code": "my"
+  },
+  {
+   "name": "Nepal",
+   "slug": "nepal",
+   "group": "Asia & Pacific",
+   "code": "np"
+  },
+  {
+   "name": "Philippines",
+   "slug": "philippines",
+   "group": "Asia & Pacific",
+   "code": "ph"
+  },
+  {
+   "name": "Singapore",
+   "slug": "singapore",
+   "group": "Asia & Pacific",
+   "code": "sg"
+  },
+  {
+   "name": "South Korea",
+   "slug": "south-korea",
+   "group": "Asia & Pacific",
+   "code": "kr"
+  },
+  {
+   "name": "Thailand",
+   "slug": "thailand",
+   "group": "Asia & Pacific",
+   "code": "th"
   },
   {
    "name": "Turkey",
    "slug": "turkey",
-   "group": "Asia & Transcontinental"
+   "group": "Asia & Pacific",
+   "code": "tr"
+  },
+  {
+   "name": "Vietnam",
+   "slug": "vietnam",
+   "group": "Asia & Pacific",
+   "code": "vn"
+  },
+  {
+   "name": "Algeria",
+   "slug": "algeria",
+   "group": "Africa",
+   "code": "dz"
+  },
+  {
+   "name": "Egypt",
+   "slug": "egypt",
+   "group": "Africa",
+   "code": "eg"
+  },
+  {
+   "name": "Ethiopia",
+   "slug": "ethiopia",
+   "group": "Africa",
+   "code": "et"
+  },
+  {
+   "name": "Ghana",
+   "slug": "ghana",
+   "group": "Africa",
+   "code": "gh"
+  },
+  {
+   "name": "Kenya",
+   "slug": "kenya",
+   "group": "Africa",
+   "code": "ke"
+  },
+  {
+   "name": "Libya",
+   "slug": "libya",
+   "group": "Africa",
+   "code": "ly"
+  },
+  {
+   "name": "Mauritius",
+   "slug": "mauritius",
+   "group": "Africa",
+   "code": "mu"
+  },
+  {
+   "name": "Morocco",
+   "slug": "morocco",
+   "group": "Africa",
+   "code": "ma"
+  },
+  {
+   "name": "Nigeria",
+   "slug": "nigeria",
+   "group": "Africa",
+   "code": "ng"
   },
   {
    "name": "South Africa",
    "slug": "south-africa",
-   "group": "Africa"
+   "group": "Africa",
+   "code": "za"
+  },
+  {
+   "name": "Sudan",
+   "slug": "sudan",
+   "group": "Africa",
+   "code": "sd"
+  },
+  {
+   "name": "Tunisia",
+   "slug": "tunisia",
+   "group": "Africa",
+   "code": "tn"
+  },
+  {
+   "name": "Brazil",
+   "slug": "brazil",
+   "group": "Americas",
+   "code": "br"
+  },
+  {
+   "name": "Canada",
+   "slug": "canada",
+   "group": "Americas",
+   "code": "ca"
+  },
+  {
+   "name": "Chile",
+   "slug": "chile",
+   "group": "Americas",
+   "code": "cl"
+  },
+  {
+   "name": "Colombia",
+   "slug": "colombia",
+   "group": "Americas",
+   "code": "co"
+  },
+  {
+   "name": "Mexico",
+   "slug": "mexico",
+   "group": "Americas",
+   "code": "mx"
+  },
+  {
+   "name": "United States",
+   "slug": "united-states",
+   "group": "Americas",
+   "code": "us"
   }
  ],
  "services": [
@@ -281,13 +546,13 @@
    "slug": "bulk-manpower-recruitment",
    "title": "Bulk Manpower Recruitment",
    "short": "Large-volume hiring for projects and operations that need many workers on a clear timeline.",
-   "best": "Best for employers who need workforce in quantity \u2014 sourced, screened and prepared through one organised pipeline."
+   "best": "Best for employers who need workforce in quantity — sourced, screened and prepared through one organised pipeline."
   },
   {
    "slug": "skilled-workforce-recruitment",
    "title": "Skilled Workforce Recruitment",
    "short": "Trade-tested skilled workers matched to exact job requirements and employer selection criteria.",
-   "best": "Best for employers who need proven tradespeople \u2014 welders, electricians, fabricators and other skilled roles."
+   "best": "Best for employers who need proven tradespeople — welders, electricians, fabricators and other skilled roles."
   },
   {
    "slug": "semi-skilled-workforce",
@@ -425,7 +690,7 @@
   {
    "slug": "rawalpindi",
    "name": "Rawalpindi",
-   "note": "Punjab \u2014 twin city of Islamabad, one of Pakistan's strongest overseas employment hubs"
+   "note": "Punjab — twin city of Islamabad, one of Pakistan's strongest overseas employment hubs"
   },
   {
    "slug": "islamabad",
@@ -435,52 +700,52 @@
   {
    "slug": "lahore",
    "name": "Lahore",
-   "note": "Punjab \u2014 Pakistan's second-largest city with deep trade and technical talent"
+   "note": "Punjab — Pakistan's second-largest city with deep trade and technical talent"
   },
   {
    "slug": "karachi",
    "name": "Karachi",
-   "note": "Sindh \u2014 Pakistan's largest city and industrial centre"
+   "note": "Sindh — Pakistan's largest city and industrial centre"
   },
   {
    "slug": "peshawar",
    "name": "Peshawar",
-   "note": "Khyber Pakhtunkhwa \u2014 known for hardworking construction and general workforce"
+   "note": "Khyber Pakhtunkhwa — known for hardworking construction and general workforce"
   },
   {
    "slug": "multan",
    "name": "Multan",
-   "note": "South Punjab \u2014 a growing source of agricultural, trade and general workers"
+   "note": "South Punjab — a growing source of agricultural, trade and general workers"
   },
   {
    "slug": "faisalabad",
    "name": "Faisalabad",
-   "note": "Punjab \u2014 Pakistan's textile and manufacturing hub"
+   "note": "Punjab — Pakistan's textile and manufacturing hub"
   },
   {
    "slug": "gujranwala",
    "name": "Gujranwala",
-   "note": "Punjab \u2014 known for manufacturing, engineering and trade skills"
+   "note": "Punjab — known for manufacturing, engineering and trade skills"
   },
   {
    "slug": "sialkot",
    "name": "Sialkot",
-   "note": "Punjab \u2014 famous for manufacturing craftsmanship and skilled workers"
+   "note": "Punjab — famous for manufacturing craftsmanship and skilled workers"
   },
   {
    "slug": "quetta",
    "name": "Quetta",
-   "note": "Balochistan \u2014 a key source of construction and general workforce"
+   "note": "Balochistan — a key source of construction and general workforce"
   },
   {
    "slug": "hyderabad",
    "name": "Hyderabad",
-   "note": "Sindh \u2014 a growing pool of technical and general workers"
+   "note": "Sindh — a growing pool of technical and general workers"
   },
   {
    "slug": "bahawalpur",
    "name": "Bahawalpur",
-   "note": "South Punjab \u2014 an emerging source of motivated overseas workers"
+   "note": "South Punjab — an emerging source of motivated overseas workers"
   }
  ],
  "combos": [

@@ -27,10 +27,10 @@ export const PROCESS = [
 type Related = { label: string; href: string };
 
 export default function SeoPage({
-  eyebrow, title, intro, bulletsTitle, bullets, body, related, faq,
+  eyebrow, title, intro, bulletsTitle, bullets, body, related, faq, flag,
 }: {
   eyebrow: string; title: string; intro: string; bulletsTitle: string; bullets: string[];
-  body: string[]; related: Related[]; faq: [string, string][];
+  body: string[]; related: Related[]; faq: [string, string][]; flag?: string;
 }) {
   return (
     <main className="min-h-screen bg-white text-[#17202A]">
@@ -49,6 +49,10 @@ export default function SeoPage({
           </nav>
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-8">
+          {flag && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={flag} alt="" loading="lazy" className="h-10 w-16 rounded-md object-cover ring-1 ring-white/30" />
+          )}
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#D6B25E]">{eyebrow}</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">{title}</h1>
           <p className="mt-4 max-w-2xl text-base text-white/80">{intro}</p>

@@ -19,6 +19,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   return (
     <SeoPage
       eyebrow={`${c.group} Employer Market`}
+      flag={`https://flagcdn.com/w80/${c.code}.png`}
       title={`Recruitment Agency in Pakistan for ${c.name}`}
       intro={`Prime Recruitment Group (PRG) helps employers in ${c.name} hire skilled, semi-skilled and general workforce from Pakistan through a clear, documented recruitment process.`}
       bulletsTitle={`Workforce PRG Can Supply for ${c.name}`}
