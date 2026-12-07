@@ -11,6 +11,7 @@ import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } 
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
 import jobsData from "@/lib/jobs.json";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
+import CookieConsent, { CookieSettingsLink } from "@/components/CookieConsent";
 
 const EMAIL_DISPLAY = "info@prg.com.pk";
 const EMAIL_URL = "mailto:info@prg.com.pk";
@@ -1680,7 +1681,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Vision, Mission & Values</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Why PRG</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Our Team</a></li>
-              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{n.display}</a></span>))}</li><li className="text-slate-400">Social media: to be added</li>
+              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-goldlight" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{n.display}</a></span>))}</li><li className="text-slate-400">Social media: to be added</li>
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -1721,6 +1722,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           <WhatsAppIcon className="h-8 w-8" />
         </WhatsAppChooser>
       </div>
+
+      <CookieConsent />
 
       {countriesOpen && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-brand-950/80 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="all-countries-title" onClick={() => setCountriesOpen(false)}>

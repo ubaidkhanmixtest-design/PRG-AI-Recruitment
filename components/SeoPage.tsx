@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BASE_PATH } from "@/lib/basePath";
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
+import CookieConsent, { CookieSettingsLink } from "@/components/CookieConsent";
 
 export const SITE = "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment";
 
@@ -118,8 +119,10 @@ export default function SeoPage({
       )}
 
       <footer className="bg-[#07182E] py-8 text-center text-sm text-white/70">
-        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-white/90 underline hover:text-[#D6B25E]">{n.display}</a></span>))} · info@prg.com.pk
+        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-white/90 underline hover:text-[#D6B25E]">{n.display}</a></span>))} · info@prg.com.pk · <CookieSettingsLink className="font-bold text-white/90 underline hover:text-[#D6B25E]" />
       </footer>
+
+      <CookieConsent />
     </main>
   );
 }
