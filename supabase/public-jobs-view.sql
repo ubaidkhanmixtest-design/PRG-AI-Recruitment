@@ -1,0 +1,41 @@
+-- ============================================================================
+-- OPTION A (FUTURE) — publish real staff vacancies on the public /jobs page
+-- STATUS: NOT APPLIED. This file is documentation only. Do NOT run it
+-- without review by the PRG admin, because it changes what anonymous
+-- visitors can read from the database.
+--
+-- WHY IT IS NOT APPLIED YET:
+-- The vacancies table is staff-only (RLS policy "staff only access" in
+-- supabase/schema.sql: only authenticated PRG staff can read it). Anonymous
+-- visitors currently cannot read any vacancy row, so the public /jobs page
+-- reads lib/jobs.json instead (Option B), which starts empty on purpose.
+--
+-- WHAT THIS WOULD DO:
+-- A read-only view that exposes ONLY the safe public fields of OPEN
+-- vacancies — job title, country, number of positions and deadline.
+-- It NEVER exposes: employer_id (who the employer is), salary,
+-- requirements, benefits, or internal notes.
+--
+-- TO ENABLE (run in Supabase Dashboard > SQL Editor, as the project owner):
+-- ============================================================================
+-- create or replace view public.public_jobs as
+-- select
+--   id,
+--   title,
+--   country,
+--   quantity as positions,
+--   deadline
+-- from public.vacancies
+-- where status = 'Open';
+--
+-- grant select on public.public_jobs to anon;
+--
+-- -- The view is owned by the creating role and bypasses RLS on the
+-- -- underlying table, which is exactly why the column list above must stay
+-- -- minimal. Re-check the view definition after every schema change.
+-- ============================================================================
+-- AFTER ENABLING:
+-- The /jobs page can fetch from the "public_jobs" view with the anon key
+-- (supabase.from("public_jobs").select("*")) and lib/jobs.json can be
+-- retired. Until then, keep jobs in lib/jobs.json and keep this file
+-- unapplied.

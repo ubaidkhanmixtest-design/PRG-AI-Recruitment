@@ -57,7 +57,8 @@ export type DictKey =
   | "submitDemand" | "exploreServices" | "employerLogin" | "candidatePortal"
   | "staffLogin" | "installApp" | "forCandidates" | "hireWorkforce"
   | "viewAllCountries" | "looking" | "whyChoose" | "process" | "ourTeam"
-  | "privacy" | "terms" | "registerCandidate" | "language" | "menu";
+  | "privacy" | "terms" | "registerCandidate" | "language" | "menu"
+  | "openJobs";
 
 const EN: Record<DictKey, string> = {
   home: "Home", about: "About Us", services: "Our Services", industries: "Industries",
@@ -73,6 +74,7 @@ const EN: Record<DictKey, string> = {
   process: "Simple, Professional Process", ourTeam: "Meet the PRG Team",
   privacy: "Privacy Policy", terms: "Terms and Conditions",
   registerCandidate: "Register Candidate", language: "Language", menu: "Menu",
+  openJobs: "Open Jobs",
 };
 
 type PartialDict = Partial<Record<DictKey, string>>;

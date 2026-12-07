@@ -9,6 +9,7 @@ import AutoTranslate from "@/components/AutoTranslate";
 import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } from "@/lib/i18n";
 
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
+import jobsData from "@/lib/jobs.json";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
 
 const EMAIL_DISPLAY = "info@prg.com.pk";
@@ -287,6 +288,73 @@ const COUNTRY_GROUPS: { region: string; note: string; countries: { name: string;
 
 const ALL_COUNTRIES_COUNT = COUNTRY_GROUPS.reduce((total, group) => total + group.countries.length, 0);
 
+// Public job listings — ONLY real, confirmed open demands (see lib/jobs.json).
+// The file starts empty on purpose: until PRG staff add a real demand, the
+// /jobs page shows an honest empty state. Never invent listings here.
+export type PublicJob = {
+  id: string;
+  title: string;
+  trade: string;
+  country: string;
+  countryCode: string;
+  industry: string;
+  positions?: number;
+  deadline?: string;
+};
+const PUBLIC_JOBS: PublicJob[] = (jobsData as { jobs?: PublicJob[] }).jobs ?? [];
+const JOB_INDUSTRIES = SECTORS.map((s) => s.title);
+
+// Remember the job a visitor applied for, so the Quick Apply form on the
+// homepage can pre-fill its trade and country. Cleared after one read.
+function applyForJob(job: PublicJob) {
+  try {
+    window.sessionStorage.setItem("prg-apply-job", JSON.stringify({ trade: job.trade, country: job.country, title: job.title }));
+  } catch {}
+}
+
+function JobCard({ job }: { job: PublicJob }) {
+  return (
+    <article className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-premium">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-lg font-black leading-snug text-brand-950">{job.title}</h3>
+        <span className="shrink-0 rounded-full bg-mist px-3 py-1 text-xs font-extrabold text-brand-950 ring-1 ring-slate-200">{job.industry}</span>
+      </div>
+      <p className="mt-3 flex items-center gap-2 text-sm font-bold text-slate-600">
+        <Flag code={job.countryCode} name={job.country} className="h-5 w-7" />
+        {job.country}
+      </p>
+      <p className="mt-1 text-sm text-slate-600">Trade: <strong className="text-brand-950">{job.trade}</strong></p>
+      <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold text-slate-500">
+        {typeof job.positions === "number" && job.positions > 0 && (
+          <span className="rounded-full bg-mist px-3 py-1 ring-1 ring-slate-200">{job.positions} position{job.positions === 1 ? "" : "s"}</span>
+        )}
+        {job.deadline && (
+          <span className="rounded-full bg-mist px-3 py-1 ring-1 ring-slate-200">Apply by {job.deadline}</span>
+        )}
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <a href={`${BASE_PATH}/#quick-apply`} onClick={() => applyForJob(job)} className="btn-gold px-6">Apply Now →</a>
+        <a href={`${BASE_PATH}/candidate-portal`} className="btn-navy px-6">Candidate Portal</a>
+      </div>
+    </article>
+  );
+}
+
+function JobsEmptyState() {
+  return (
+    <div className="rounded-[2rem] border border-slate-200 bg-mist p-8 shadow-card sm:p-10">
+      <p className="eyebrow">No Open Positions Right Now</p>
+      <h3 className="mt-3 text-2xl font-black tracking-tight text-brand-950 sm:text-3xl">No open positions listed right now.</h3>
+      <p className="mt-3 max-w-2xl leading-7 text-slate-600">PRG lists only real open positions from confirmed employer demands — nothing is invented here. Do not wait for a listing: send your profile now and PRG will contact you the moment a matching demand arrives.</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a href={`${BASE_PATH}/#quick-apply`} className="btn-gold px-7">Apply in 1 Minute →</a>
+        <a href={`${BASE_PATH}/employers`} className="btn-navy px-7">Submit a Demand →</a>
+        <a href={`${BASE_PATH}/candidate-portal`} className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-extrabold text-brand-950 hover:border-gold/60">Candidate Portal →</a>
+      </div>
+    </div>
+  );
+}
+
 const PROCESS = [
   ["Employer Submits Demand", "The employer submits the manpower demand with positions, quantity, salary and terms."],
   ["PRG Reviews Requirements", "PRG reviews the job requirements, destination country and selection criteria."],
@@ -351,7 +419,7 @@ const TEAM_MEMBERS: { name: string; designation: string; photo: string; role?: s
 
 type MenuKey = "services" | "sectors" | "countries" | "resources" | "jobseekers" | null;
 
-export type PublicPage = "home" | "about" | "services" | "industries" | "countries" | "resources" | "employers" | "job-seekers" | "contact";
+export type PublicPage = "home" | "about" | "services" | "industries" | "countries" | "resources" | "employers" | "job-seekers" | "contact" | "jobs";
 export type HubLinks = { title: string; intro: string; links: { label: string; href: string }[] };
 const PAGE_META: Record<Exclude<PublicPage, "home">, { crumb: string; title: string; intro: string }> = {
   about: { crumb: "About Us", title: "About Prime Recruitment Group", intro: "International overseas recruitment, coordinated from Pakistan — with a transparent process from demand to deployment." },
@@ -362,6 +430,7 @@ const PAGE_META: Record<Exclude<PublicPage, "home">, { crumb: string; title: str
   employers: { crumb: "For Employers", title: "For Employers", intro: "Submit your manpower demand with confidence, or sign in to the employer portal." },
   "job-seekers": { crumb: "For Job Seekers", title: "For Job Seekers", intro: "Register your trade for overseas opportunities." },
   contact: { crumb: "Contact Us", title: "Contact PRG", intro: "Employers, candidates and staff — start in the right place." },
+  jobs: { crumb: "Open Jobs", title: "Open Jobs — Work Abroad with PRG", intro: "Current open positions from real employer demands. Apply in 1 minute — no account needed." },
 };
 
 export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "home", hub }: { sb: any; demoMode?: boolean; onOpenDemo?: () => void; page?: PublicPage; hub?: HubLinks }) {
@@ -414,6 +483,9 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
   const [activeRegion, setActiveRegion] = useState("All");
   const [homeRegion, setHomeRegion] = useState("Gulf");
   const [pageRegion, setPageRegion] = useState("Gulf");
+  const [jobSearch, setJobSearch] = useState("");
+  const [jobCountry, setJobCountry] = useState("All");
+  const [jobIndustry, setJobIndustry] = useState("All");
   const toggleReadiness = (item: string) =>
     setReadiness((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
   const openLogin = () => { setMobileOpen(false); setOpenMenu(null); setLoginOpen(true); };
@@ -466,6 +538,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       key: "jobseekers", label: "Job Seekers", heading: "For job seekers",
       intro: "Register your trade, track your application and stay safe from recruitment scams.",
       links: [
+        { label: "Open Jobs", href: `${BASE_PATH}/jobs`, text: "See current open positions and apply in 1 minute." },
         { label: "Candidate Portal", href: `${BASE_PATH}/candidate-portal`, text: "Sign in or create your candidate account, complete your profile and track your application." },
         { label: "Candidate Registration", href: `${BASE_PATH}/job-seekers`, text: "Register your trade, experience and preferred country." },
         { label: "Candidate document checklist", href: `${BASE_PATH}/resources`, text: "Keep essential documents ready." },
@@ -516,6 +589,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
                 </button>
               ))}
+              <a className="nav-link" href={`${BASE_PATH}/jobs`} onMouseEnter={() => setOpenMenu(null)}>{t("openJobs")}</a>
               <a className="nav-link" href={`${BASE_PATH}/contact`} onMouseEnter={() => setOpenMenu(null)}>{t("contact")}</a>
             </nav>
             <div className="flex shrink-0 items-center gap-2">
@@ -569,7 +643,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     </div>
                   </details>
                 ))}
-                {[["Home", `${BASE_PATH}/`], ["About Us", `${BASE_PATH}/about`], ["Employers", `${BASE_PATH}/employers`], ["Vision & Mission", `${BASE_PATH}/about`], ["Our Process", `${BASE_PATH}/services`], ["Why PRG", `${BASE_PATH}/about`], ["Our Team", `${BASE_PATH}/about`], ["Contact Us", `${BASE_PATH}/contact`]].map(([label, href]) => (
+                {[["Home", `${BASE_PATH}/`], ["About Us", `${BASE_PATH}/about`], ["Open Jobs", `${BASE_PATH}/jobs`], ["Employers", `${BASE_PATH}/employers`], ["Vision & Mission", `${BASE_PATH}/about`], ["Our Process", `${BASE_PATH}/services`], ["Why PRG", `${BASE_PATH}/about`], ["Our Team", `${BASE_PATH}/about`], ["Contact Us", `${BASE_PATH}/contact`]].map(([label, href]) => (
                   <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-white/10 px-4 py-3 font-extrabold text-white hover:bg-white/10">{label}</a>
                 ))}
                 <div className="mt-2 grid grid-cols-2 gap-2">
@@ -709,12 +783,40 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 { title: "For Employers", text: "Submit a manpower demand or sign in to the employer portal.", href: "/employers" },
                 { title: "For Job Seekers", text: "Register your trade and prepare for overseas opportunities.", href: "/job-seekers" },
                 { title: "Contact Us", text: "Email, WhatsApp and the right starting point for everyone.", href: "/contact" },
+                { title: "Open Jobs", text: "See current open positions and apply in 1 minute.", href: "/jobs" },
               ].map((card) => (
                 <a key={card.href} href={`${BASE_PATH}${card.href}`} className="group rounded-3xl border border-slate-200 bg-mist p-6 shadow-card transition hover:-translate-y-1 hover:border-gold/60 hover:shadow-premium">
                   <span className="block text-lg font-black text-brand-950 group-hover:text-golddark">{card.title} →</span>
                   <span className="mt-2 block text-sm leading-6 text-slate-600">{card.text}</span>
                 </a>
               ))}
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* Open jobs preview on the homepage */}
+        {page === "home" && (
+        <section className="bg-white py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Open Jobs</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Work abroad — current openings.</h2>
+              <p className="mt-4 leading-7 text-slate-600">Real open positions from employer demands. Applying does not guarantee selection or deployment.</p>
+            </div>
+            <div className="mt-9">
+              {PUBLIC_JOBS.length === 0 ? (
+                <JobsEmptyState />
+              ) : (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {PUBLIC_JOBS.slice(0, 3).map((job) => <JobCard key={job.id} job={job} />)}
+                  </div>
+                  <div className="mt-7">
+                    <a href={`${BASE_PATH}/jobs`} className="btn-navy px-7">View All Open Jobs ({PUBLIC_JOBS.length}) →</a>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -1038,6 +1140,73 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 </div>
               </article>
             </div>
+          </div>
+        </section>
+        )}
+
+        {/* Open Jobs page — search + filters + honest empty state */}
+        {page === "jobs" && (
+        <section className="bg-white py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {PUBLIC_JOBS.length > 0 && (
+            <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
+              <div>
+                <label htmlFor="jobSearch">Search jobs</label>
+                <input id="jobSearch" value={jobSearch} onChange={(e) => setJobSearch(e.target.value)} placeholder="Search by job title or trade…" autoComplete="off" />
+              </div>
+              <div>
+                <label htmlFor="jobCountry">Country</label>
+                <select id="jobCountry" value={jobCountry} onChange={(e) => setJobCountry(e.target.value)}>
+                  <option value="All">All countries</option>
+                  {COUNTRY_GROUPS.flatMap((g) => g.countries).map((c) => <option key={c.slug} value={c.name}>{c.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="jobIndustry">Industry</label>
+                <select id="jobIndustry" value={jobIndustry} onChange={(e) => setJobIndustry(e.target.value)}>
+                  <option value="All">All industries</option>
+                  {JOB_INDUSTRIES.map((ind) => <option key={ind} value={ind}>{ind}</option>)}
+                </select>
+              </div>
+            </div>
+            )}
+            {(() => {
+              const q = jobSearch.trim().toLowerCase();
+              const filtered = PUBLIC_JOBS.filter((job) =>
+                (jobCountry === "All" || job.country === jobCountry) &&
+                (jobIndustry === "All" || job.industry === jobIndustry) &&
+                (q === "" || `${job.title} ${job.trade} ${job.country} ${job.industry}`.toLowerCase().includes(q))
+              );
+              if (PUBLIC_JOBS.length === 0) {
+                return <div className="mt-8"><JobsEmptyState /></div>;
+              }
+              if (filtered.length === 0) {
+                return (
+                  <div className="mt-8 rounded-[2rem] border border-slate-200 bg-mist p-8 shadow-card">
+                    <h3 className="text-2xl font-black text-brand-950">No open positions match your search.</h3>
+                    <p className="mt-3 leading-7 text-slate-600">Try a different keyword, country or industry — or submit your profile and PRG will contact you when a matching demand arrives.</p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <button type="button" onClick={() => { setJobSearch(""); setJobCountry("All"); setJobIndustry("All"); }} className="btn-navy px-7">Clear Filters</button>
+                      <a href={`${BASE_PATH}/#quick-apply`} className="btn-gold px-7">Apply in 1 Minute →</a>
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <>
+                  <p className="mt-8 text-sm font-bold text-slate-600">{filtered.length} open position{filtered.length === 1 ? "" : "s"}</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {filtered.map((job) => <JobCard key={job.id} job={job} />)}
+                  </div>
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-brand-950 p-6 text-white shadow-premium sm:px-8">
+                    <p className="text-lg font-black">Are you hiring?</p>
+                    <p className="max-w-xl text-sm leading-6 text-slate-300">Submit your manpower demand and PRG will source, screen and shortlist for you.</p>
+                    <a href={`${BASE_PATH}/employers`} className="btn-gold px-7">Submit a Demand →</a>
+                  </div>
+                </>
+              );
+            })()}
+            <p className="mt-8 text-sm leading-6 text-slate-500">Only real open positions from confirmed employer demands are listed here. Applying does not guarantee selection or deployment, and PRG never charges candidates for job placement. Beware of anyone asking for payment for a job — see our anti-fraud guidance on the Resources page.</p>
           </div>
         </section>
         )}
@@ -1678,6 +1847,20 @@ function QuickApplyForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
   const [waText, setWaText] = useState("");
   const set = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
   const allCountries = COUNTRY_GROUPS.flatMap((g) => g.countries);
+  // Pre-fill trade + country when the visitor clicked "Apply" on a job card.
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem("prg-apply-job");
+      if (!raw) return;
+      window.sessionStorage.removeItem("prg-apply-job");
+      const picked = JSON.parse(raw) as { trade?: string; country?: string };
+      setForm((prev) => ({
+        ...prev,
+        trade: picked.trade && TRADES.includes(picked.trade) ? picked.trade : prev.trade,
+        country: picked.country && allCountries.some((c) => c.name === picked.country) ? picked.country : prev.country,
+      }));
+    } catch {}
+  }, []);
 
   const submit = async (e: any) => {
     e.preventDefault();
