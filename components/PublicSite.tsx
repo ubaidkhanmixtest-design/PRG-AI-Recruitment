@@ -481,10 +481,10 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       <header className="sticky top-0 z-40 shadow-[0_18px_45px_rgba(7,24,46,0.22)]" onMouseLeave={() => setOpenMenu(null)} onKeyDown={(e) => { if (e.key === "Escape") closeMenus(); }}>
         <div className="bg-brand-900 text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] font-bold sm:px-6 sm:text-xs lg:px-8">
-            <span className="truncate">Overseas Manpower Recruitment from Pakistan</span>
+            <span className="min-w-0 truncate">Overseas Manpower Recruitment from Pakistan</span>
             <span className="flex shrink-0 items-center gap-2 sm:gap-3">
               <LanguageSelector lang={lang} detected={detectedLang} onChange={changeLang} />
-              <InstallAppButton className="rounded-full bg-gold px-3 py-1 font-extrabold text-brand-950 transition hover:bg-goldlight" />
+              <InstallAppButton className="rounded-full bg-gold px-3 py-1 font-extrabold text-brand-950 transition hover:bg-goldlight max-sm:hidden" />
               <a href={`${BASE_PATH}/job-seekers`} className="hidden hover:text-goldlight sm:inline">{t("forCandidates")}</a>
               {demoMode && onOpenDemo
                 ? <button onClick={onOpenDemo} className="hover:text-goldlight">Staff Demo</button>
@@ -521,7 +521,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="flex shrink-0 items-center gap-2">
               <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 2xl:inline-flex">{t("employerLogin")}</a>
               <a href={`${BASE_PATH}/employers`} className="btn-gold hidden sm:inline-flex">{t("submitDemand")}</a>
-              <InstallAppButton className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:px-3 sm:text-sm xl:hidden" />
+              <InstallAppButton className="hidden min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:inline-flex sm:px-3 sm:text-sm xl:hidden" />
               <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-2.5 text-sm font-bold text-white sm:px-3 xl:hidden"
                 onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ {t("menu")}</button>
             </div>
@@ -653,7 +653,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   </div>
                   <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-[#EFE7D8] ring-1 ring-gold/40">7 clear stages</span>
                 </div>
-                <div className="mt-6 grid grid-cols-4 gap-2" role="tablist" aria-label="Employer journey stages">
+                <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Employer journey stages">
                   {PROCESS.map(([title], i) => (
                     <button key={title} type="button" role="tab" aria-selected={activeStage === i} onClick={() => setActiveStage(i)}
                       className={`min-h-[52px] rounded-2xl px-2 py-2 text-left ring-1 transition ${activeStage === i ? "bg-white text-brand-950 ring-gold" : "bg-brand-950/45 text-slate-100 ring-white/10 hover:bg-white/10"}`}>
@@ -1109,7 +1109,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 </button>
               ))}
             </div>
-            <div className="grid items-center gap-6 p-7 sm:p-10 lg:grid-cols-[auto_1fr_auto]" role="tabpanel" aria-live="polite">
+            <div className="grid items-center gap-6 p-5 sm:p-10 lg:grid-cols-[auto_1fr_auto]" role="tabpanel" aria-live="polite">
               <span className="flex h-20 w-20 items-center justify-center rounded-[1.6rem] bg-gradient-to-br from-brand-900 to-golddark text-3xl font-black text-white shadow-premium">{activeStage + 1}</span>
               <div>
                 <p className="eyebrow">Stage {activeStage + 1} of 7</p>
@@ -1531,8 +1531,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       {!loginOpen && (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-brand-950/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(6,26,48,0.28)] backdrop-blur lg:hidden" aria-label="Quick actions">
           <div className="mx-auto grid max-w-xl grid-cols-2 gap-2">
-            <a href={`${BASE_PATH}/employers`} className="btn-gold w-full px-3">{t("hireWorkforce")}</a>
-            <a href={`${BASE_PATH}/job-seekers`} className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-900 px-3 py-2.5 text-center text-sm font-extrabold text-white shadow-sm hover:bg-gold">Register as Candidate</a>
+            <a href={`${BASE_PATH}/employers`} className="btn-gold w-full px-2 text-[13px] leading-5">{t("hireWorkforce")}</a>
+            <a href={`${BASE_PATH}/job-seekers`} className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-900 px-2 py-2.5 text-center text-[13px] font-extrabold leading-5 text-white shadow-sm hover:bg-gold">Register as Candidate</a>
           </div>
         </nav>
       )}
@@ -1997,8 +1997,8 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       <h3 className="mt-2 text-2xl font-black text-brand-950">Submit your manpower requirement</h3>
       <ol className="mt-6 grid grid-cols-5 gap-1" aria-label="Demand form progress">
         {steps.map((label, i) => (
-          <li key={label}><button type="button" disabled={i > step} onClick={() => i < step && setStep(i)} aria-current={step === i ? "step" : undefined}
-            className={`min-h-[52px] w-full rounded-xl px-1 py-2 text-[10px] font-extrabold leading-3 ring-1 sm:text-xs ${step === i ? "bg-brand-950 text-white ring-gold" : i < step ? "bg-[#FBF8F1] text-brand-950 ring-gold/40" : "bg-mist text-slate-500 ring-slate-200"}`}>{i + 1}. {label}</button></li>
+          <li key={label}><button type="button" disabled={i > step} onClick={() => i < step && setStep(i)} aria-current={step === i ? "step" : undefined} aria-label={`Step ${i + 1}: ${label}`}
+            className={`min-h-[52px] w-full rounded-xl px-1 py-2 text-[10px] font-extrabold leading-3 ring-1 sm:text-xs ${step === i ? "bg-brand-950 text-white ring-gold" : i < step ? "bg-[#FBF8F1] text-brand-950 ring-gold/40" : "bg-mist text-slate-500 ring-slate-200"}`}><span className="hidden sm:inline">{i + 1}. {label}</span><span className="sm:hidden" aria-hidden="true">{i + 1}</span></button></li>
         ))}
       </ol>
 

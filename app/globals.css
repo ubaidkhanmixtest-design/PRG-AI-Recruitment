@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; }
+/* Safety net: never allow a stray wide element to create a horizontal
+   scrollbar on phones. `clip` (unlike `hidden`) keeps the sticky header working. */
+html, body { overflow-x: clip; }
 body { @apply bg-white text-charcoal antialiased; font-family: Inter, ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 ::selection { background: #B08D57; color: #07182E; }
 

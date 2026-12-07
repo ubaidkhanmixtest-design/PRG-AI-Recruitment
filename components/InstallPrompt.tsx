@@ -193,7 +193,7 @@ export default function InstallPrompt() {
         <div
           role="region"
           aria-label="Install PRG app"
-          className="fixed inset-x-3 bottom-[calc(4.9rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-2xl border border-[#B08D57]/50 bg-[#07182E] p-4 text-white shadow-2xl sm:inset-x-auto sm:right-5 sm:mx-0 lg:bottom-5"
+          className="fixed inset-x-3 bottom-[calc(4.9rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-2xl border border-[#B08D57]/50 bg-[#07182E] p-4 text-white shadow-2xl max-sm:right-20 sm:inset-x-auto sm:right-24 sm:mx-0 lg:bottom-5"
         >
           <div className="flex items-start gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -203,7 +203,7 @@ export default function InstallPrompt() {
               <p className="mt-0.5 text-xs leading-5 text-slate-300">
                 Add Prime Recruitment Group to your home screen for quick access.
               </p>
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={bannerInstall}
