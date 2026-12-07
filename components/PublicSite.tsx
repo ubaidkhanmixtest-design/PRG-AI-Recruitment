@@ -10,8 +10,8 @@ import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } 
 
 const WHATSAPP_DISPLAY = "+92 310 5415474";
 const WHATSAPP_URL = "https://wa.me/923105415474";
-const EMAIL_DISPLAY = "Ubaidullah15301@gmail.com";
-const EMAIL_URL = "mailto:ubaidullah15301@gmail.com";
+const EMAIL_DISPLAY = "info@prg.com.pk";
+const EMAIL_URL = "mailto:info@prg.com.pk";
 
 function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (

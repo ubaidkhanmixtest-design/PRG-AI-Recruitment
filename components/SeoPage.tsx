@@ -111,7 +111,7 @@ export default function SeoPage({
       )}
 
       <footer className="bg-[#07182E] py-8 text-center text-sm text-white/70">
-        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp +92 310 5415474 · Ubaidullah15301@gmail.com
+        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp +92 310 5415474 · info@prg.com.pk
       </footer>
     </main>
   );
