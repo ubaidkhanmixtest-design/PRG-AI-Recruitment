@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_PATH } from "@/lib/basePath";
+import { useId } from "react";
 
 type LogoProps = {
   tone?: "dark" | "light";
@@ -10,39 +10,86 @@ type LogoProps = {
 };
 
 /**
- * PRG logo — replace this one file (public/prg-logo.svg) to change the logo
- * everywhere on the site. The SVG embeds the selected logo artwork, so the
- * file stays plain text. The logo artwork has a white background, so on
- * dark surfaces (tone="light": header, footer, login, staff sidebar) it is
- * shown inside a white rounded badge; on light surfaces (tone="dark") it is
- * shown directly. The previous temporary wordmark logo is kept in
- * components/LogoLegacy.tsx so it can be restored with a one-line change.
+ * Temporary PRG logo — Concept 2 "Prime Wordmark".
+ * Clean lowercase "prime" with an original flowing navy-to-antique-gold
+ * wing/swoosh at the upper right. Kept in one component so the owner can
+ * swap the final logo later without touching every screen.
  */
 export default function Logo({
   tone = "dark",
   size = "default",
+  showTagline = true,
   className = "",
 }: LogoProps) {
+  const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const light = tone === "light";
 
-  const heights = {
-    compact: "h-9",
-    default: "h-16",
-    large: "h-24",
+  const sizes = {
+    compact: {
+      word: "text-[28px] leading-[0.95]",
+      wing: "h-9 w-[58px] -ml-1 -mt-2",
+      tagline: "text-[7px] tracking-[0.24em]",
+      width: "w-[148px]",
+    },
+    default: {
+      word: "text-[38px] leading-[0.95]",
+      wing: "h-12 w-[78px] -ml-1 -mt-3",
+      tagline: "text-[8px] tracking-[0.28em]",
+      width: "w-[196px]",
+    },
+    large: {
+      word: "text-[48px] leading-[0.95]",
+      wing: "h-14 w-[94px] -ml-1 -mt-3",
+      tagline: "text-[9px] tracking-[0.3em]",
+      width: "w-[238px]",
+    },
   }[size];
 
   return (
     <span
-      className={`inline-flex max-w-full items-center ${light ? "rounded-xl bg-white px-2.5 py-1.5 shadow-sm" : ""} ${className}`}
+      className={`inline-flex max-w-full flex-col ${sizes.width} ${className}`}
       role="img"
       aria-label="Prime Recruitment Group (PRG)"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`${BASE_PATH}/prg-logo.svg`}
-        alt="Prime Recruitment Group"
-        className={`${heights} w-auto max-w-full`}
-      />
+      <span className="flex items-start" aria-hidden="true">
+        <span
+          className={`${sizes.word} font-light lowercase tracking-[-0.045em] ${
+            light ? "text-white" : "text-brand-950"
+          }`}
+        >
+          prime
+        </span>
+        <svg
+          className={`${sizes.wing} shrink-0 overflow-visible`}
+          viewBox="0 0 140 100"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0.35">
+              <stop offset="0" stopColor={light ? "#D6B25E" : "#07182E"} />
+              <stop offset="0.55" stopColor="#B08D57" />
+              <stop offset="1" stopColor="#D6B25E" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M24 24c42-18 84-8 116 28-36-14-68-12-98 6 30 0 54 12 70 36-28-26-62-36-102-30 20-14 25-27 14-40Z"
+            fill={`url(#${gradientId})`}
+            transform="translate(-14 -8) scale(0.96)"
+          />
+        </svg>
+      </span>
+      {showTagline && (
+        <span
+          aria-hidden="true"
+          className={`${sizes.tagline} mt-1 whitespace-nowrap font-bold uppercase ${
+            light ? "text-slate-300" : "text-slate-500"
+          }`}
+        >
+          Recruitment Group · PRG
+        </span>
+      )}
     </span>
   );
 }
