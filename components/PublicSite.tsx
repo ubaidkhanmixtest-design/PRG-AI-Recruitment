@@ -923,7 +923,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           </div>
 
           <div className="mt-9 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
-            <div className="flex gap-2 overflow-x-auto border-b border-slate-200 bg-slate-50 p-3" role="tablist" aria-label="Employer services">
+            <div className="flex flex-wrap gap-2 border-b border-slate-200 bg-slate-50 p-3" role="tablist" aria-label="Employer services">
               {SERVICES.map((service, i) => (
                 <button key={service.id} type="button" role="tab" aria-selected={activeService === i}
                   onClick={() => setActiveService(i)}
