@@ -570,29 +570,6 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         <div className="relative border-b border-white/10 bg-brand-950/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <a href={`${BASE_PATH}/`} className="shrink-0" aria-label="Prime Recruitment Group home"><Logo tone="light" size="compact" /></a>
-            <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] xl:flex" aria-label="Main navigation">
-              <a className="nav-link" href={`${BASE_PATH}/`} onMouseEnter={() => setOpenMenu(null)}>{t("home")}</a>
-              <a className="nav-link" href={`${BASE_PATH}/about`} onMouseEnter={() => setOpenMenu(null)}>{t("about")}</a>
-              {menus.filter((menu) => menu.key !== "jobseekers").map((menu) => (
-                <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
-                  onMouseEnter={() => setOpenMenu(menu.key)}
-                  onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
-                  className={`nav-link ${openMenu === menu.key ? "bg-white !text-brand-950 hover:bg-white" : ""}`}>
-                  {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
-                </button>
-              ))}
-              <a className="nav-link" href={`${BASE_PATH}/employers`} onMouseEnter={() => setOpenMenu(null)}>{t("employers")}</a>
-              {menus.filter((menu) => menu.key === "jobseekers").map((menu) => (
-                <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
-                  onMouseEnter={() => setOpenMenu(menu.key)}
-                  onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
-                  className={`nav-link ${openMenu === menu.key ? "bg-white !text-brand-950 hover:bg-white" : ""}`}>
-                  {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
-                </button>
-              ))}
-              <a className="nav-link" href={`${BASE_PATH}/jobs`} onMouseEnter={() => setOpenMenu(null)}>{t("openJobs")}</a>
-              <a className="nav-link" href={`${BASE_PATH}/contact`} onMouseEnter={() => setOpenMenu(null)}>{t("contact")}</a>
-            </nav>
             <div className="flex shrink-0 items-center gap-2">
               <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 2xl:inline-flex">{t("employerLogin")}</a>
               <a href={`${BASE_PATH}/employers`} className="btn-gold hidden sm:inline-flex">{t("submitDemand")}</a>
@@ -601,6 +578,30 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ {t("menu")}</button>
             </div>
           </div>
+
+          <nav className="mx-auto hidden max-w-7xl items-center justify-center gap-1 border-t border-white/10 px-4 py-1.5 sm:px-6 lg:px-8 xl:flex" aria-label="Main navigation">
+            <a className="nav-link" href={`${BASE_PATH}/`} onMouseEnter={() => setOpenMenu(null)}>{t("home")}</a>
+            <a className="nav-link" href={`${BASE_PATH}/about`} onMouseEnter={() => setOpenMenu(null)}>{t("about")}</a>
+            {menus.filter((menu) => menu.key !== "jobseekers").map((menu) => (
+              <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
+                onMouseEnter={() => setOpenMenu(menu.key)}
+                onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
+                className={`nav-link ${openMenu === menu.key ? "bg-white !text-brand-950 hover:bg-white" : ""}`}>
+                {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
+              </button>
+            ))}
+            <a className="nav-link" href={`${BASE_PATH}/employers`} onMouseEnter={() => setOpenMenu(null)}>{t("employers")}</a>
+            {menus.filter((menu) => menu.key === "jobseekers").map((menu) => (
+              <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
+                onMouseEnter={() => setOpenMenu(menu.key)}
+                onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
+                className={`nav-link ${openMenu === menu.key ? "bg-white !text-brand-950 hover:bg-white" : ""}`}>
+                {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
+              </button>
+            ))}
+            <a className="nav-link" href={`${BASE_PATH}/jobs`} onMouseEnter={() => setOpenMenu(null)}>{t("openJobs")}</a>
+            <a className="nav-link" href={`${BASE_PATH}/contact`} onMouseEnter={() => setOpenMenu(null)}>{t("contact")}</a>
+          </nav>
 
           {openMenu && (
             <div className="absolute inset-x-0 top-full hidden border-b border-slate-200 bg-white shadow-premium xl:block">
