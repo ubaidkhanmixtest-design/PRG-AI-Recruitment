@@ -27,6 +27,20 @@ function isDismissedRecently() {
   }
 }
 
+// The cookie banner (bottom-left, z-50) and the install banner (bottom-left
+// on mobile, z-40) would sit on top of each other on a first visit, hiding
+// the install banner's buttons. Only show the install banner once the
+// visitor has already answered the cookie banner, so the two can never
+// appear together. The header/footer "Install App" button still works
+// any time — it opens the install help modal directly.
+function hasCookieChoice() {
+  try {
+    return window.localStorage.getItem("prg-cookie-consent") !== null;
+  } catch {
+    return false;
+  }
+}
+
 function detectPlatform(): Platform {
   const ua = window.navigator.userAgent;
   // iPadOS 13+ reports as Macintosh; touch points give it away.
@@ -102,7 +116,7 @@ export default function InstallPrompt() {
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
-      if (!isStandalone() && !isDismissedRecently()) setVisible(true);
+      if (!isStandalone() && !isDismissedRecently() && hasCookieChoice()) setVisible(true);
     };
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
 
@@ -120,7 +134,7 @@ export default function InstallPrompt() {
     // Show the banner reliably. Chrome may delay or never fire
     // beforeinstallprompt, so do not wait for it.
     let timer: number | undefined;
-    if (!standalone && !isDismissedRecently()) {
+    if (!standalone && !isDismissedRecently() && hasCookieChoice()) {
       timer = window.setTimeout(() => setVisible(true), 600);
     }
 
