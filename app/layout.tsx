@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   manifest: `${BASE_PATH}/manifest.webmanifest`,
   icons: {
     icon: [
+      { url: `${BASE_PATH}/prg-favicon.svg`, type: "image/svg+xml" },
       { url: `${BASE_PATH}/icons/icon-192.png`, type: "image/png", sizes: "192x192" },
       { url: `${BASE_PATH}/icons/icon-512.png`, type: "image/png", sizes: "512x512" },
-      { url: `${BASE_PATH}/icon.svg`, type: "image/svg+xml" },
     ],
-    shortcut: [`${BASE_PATH}/icons/icon-192.png`],
+    shortcut: [`${BASE_PATH}/prg-favicon.svg`],
     apple: [{ url: `${BASE_PATH}/icons/apple-touch-icon.png`, type: "image/png", sizes: "180x180" }],
   },
   appleWebApp: {
@@ -76,7 +76,7 @@ const structuredData = {
       name: "Prime Recruitment Group",
       alternateName: "PRG",
       url: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment",
-      logo: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/icon.svg",
+      logo: "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/prg-logo.svg",
       description:
         "Overseas manpower recruitment from Pakistan for construction, manufacturing, hospitality and skilled and general workforce roles.",
       areaServed: ["Saudi Arabia", "Bulgaria", "Serbia", "Turkey"],

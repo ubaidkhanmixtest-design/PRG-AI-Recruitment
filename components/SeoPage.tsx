@@ -3,6 +3,7 @@ import { BASE_PATH } from "@/lib/basePath";
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
 import CookieConsent, { CookieSettingsLink } from "@/components/CookieConsent";
+import Logo from "@/components/Logo";
 
 export const SITE = "https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment";
 
@@ -38,7 +39,7 @@ export default function SeoPage({
     <main className="min-h-screen bg-white text-[#17202A]">
       <header className="bg-[#07182E] text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <Link href={`${BASE_PATH}/`} className="text-lg font-black tracking-tight">prime <span className="text-[#D6B25E]">PRG</span></Link>
+          <Link href={`${BASE_PATH}/`} aria-label="Prime Recruitment Group home"><Logo tone="light" size="compact" /></Link>
           <nav className="flex flex-wrap gap-4 text-sm font-semibold">
             <Link href={`${BASE_PATH}/`} className="hover:text-[#D6B25E]">Home</Link>
             <Link href={`${BASE_PATH}/countries/`} className="hover:text-[#D6B25E]">Countries</Link>
