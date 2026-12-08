@@ -120,7 +120,7 @@ export default function SeoPage({
       )}
 
       <footer className="bg-[#07182E] py-8 text-center text-sm text-white/70">
-        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-white/90 underline hover:text-[#D6B25E]">{n.display}</a></span>))} · info@prg.com.pk · <CookieSettingsLink className="font-bold text-white/90 underline hover:text-[#D6B25E]" />
+        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-white/90 underline hover:text-[#D6B25E]">{n.display}</a></span>))} · info@prg.com.pk · <CookieSettingsLink className="font-bold text-white/90 underline hover:text-[#D6B25E]" /> · TikTok: <a href="https://www.tiktok.com/@primerecruitmentgroup" target="_blank" rel="noreferrer" className="font-bold text-white/90 underline hover:text-[#D6B25E]">@primerecruitmentgroup</a> · Instagram: <a href="https://www.instagram.com/prime_recruitmentgroup" target="_blank" rel="noreferrer" className="font-bold text-white/90 underline hover:text-[#D6B25E]">prime_recruitmentgroup</a>
       </footer>
 
       <CookieConsent />
