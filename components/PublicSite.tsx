@@ -11,6 +11,7 @@ import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } 
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
 import jobsData from "@/lib/jobs.json";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
+import { TIKTOK_URL, INSTAGRAM_URL, TikTokIcon, InstagramIcon } from "@/components/SocialIcons";
 import CookieConsent, { CookieSettingsLink } from "@/components/CookieConsent";
 
 const EMAIL_DISPLAY = "info@prg.com.pk";
@@ -1694,7 +1695,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Vision, Mission & Values</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Why PRG</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Our Team</a></li>
-              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-goldlight" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{n.display}</a></span>))}</li><li className="text-slate-400">Social media: to be added</li>
+              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-goldlight" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{n.display}</a></span>))}</li><li><span className="flex items-center gap-2"><span>Follow us:</span><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-gold hover:text-brand-950"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-gold hover:text-brand-950"><InstagramIcon className="h-5 w-5" /></a></span></li>
             </ul>
             <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
