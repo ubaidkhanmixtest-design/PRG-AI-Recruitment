@@ -2,20 +2,39 @@ import { test, expect, Page } from "@playwright/test";
 
 // Read-only smoke tests. No form submission, no account creation, no sign-in.
 
+// The header's "Employer Login" button only shows at 2xl width (1536px+),
+// so run these at a 1920px desktop viewport, like the laptop the site is
+// checked on. (The nav itself shows from xl/1280px.)
+test.use({ viewport: { width: 1920, height: 1080 } });
+
 function collectConsoleErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text());
+    if (msg.type() !== "error") return;
+    // Ignore failed resource loads: this VM's test browser cannot reach
+    // the internet at all (its proxy CONNECT always fails), so external
+    // assets (fonts, flags, images) fail here but load fine on the live
+    // site. Real JS errors still fail the test.
+    if (/Failed to load resource|ERR_TUNNEL|ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED/.test(msg.text())) return;
+    errors.push(msg.text());
   });
   page.on("pageerror", (err) => errors.push(String(err)));
   return errors;
 }
 
 test.beforeEach(async ({ page }) => {
-  // Start every test in English (main language), regardless of prior choice.
+  // This VM's test browser cannot reach the internet (its proxy CONNECT
+  // always fails), so Supabase auth calls from the page would hang and
+  // the homepage would stay on "Loading..." forever. Abort them so the
+  // app falls through to the public site immediately, exactly as it does
+  // for a logged-out visitor on the live site.
+  await page.route("**://*.supabase.co/**", (route) => route.abort());
+  // Start every test in English (main language) when no language has been
+  // chosen yet. Do NOT overwrite a stored choice: the "language is
+  // remembered" test relies on the choice surviving a reload.
   await page.addInitScript(() => {
     try {
-      localStorage.setItem("prg-language", "en");
+      if (!localStorage.getItem("prg-language")) localStorage.setItem("prg-language", "en");
     } catch {}
   });
 });
@@ -57,16 +76,22 @@ test("language switch to Urdu and back to English (Main)", async ({ page }) => {
 
 test("View All Countries modal opens and search filters", async ({ page }) => {
   await page.goto("./");
+  // 90 countries live since Dec 2026 (was 55 when the test was written).
+  await expect(
+    page.getByRole("button", { name: /View All Countries \(90\)/ }).first()
+  ).toBeVisible();
   await page
-    .getByRole("button", { name: /View All Countries \(55\)/ })
+    .getByRole("button", { name: /View All Countries \(\d+\)/ })
     .first()
     .click();
   await expect(page.locator("#all-countries-title")).toBeVisible();
   const search = page.getByPlaceholder(/Search country/i);
   await search.fill("Saudi");
-  await expect(page.getByText("Saudi Arabia").first()).toBeVisible();
+  // Scope to the modal: the homepage behind it also lists these countries.
+  const modal = page.getByRole("dialog", { name: /All Countries/ });
+  await expect(modal.getByText("Saudi Arabia").first()).toBeVisible();
   await search.fill("Bulgaria");
-  await expect(page.getByText("Bulgaria").first()).toBeVisible();
+  await expect(modal.getByText("Bulgaria").first()).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#all-countries-title")).toBeHidden();
 });
