@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BASE_PATH } from "@/lib/basePath";
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
@@ -38,16 +37,16 @@ export default function SeoPage({
     <main className="min-h-screen bg-white text-[#17202A]">
       <header className="bg-[#07182E] text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <Link href={`${BASE_PATH}/`} className="text-lg font-black tracking-tight">prime <span className="text-[#D6B25E]">PRG</span></Link>
+          <a href={`${BASE_PATH}/`} className="text-lg font-black tracking-tight">prime <span className="text-[#D6B25E]">PRG</span></a>
           <nav className="flex flex-wrap gap-4 text-sm font-semibold">
-            <Link href={`${BASE_PATH}/`} className="hover:text-[#D6B25E]">Home</Link>
-            <Link href={`${BASE_PATH}/countries/`} className="hover:text-[#D6B25E]">Countries</Link>
-            <Link href={`${BASE_PATH}/services/`} className="hover:text-[#D6B25E]">Services</Link>
-            <Link href={`${BASE_PATH}/industries/`} className="hover:text-[#D6B25E]">Industries</Link>
-            <Link href={`${BASE_PATH}/about/`} className="hover:text-[#D6B25E]">About</Link>
-            <Link href={`${BASE_PATH}/contact/`} className="hover:text-[#D6B25E]">Contact</Link>
-            <Link href={`${BASE_PATH}/employer-portal/`} className="hover:text-[#D6B25E]">Employer Portal</Link>
-            <Link href={`${BASE_PATH}/candidate-portal/`} className="hover:text-[#D6B25E]">Candidate Portal</Link>
+            <a href={`${BASE_PATH}/`} className="hover:text-[#D6B25E]">Home</a>
+            <a href={`${BASE_PATH}/countries/`} className="hover:text-[#D6B25E]">Countries</a>
+            <a href={`${BASE_PATH}/services/`} className="hover:text-[#D6B25E]">Services</a>
+            <a href={`${BASE_PATH}/industries/`} className="hover:text-[#D6B25E]">Industries</a>
+            <a href={`${BASE_PATH}/about/`} className="hover:text-[#D6B25E]">About</a>
+            <a href={`${BASE_PATH}/contact/`} className="hover:text-[#D6B25E]">Contact</a>
+            <a href={`${BASE_PATH}/employer-portal/`} className="hover:text-[#D6B25E]">Employer Portal</a>
+            <a href={`${BASE_PATH}/candidate-portal/`} className="hover:text-[#D6B25E]">Candidate Portal</a>
           </nav>
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-8">
@@ -59,7 +58,7 @@ export default function SeoPage({
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">{title}</h1>
           <p className="mt-4 max-w-2xl text-base text-white/80">{intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={`${BASE_PATH}/employers`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</Link>
+            <a href={`${BASE_PATH}/employers`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</a>
             <WhatsAppChooser triggerClassName="rounded-full border border-white/40 px-6 py-3 text-sm font-bold hover:border-[#D6B25E] hover:text-[#D6B25E]">WhatsApp PRG</WhatsAppChooser>
           </div>
         </div>
@@ -111,7 +110,7 @@ export default function SeoPage({
             <h2 className="text-2xl font-black text-[#07182E]">Related Pages</h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {related.map((r) => (
-                <Link key={r.href + r.label} href={`${BASE_PATH}${r.href}`} className="rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-sm hover:text-[#8C6A2F]">{r.label}</Link>
+                <a key={r.href + r.label} href={`${BASE_PATH}${r.href}`} className="rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-sm hover:text-[#8C6A2F]">{r.label}</a>
               ))}
             </div>
           </div>
