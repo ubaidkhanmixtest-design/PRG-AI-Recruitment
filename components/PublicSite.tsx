@@ -439,7 +439,7 @@ const PAGE_META: Record<Exclude<PublicPage, "home">, { crumb: string; title: str
   employers: { crumb: "For Employers", title: "For Employers", intro: "Submit your manpower demand with confidence, or sign in to the employer portal." },
   "job-seekers": { crumb: "For Job Seekers", title: "For Job Seekers", intro: "Register your trade for overseas opportunities." },
   contact: { crumb: "Contact Us", title: "Contact PRG", intro: "Employers, candidates and staff — start in the right place." },
-  jobs: { crumb: "Open Jobs", title: "Open Jobs — Work Abroad with PRG", intro: "Current open positions from real employer demands. Apply in 1 minute — no account needed." },
+  jobs: { crumb: "Open Jobs", title: "Open Jobs — Work Abroad with PRG", intro: "Current open positions from real employer demands. Apply in 30 seconds — no account needed." },
 };
 
 export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "home", hub }: { sb: any; demoMode?: boolean; onOpenDemo?: () => void; page?: PublicPage; hub?: HubLinks }) {
@@ -548,7 +548,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       key: "jobseekers", label: "Job Seekers", heading: "For job seekers",
       intro: "Register your trade, track your application and stay safe from recruitment scams.",
       links: [
-        { label: "Open Jobs", href: `${BASE_PATH}/jobs`, text: "See current open positions and apply in 1 minute." },
+        { label: "Open Jobs", href: `${BASE_PATH}/jobs`, text: "See current open positions and apply in 30 seconds." },
         { label: "Candidate Portal", href: `${BASE_PATH}/candidate-portal`, text: "Sign in or create your candidate account, complete your profile and track your application." },
         { label: "Candidate Registration", href: `${BASE_PATH}/job-seekers`, text: "Register your trade, experience and preferred country." },
         { label: "Candidate document checklist", href: `${BASE_PATH}/resources`, text: "Keep essential documents ready." },
@@ -723,7 +723,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <a href="#quick-apply" className="mt-3 flex items-center justify-between gap-4 rounded-3xl border border-gold/60 bg-gradient-to-br from-goldlight via-gold to-golddark p-5 text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:brightness-110">
                   <span>
                     <span className="block text-xs font-black uppercase tracking-[0.18em]">For Job Seekers</span>
-                    <span className="mt-1 block text-xl font-black">APPLY NOW — IT TAKES 1 MINUTE →</span>
+                    <span className="mt-1 block text-xl font-black">APPLY NOW — IT TAKES 30 SECONDS →</span>
                     <span className="mt-1 block text-sm font-semibold leading-6 text-brand-900/80">Name, phone, trade, country and experience — then send it to PRG on WhatsApp.</span>
                   </span>
                   <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-950 text-2xl text-gold">✎</span>
@@ -794,7 +794,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 { title: "For Employers", text: "Submit a manpower demand or sign in to the employer portal.", href: "/employers" },
                 { title: "For Job Seekers", text: "Register your trade and prepare for overseas opportunities.", href: "/job-seekers" },
                 { title: "Contact Us", text: "Email, WhatsApp and the right starting point for everyone.", href: "/contact" },
-                { title: "Open Jobs", text: "See current open positions and apply in 1 minute.", href: "/jobs" },
+                { title: "Open Jobs", text: "See current open positions and apply in 30 seconds.", href: "/jobs" },
               ].map((card) => (
                 <a key={card.href} href={`${BASE_PATH}${card.href}`} className="group rounded-3xl border border-slate-200 bg-mist p-6 shadow-card transition hover:-translate-y-1 hover:border-gold/60 hover:shadow-premium">
                   <span className="block text-lg font-black text-brand-950 group-hover:text-golddark">{card.title} →</span>
@@ -877,7 +877,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   <GlobalWallpaper subtle />
                   <div className="relative">
                     <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Job Seekers</p>
-                    <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Apply in 1 minute.</h2>
+                    <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Apply in 30 seconds.</h2>
                     <p className="mt-4 leading-7 text-slate-200">Five short fields — no long form, no account needed. Send it to PRG here, then share it on WhatsApp in one tap.</p>
                     <ul className="mt-6 space-y-3 text-sm font-semibold text-slate-100">
                       {["Name, phone, trade, country and experience only", "Your details go straight to PRG for review", "Upload your CV later in the Candidate Portal"].map((x) => (

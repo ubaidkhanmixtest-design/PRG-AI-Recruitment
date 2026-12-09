@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PublicPageClient from "@/components/PublicPageClient";
 import { pageMeta } from "@/components/SeoPage";
-export const metadata: Metadata = pageMeta("Open Jobs — Work Abroad | Prime Recruitment Group", "See current open overseas positions from PRG — real employer demands across the Gulf, Europe and beyond. Apply in 1 minute, no account needed.", "/jobs/");
+export const metadata: Metadata = pageMeta("Open Jobs — Work Abroad | Prime Recruitment Group", "See current open overseas positions from PRG — real employer demands across the Gulf, Europe and beyond. Apply in 30 seconds, no account needed.", "/jobs/");
 export default function Page() {
   return (
     <PublicPageClient
