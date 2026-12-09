@@ -398,6 +398,14 @@ const RESOURCES = [
     points: ["Explain your trade, tools and previous work honestly", "Be ready to discuss experience years and job duties", "Keep documents and contact details consistent", "Ask about salary, hours, accommodation and contract terms", "Do not promise skills you cannot demonstrate"],
   },
   {
+    audience: "For Candidates",
+    icon: "⬡",
+    title: "Protector stamp guide for Gulf jobs",
+    summary: "Fees, documents and the full PRG process, from visa to Protector.",
+    points: ["What the Protector stamp is and why you need it before flying", "Fees: about Rs 9,200 direct, about Rs 22,200 through a licensed promoter", "Documents, including one valid family member's CNIC photocopy", "PRG's real process — usually done in 1–2 days"],
+    href: "/resources/protector-stamp-pakistan/",
+  },
+  {
     audience: "Safety Guide",
     icon: "⬣",
     title: "Avoiding recruitment scams",
@@ -528,6 +536,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       key: "resources", label: "Resources", heading: "Guides for employers and candidates",
       intro: "Practical checklists and safety guidance before you apply or hire.",
       links: [
+        { label: "Protector stamp guide", href: `${BASE_PATH}/resources/protector-stamp-pakistan`, text: "Fees, documents and the full PRG process for Gulf jobs." },
         { label: "Employer demand checklist", href: `${BASE_PATH}/resources`, text: "Prepare a complete manpower job order." },
         { label: "Candidate document checklist", href: `${BASE_PATH}/resources`, text: "Keep essential documents ready." },
         { label: "Interview preparation", href: `${BASE_PATH}/resources`, text: "Present your experience clearly." },
@@ -1496,6 +1505,9 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                       </li>
                     ))}
                   </ul>
+                  {"href" in resource && (
+                    <a href={`${BASE_PATH}${resource.href}`} className="mt-5 inline-flex min-h-[44px] items-center font-extrabold text-golddark">Read the full guide →</a>
+                  )}
                 </details>
               ))}
             </div>
