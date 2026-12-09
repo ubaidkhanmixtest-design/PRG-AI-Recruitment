@@ -337,7 +337,7 @@ function JobCard({ job }: { job: PublicJob }) {
       </div>
       <div className="mt-5 flex flex-wrap gap-2">
         <a href={`${BASE_PATH}/#quick-apply`} onClick={() => applyForJob(job)} className="btn-gold px-6">Apply Now →</a>
-        <a href={`${BASE_PATH}/candidate-portal`} className="btn-navy px-6">Candidate Portal</a>
+        <a href={`${BASE_PATH}/candidate-portal`} className="btn-gold px-6">Candidate Portal</a>
       </div>
     </article>
   );
@@ -351,7 +351,7 @@ function JobsEmptyState() {
       <p className="mt-3 max-w-2xl leading-7 text-slate-600">PRG lists only real open positions from confirmed employer demands — nothing is invented here. Do not wait for a listing: send your profile now and PRG will contact you the moment a matching demand arrives.</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={`${BASE_PATH}/#quick-apply`} className="btn-gold px-7">Apply in 1 Minute →</a>
-        <a href={`${BASE_PATH}/employers`} className="btn-navy px-7">Submit a Demand →</a>
+        <a href={`${BASE_PATH}/employers`} className="btn-gold px-7">Submit a Demand →</a>
         <a href={`${BASE_PATH}/candidate-portal`} className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-extrabold text-brand-950 hover:border-gold/60">Candidate Portal →</a>
       </div>
     </div>
@@ -578,26 +578,26 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           </div>
         </div>
 
-        <div className="relative border-b border-white/10 bg-brand-950/95 backdrop-blur">
+        <div className="relative border-b border-slate-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <a href={`${BASE_PATH}/`} className="shrink-0" aria-label="Prime Recruitment Group home"><Logo tone="light" size="compact" /></a>
+            <a href={`${BASE_PATH}/`} className="shrink-0" aria-label="Prime Recruitment Group home"><Logo size="compact" /></a>
             <div className="flex shrink-0 items-center gap-2">
-              <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10 2xl:inline-flex">{t("employerLogin")}</a>
+              <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-slate-100 2xl:inline-flex">{t("employerLogin")}</a>
               <a href={`${BASE_PATH}/employers`} className="btn-gold hidden sm:inline-flex">{t("submitDemand")}</a>
               <InstallAppButton className="hidden min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:inline-flex sm:px-3 sm:text-sm xl:hidden" />
-              <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-2.5 text-sm font-bold text-white sm:px-3 xl:hidden"
+              <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-slate-300 px-2.5 text-sm font-bold text-brand-950 sm:px-3 xl:hidden"
                 onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ {t("menu")}</button>
             </div>
           </div>
 
-          <nav className="mx-auto hidden max-w-7xl items-center justify-center gap-1 border-t border-white/10 px-4 py-1.5 sm:px-6 lg:px-8 xl:flex" aria-label="Main navigation">
+          <nav className="mx-auto hidden max-w-7xl items-center justify-center gap-1 border-t border-slate-200 px-4 py-1.5 sm:px-6 lg:px-8 xl:flex" aria-label="Main navigation">
             <a className="nav-link" href={`${BASE_PATH}/`} onMouseEnter={() => setOpenMenu(null)}>{t("home")}</a>
             <a className="nav-link" href={`${BASE_PATH}/about`} onMouseEnter={() => setOpenMenu(null)}>{t("about")}</a>
             {menus.filter((menu) => menu.key !== "jobseekers").map((menu) => (
               <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
                 onMouseEnter={() => setOpenMenu(menu.key)}
                 onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
-                className={`nav-link ${openMenu === menu.key ? "bg-white !text-brand-950 hover:bg-white" : ""}`}>
+                className={`nav-link ${openMenu === menu.key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
                 {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
               </button>
             ))}
@@ -606,7 +606,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
                 onMouseEnter={() => setOpenMenu(menu.key)}
                 onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
-                className={`nav-link ${openMenu === menu.key ? "bg-white !text-brand-950 hover:bg-white" : ""}`}>
+                className={`nav-link ${openMenu === menu.key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
                 {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
               </button>
             ))}
@@ -640,37 +640,37 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           )}
 
           {mobileOpen && (
-            <nav className="max-h-[calc(100vh-120px)] overflow-y-auto border-t border-white/10 px-4 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
+            <nav className="max-h-[calc(100vh-120px)] overflow-y-auto border-t border-slate-200 px-4 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
               <div className="grid gap-2">
                 {menus.map((menu) => (
-                  <details key={menu.key} className="group rounded-2xl border border-white/10 bg-white/[0.04]">
-                    <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 py-3 font-extrabold text-white">
+                  <details key={menu.key} className="group rounded-2xl border border-slate-200 bg-slate-50">
+                    <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 py-3 font-extrabold text-brand-950">
                       {menu.label}<span aria-hidden="true" className="transition group-open:rotate-180">⌄</span>
                     </summary>
                     <div className="grid gap-1 px-2 pb-3">
                       {menu.links.map((link) => (
                         <a key={`${menu.key}-${link.label}`} href={link.href}
                           onClick={(e) => { if (link.action === "countries") { e.preventDefault(); openCountries(); return; } closeMenus(); }}
-                          className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white">{link.label}</a>
+                          className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-gold/10 hover:text-golddark">{link.label}</a>
                       ))}
                     </div>
                   </details>
                 ))}
                 {[["Home", `${BASE_PATH}/`], ["About Us", `${BASE_PATH}/about`], ["Open Jobs", `${BASE_PATH}/jobs`], ["Employers", `${BASE_PATH}/employers`], ["Vision & Mission", `${BASE_PATH}/about`], ["Our Process", `${BASE_PATH}/services`], ["Why PRG", `${BASE_PATH}/about`], ["Our Team", `${BASE_PATH}/about`], ["Contact Us", `${BASE_PATH}/contact`]].map(([label, href]) => (
-                  <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-white/10 px-4 py-3 font-extrabold text-white hover:bg-white/10">{label}</a>
+                  <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-slate-200 px-4 py-3 font-extrabold text-brand-950 hover:bg-gold/10">{label}</a>
                 ))}
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <a href={`${BASE_PATH}/employers`} onClick={closeMenus} className="btn-gold w-full">{t("hireWorkforce")}</a>
-                  <a href={`${BASE_PATH}/job-seekers`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("registerCandidate")}</a>
+                  <a href={`${BASE_PATH}/job-seekers`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-3 py-2.5 text-center text-sm font-extrabold text-brand-950">{t("registerCandidate")}</a>
                 </div>
                 <div className="mt-1 grid grid-cols-2 gap-2">
-                  <a href={`${BASE_PATH}/employer-portal`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("employerLogin")}</a>
-                  <a href={`${BASE_PATH}/candidate-portal`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 px-3 py-2.5 text-center text-sm font-extrabold text-white">{t("candidatePortal")}</a>
+                  <a href={`${BASE_PATH}/employer-portal`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-3 py-2.5 text-center text-sm font-extrabold text-brand-950">{t("employerLogin")}</a>
+                  <a href={`${BASE_PATH}/candidate-portal`} onClick={closeMenus} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-3 py-2.5 text-center text-sm font-extrabold text-brand-950">{t("candidatePortal")}</a>
                 </div>
                 <InstallAppButton className="mt-1 w-full rounded-xl bg-gold px-4 py-3 font-extrabold text-brand-950 transition hover:bg-goldlight" />
                 {demoMode && onOpenDemo
-                  ? <button onClick={onOpenDemo} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">Open Staff Demo</button>
-                  : <button onClick={openLogin} className="mt-1 w-full rounded-xl bg-white/10 px-4 py-3 font-extrabold text-white">{t("staffLogin")}</button>}
+                  ? <button onClick={onOpenDemo} className="mt-1 w-full rounded-xl bg-slate-100 px-4 py-3 font-extrabold text-brand-950">Open Staff Demo</button>
+                  : <button onClick={openLogin} className="mt-1 w-full rounded-xl bg-slate-100 px-4 py-3 font-extrabold text-brand-950">{t("staffLogin")}</button>}
               </div>
             </nav>
           )}
@@ -679,35 +679,35 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
 
       <main id="main-content">
         {page !== "home" && (
-        <section className="relative overflow-hidden bg-brand-950 text-white">
+        <section className="relative overflow-hidden bg-white text-brand-950">
           <GlobalWallpaper subtle />
           <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="text-xs font-bold uppercase tracking-[0.18em] text-goldlight">
-              <a href={`${BASE_PATH}/`} className="hover:text-white">Home</a> <span aria-hidden="true"> / </span> <span className="text-white">{PAGE_META[page].crumb}</span>
+            <nav aria-label="Breadcrumb" className="text-xs font-bold uppercase tracking-[0.18em] text-golddark">
+              <a href={`${BASE_PATH}/`} className="hover:text-golddark">Home</a> <span aria-hidden="true"> / </span> <span className="text-brand-950">{PAGE_META[page].crumb}</span>
             </nav>
             <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-5xl">{PAGE_META[page].title}</h1>
-            <p className="mt-4 max-w-2xl leading-7 text-slate-200">{PAGE_META[page].intro}</p>
+            <p className="mt-4 max-w-2xl leading-7 text-slate-600">{PAGE_META[page].intro}</p>
           </div>
         </section>
         )}
         {/* Hero: clear employer and candidate paths */}
         {page === "home" && (
-        <section className="relative overflow-hidden bg-brand-950 text-white">
+        <section className="relative overflow-hidden bg-white text-brand-950">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${BASE_PATH}/images/business-meeting.webp`} alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high" width={1920} height={1280} decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-35" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.38),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.28),transparent_30%),linear-gradient(100deg,rgba(7,24,46,0.96)_0%,rgba(7,24,46,0.88)_48%,rgba(11,36,64,0.62)_100%)]" />
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-20" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.30),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.22),transparent_30%),linear-gradient(100deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.90)_48%,rgba(255,255,255,0.72)_100%)]" />
           <GlobalWallpaper />
           <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
-                <p className="inline-flex rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#EFE7D8]">
+                <p className="inline-flex rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-golddark">
                   Pakistan → International Employers
                 </p>
                 <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                   {t("heroTitle")}
                 </h1>
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
+                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
                   {t("heroSub")}
                 </p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -716,10 +716,10 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     <span className="mt-2 block text-xl font-black">{t("submitDemand").toUpperCase()} →</span>
                     <span className="mt-1 block text-sm font-semibold leading-6 text-brand-900/80">Submit trade, quantity, salary and terms for review.</span>
                   </a>
-                  <a href={`${BASE_PATH}/services`} className="group rounded-3xl border border-white/25 bg-white/[0.08] p-5 text-white shadow-premium backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/[0.14]">
-                    <span className="text-xs font-black uppercase tracking-[0.18em] text-goldlight">{t("services")}</span>
+                  <a href={`${BASE_PATH}/services`} className="group rounded-3xl border border-slate-200 bg-white p-5 text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:border-gold/60">
+                    <span className="text-xs font-black uppercase tracking-[0.18em] text-golddark">{t("services")}</span>
                     <span className="mt-2 block text-xl font-black">{t("exploreServices").toUpperCase()} →</span>
-                    <span className="mt-1 block text-sm font-semibold leading-6 text-slate-200">Bulk, skilled, semi-skilled, unskilled and project-based recruitment.</span>
+                    <span className="mt-1 block text-sm font-semibold leading-6 text-slate-600">Bulk, skilled, semi-skilled, unskilled and project-based recruitment.</span>
                   </a>
                 </div>
                 <a href="#quick-apply" className="mt-3 flex items-center justify-between gap-4 rounded-3xl border border-gold/60 bg-gradient-to-br from-goldlight via-gold to-golddark p-5 text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:brightness-110">
@@ -732,19 +732,19 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 </a>
               </div>
 
-              <aside className="relative self-center rounded-[2rem] border border-white/15 bg-white/[0.08] p-5 shadow-premium backdrop-blur-xl sm:p-7" aria-label="Recruitment journey summary">
+              <aside className="relative self-center rounded-[2rem] border border-slate-200 bg-white p-5 shadow-premium sm:p-7" aria-label="Recruitment journey summary">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Employer Journey</p>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">Employer Journey</p>
                     <h2 className="mt-2 text-2xl font-black">Demand to deployment</h2>
                   </div>
-                  <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-[#EFE7D8] ring-1 ring-gold/40">7 clear stages</span>
+                  <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-golddark ring-1 ring-gold/40">7 clear stages</span>
                 </div>
                 <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Employer journey stages">
                   {PROCESS.map(([title], i) => (
                     <button key={title} type="button" role="tab" aria-selected={activeStage === i} onClick={() => setActiveStage(i)}
-                      className={`min-h-[52px] rounded-2xl px-2 py-2 text-left ring-1 transition ${activeStage === i ? "bg-white text-brand-950 ring-gold" : "bg-brand-950/45 text-slate-100 ring-white/10 hover:bg-white/10"}`}>
-                      <span className={`flex h-6 w-6 items-center justify-center rounded-lg text-xs font-black ${activeStage === i ? "bg-gold text-brand-950" : "bg-white/10 text-goldlight"}`}>{i + 1}</span>
+                      className={`min-h-[52px] rounded-2xl px-2 py-2 text-left ring-1 transition ${activeStage === i ? "bg-gold text-brand-950 ring-gold" : "bg-slate-100 text-slate-600 ring-slate-200 hover:bg-gold/10"}`}>
+                      <span className={`flex h-6 w-6 items-center justify-center rounded-lg text-xs font-black ${activeStage === i ? "bg-brand-950 text-gold" : "bg-gold/15 text-golddark"}`}>{i + 1}</span>
                       <span className="mt-1 block text-[11px] font-extrabold leading-4">{title}</span>
                     </button>
                   ))}
@@ -760,15 +760,15 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   </div>
                 </div>
                 <a href={`${BASE_PATH}/employers`} className="btn-primary mt-6 w-full bg-gold text-base hover:bg-gold">Start With Your Demand</a>
-                <p className="mt-3 text-center text-xs leading-5 text-slate-300">Tell us the trade, quantity and terms. PRG will review the requirement and coordinate the next step.</p>
+                <p className="mt-3 text-center text-xs leading-5 text-slate-500">Tell us the trade, quantity and terms. PRG will review the requirement and coordinate the next step.</p>
               </aside>
             </div>
 
-            <div className="mt-12 grid gap-3 border-t border-white/15 pt-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="PRG process trust points">
+            <div className="mt-12 grid gap-3 border-t border-slate-200 pt-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="PRG process trust points">
               {["End-to-end demand-to-deployment process", "AI-assisted candidate matching", "Document, medical & visa tracking", "Secure staff-only coordination portal"].map((item) => (
-                <div key={item} className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.07] p-4 backdrop-blur">
+                <div key={item} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-black text-brand-950">✓</span>
-                  <span className="font-semibold leading-6 text-slate-100">{item}</span>
+                  <span className="font-semibold leading-6 text-slate-700">{item}</span>
                 </div>
               ))}
             </div>
@@ -826,7 +826,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     {PUBLIC_JOBS.slice(0, 3).map((job) => <JobCard key={job.id} job={job} />)}
                   </div>
                   <div className="mt-7">
-                    <a href={`${BASE_PATH}/jobs`} className="btn-navy px-7">View All Open Jobs ({PUBLIC_JOBS.length}) →</a>
+                    <a href={`${BASE_PATH}/jobs`} className="btn-gold px-7">View All Open Jobs ({PUBLIC_JOBS.length}) →</a>
                   </div>
                 </>
               )}
@@ -847,7 +847,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Country regions">
               {COUNTRY_GROUPS.map((group) => (
                 <button key={group.region} type="button" role="tab" aria-selected={homeRegion === group.region} onClick={() => setHomeRegion(group.region)}
-                  className={`rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${homeRegion === group.region ? "bg-brand-950 text-white ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
+                  className={`rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${homeRegion === group.region ? "bg-gold text-brand-950 ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
                   {group.region} ({group.countries.length})
                 </button>
               ))}
@@ -863,7 +863,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button type="button" onClick={openCountries} className="btn-gold px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
-              <a href={`${BASE_PATH}/countries`} className="btn-navy px-7">Open Countries Page →</a>
+              <a href={`${BASE_PATH}/countries`} className="btn-gold px-7">Open Countries Page →</a>
             </div>
           </div>
         </section>
@@ -873,21 +873,21 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         {page === "home" && (
         <section id="quick-apply" className="scroll-mt-32 bg-white py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="overflow-hidden rounded-[2rem] bg-brand-950 text-white shadow-premium">
+            <div className="overflow-hidden rounded-[2rem] bg-white text-brand-950 shadow-premium ring-1 ring-slate-200">
               <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
                 <div className="relative p-7 sm:p-10">
                   <GlobalWallpaper subtle />
                   <div className="relative">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Job Seekers</p>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">For Job Seekers</p>
                     <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Apply in 30 seconds.</h2>
-                    <p className="mt-4 leading-7 text-slate-200">Five short fields — no long form, no account needed. Send it to PRG here, then share it on WhatsApp in one tap.</p>
-                    <ul className="mt-6 space-y-3 text-sm font-semibold text-slate-100">
+                    <p className="mt-4 leading-7 text-slate-600">Five short fields — no long form, no account needed. Send it to PRG here, then share it on WhatsApp in one tap.</p>
+                    <ul className="mt-6 space-y-3 text-sm font-semibold text-slate-700">
                       {["Name, phone, trade, country and experience only", "Your details go straight to PRG for review", "Upload your CV later in the Candidate Portal"].map((x) => (
                         <li key={x} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-black text-brand-950">✓</span>{x}</li>
                       ))}
                     </ul>
-                    <a href={`${BASE_PATH}/candidate-portal`} className="mt-7 inline-flex min-h-[48px] items-center rounded-2xl border border-white/30 px-6 py-3 text-sm font-extrabold text-white hover:bg-white/10">Upload CV in Candidate Portal →</a>
-                    <p className="mt-5 text-xs leading-5 text-slate-400">Applying does not guarantee selection or deployment. PRG contacts you only if a suitable opportunity matches your trade.</p>
+                    <a href={`${BASE_PATH}/candidate-portal`} className="mt-7 inline-flex min-h-[48px] items-center rounded-2xl border border-slate-300 px-6 py-3 text-sm font-extrabold text-brand-950 hover:bg-gold/10">Upload CV in Candidate Portal →</a>
+                    <p className="mt-5 text-xs leading-5 text-slate-500">Applying does not guarantee selection or deployment. PRG contacts you only if a suitable opportunity matches your trade.</p>
                   </div>
                 </div>
                 <div className="bg-white text-brand-950">
@@ -938,7 +938,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               {SERVICES.map((service, i) => (
                 <button key={service.id} type="button" role="tab" aria-selected={activeService === i}
                   onClick={() => setActiveService(i)}
-                  className={`min-h-[48px] shrink-0 rounded-2xl px-4 py-3 text-left text-sm font-extrabold transition ${activeService === i ? "bg-brand-950 text-white shadow-md" : "bg-white text-brand-900 ring-1 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
+                  className={`min-h-[48px] shrink-0 rounded-2xl px-4 py-3 text-left text-sm font-extrabold transition ${activeService === i ? "bg-gold text-brand-950 shadow-md" : "bg-white text-brand-900 ring-1 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
                   <span aria-hidden="true">{service.icon}</span> {service.title}
                 </button>
               ))}
@@ -951,19 +951,19 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <p className="mt-4 leading-8 text-slate-600">{SERVICES[activeService].detail}</p>
                 <a href={`${BASE_PATH}/employers`} className="btn-gold mt-7 px-7">Submit Manpower Demand →</a>
               </div>
-              <div className="relative overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
+              <div className="relative overflow-hidden bg-[#FBF8F1] p-7 text-brand-950 ring-1 ring-gold/30 sm:p-10">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(176,141,87,.32),transparent_34%),radial-gradient(circle_at_10%_95%,rgba(176,141,87,.38),transparent_36%)]" />
                 <div className="relative">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">What PRG coordinates</p>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">What PRG coordinates</p>
                   <ul className="mt-6 space-y-4">
                     {SERVICES[activeService].checklist.map((item) => (
-                      <li key={item} className="flex gap-3 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+                      <li key={item} className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold font-black text-brand-950">✓</span>
                         <span className="font-semibold leading-6">{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 text-sm leading-6 text-slate-300">Final candidate selection always remains with the employer.</p>
+                  <p className="mt-6 text-sm leading-6 text-slate-500">Final candidate selection always remains with the employer.</p>
                 </div>
               </div>
             </div>
@@ -993,23 +993,23 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {SECTORS.map((sector,i)=>(
                 <button key={sector.title} type="button" onClick={()=>setActiveSector(i)} aria-pressed={activeSector===i}
-                  className={`rounded-3xl p-6 text-left shadow-card ring-1 transition hover:-translate-y-1 ${activeSector===i?"bg-brand-950 text-white ring-gold":"bg-white text-brand-950 ring-slate-200 hover:border-gold/60"}`}>
+                  className={`rounded-3xl p-6 text-left shadow-card ring-1 transition hover:-translate-y-1 ${activeSector===i?"bg-gold text-brand-950 ring-gold":"bg-white text-brand-950 ring-slate-200 hover:border-gold/60"}`}>
                   <span className="text-2xl text-golddark" aria-hidden="true">{sector.icon}</span>
                   <span className="mt-3 block text-lg font-black">{sector.title}</span>
-                  <span className={`mt-2 block text-sm leading-6 ${activeSector===i?"text-slate-300":"text-slate-600"}`}>{sector.text}</span>
+                  <span className={`mt-2 block text-sm leading-6 ${activeSector===i?"text-brand-900/70":"text-slate-600"}`}>{sector.text}</span>
                   <span className="mt-4 block text-sm font-extrabold text-golddark">View industry details ↓</span>
                 </button>))}
             </div>
             <div className="mt-9 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
               <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
-                <div className="bg-brand-950 p-5 text-white sm:p-7" role="tablist" aria-label="Workforce sector explorer">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Sector Explorer</p>
+                <div className="bg-[#FBF8F1] p-5 text-brand-950 sm:p-7" role="tablist" aria-label="Workforce sector explorer">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">Sector Explorer</p>
                   <h3 className="mt-3 text-2xl font-black">Choose your workforce sector</h3>
                   <div className="mt-6 grid gap-2">
                     {SECTORS.map((sector, i) => (
                       <button key={sector.title} type="button" role="tab" aria-selected={activeSector === i} onClick={() => setActiveSector(i)}
-                        className={`flex min-h-[56px] items-center gap-3 rounded-2xl px-4 py-3 text-left font-extrabold ring-1 transition ${activeSector === i ? "bg-white text-brand-950 ring-gold" : "bg-white/[0.06] text-slate-100 ring-white/10 hover:bg-white/10"}`}>
-                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${activeSector === i ? "bg-gold text-brand-950" : "bg-white/10 text-goldlight"}`} aria-hidden="true">{sector.icon}</span>
+                        className={`flex min-h-[56px] items-center gap-3 rounded-2xl px-4 py-3 text-left font-extrabold ring-1 transition ${activeSector === i ? "bg-white text-brand-950 ring-gold" : "bg-white text-slate-600 ring-slate-200 hover:bg-gold/10"}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${activeSector === i ? "bg-gold text-brand-950" : "bg-gold/15 text-golddark"}`} aria-hidden="true">{sector.icon}</span>
                         <span className="flex-1">{sector.title}</span><span aria-hidden="true">→</span>
                       </button>
                     ))}
@@ -1052,18 +1052,18 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             </div>
           </div>
           <div className="mt-9 grid overflow-hidden rounded-[2rem] shadow-premium ring-1 ring-slate-200 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="relative min-h-[360px] overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
+            <div className="relative min-h-[360px] overflow-hidden bg-[#FBF8F1] p-7 text-brand-950 sm:p-10">
               <GlobalWallpaper />
               <div className="relative flex h-full flex-col justify-between gap-10">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">Country Explorer</p>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">Country Explorer</p>
                   <h3 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{MARKETS[activeMarket].name}</h3>
-                  <p className="mt-3 font-bold text-goldlight">{MARKETS[activeMarket].region}</p>
-                  <p className="mt-5 max-w-xl leading-8 text-slate-200">{MARKETS[activeMarket].text}</p>
+                  <p className="mt-3 font-bold text-golddark">{MARKETS[activeMarket].region}</p>
+                  <p className="mt-5 max-w-xl leading-8 text-slate-600">{MARKETS[activeMarket].text}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <a href={`${BASE_PATH}/employers`} className="btn-gold px-7">Submit Demand for {MARKETS[activeMarket].name} →</a>
-                  <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-extrabold ring-1 ring-white/15">Pakistan → {MARKETS[activeMarket].name}</span>
+                  <span className="rounded-full bg-gold/10 px-4 py-2 text-xs font-extrabold text-golddark ring-1 ring-gold/30">Pakistan → {MARKETS[activeMarket].name}</span>
                 </div>
               </div>
             </div>
@@ -1072,9 +1072,9 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <div className="mt-4 grid gap-2">
                 {MARKETS.map((market, i) => (
                   <button key={market.name} type="button" role="tab" aria-selected={activeMarket === i} onClick={() => setActiveMarket(i)}
-                    className={`flex min-h-[58px] items-center gap-3 rounded-2xl px-4 py-3 text-left ring-1 transition ${activeMarket === i ? "bg-brand-950 text-white ring-gold" : "bg-mist text-brand-950 ring-slate-200 hover:border-gold/60 hover:bg-[#FBF8F1]"}`}>
-                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-black ${activeMarket === i ? "bg-gold text-brand-950" : "bg-white text-golddark ring-1 ring-slate-200"}`} aria-hidden="true">◎</span>
-                    <span className="flex-1"><span className="block font-extrabold">{market.name}</span><span className={`block text-xs font-semibold ${activeMarket === i ? "text-slate-300" : "text-slate-500"}`}>{market.region}</span></span>
+                    className={`flex min-h-[58px] items-center gap-3 rounded-2xl px-4 py-3 text-left ring-1 transition ${activeMarket === i ? "bg-gold text-brand-950 ring-gold" : "bg-mist text-brand-950 ring-slate-200 hover:border-gold/60 hover:bg-[#FBF8F1]"}`}>
+                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-black ${activeMarket === i ? "bg-brand-950 text-gold" : "bg-white text-golddark ring-1 ring-slate-200"}`} aria-hidden="true">◎</span>
+                    <span className="flex-1"><span className="block font-extrabold">{market.name}</span><span className={`block text-xs font-semibold ${activeMarket === i ? "text-brand-900/70" : "text-slate-500"}`}>{market.region}</span></span>
                     <span aria-hidden="true">→</span>
                   </button>
                 ))}
@@ -1094,7 +1094,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Country regions">
               {COUNTRY_GROUPS.map((group) => (
                 <button key={group.region} type="button" role="tab" aria-selected={pageRegion === group.region} onClick={() => setPageRegion(group.region)}
-                  className={`rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${pageRegion === group.region ? "bg-brand-950 text-white ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
+                  className={`rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${pageRegion === group.region ? "bg-gold text-brand-950 ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60 hover:text-golddark"}`}>
                   {group.region} ({group.countries.length})
                 </button>
               ))}
@@ -1110,11 +1110,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             </div>
             <p className="mt-6 text-sm leading-6 text-slate-600">Target markets PRG can support, subject to employer demand, destination rules and the official recruitment process. Deployment is never guaranteed for any country.</p>
           </div>
-          <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-9">
+          <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-white p-7 text-brand-950 shadow-premium ring-1 ring-gold/30 sm:p-9">
             <GlobalWallpaper subtle />
             <div className="relative grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">One requirement. One coordinated pipeline.</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">One requirement. One coordinated pipeline.</p>
                 <h3 className="mt-3 text-2xl font-black sm:text-3xl">Demand, shortlisting, interviews, medical, visa, protector, ticketing and deployment stay connected.</h3>
               </div>
               <a href={`${BASE_PATH}/employers`} className="btn-gold justify-self-start px-7 lg:justify-self-end">Discuss Your Requirement →</a>
@@ -1135,20 +1135,20 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <p className="mt-4 leading-7 text-slate-600">PRG publishes only real, verified testimonials supplied by employers. No reviews are invented or displayed without permission.</p>
                 <a href={`${BASE_PATH}/employers`} className="btn-gold mt-6">Become an Employer Partner →</a>
               </article>
-              <article className="relative overflow-hidden rounded-[2rem] bg-brand-950 p-8 text-white shadow-premium">
+              <article className="relative overflow-hidden rounded-[2rem] bg-white p-8 text-brand-950 shadow-premium ring-1 ring-slate-200">
                 <GlobalWallpaper subtle />
                 <div className="relative">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">International Reach</p>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">International Reach</p>
                   <h2 className="mt-3 text-3xl font-black tracking-tight">Pakistan to Gulf, Europe and beyond.</h2>
                   <svg viewBox="0 0 520 180" className="mt-6 w-full" role="img" aria-label="Stylised route map from Pakistan to Gulf, European and other international employer markets">
                     <path d="M70 130 C160 60 250 150 330 80 S450 45 490 70" fill="none" stroke="#D6B25E" strokeWidth="3" strokeDasharray="6 8"/>
                     {[[70,130,"Pakistan"],[205,105,"Saudi Arabia"],[330,80,"Turkey"],[420,62,"Serbia"],[490,70,"Bulgaria"]].map(([x,y,label]:any)=>(
-                      <g key={label}><circle cx={x} cy={y} r="8" fill="#D6B25E"/><text x={x} y={Number(y)+28} textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{label}</text></g>))}
+                      <g key={label}><circle cx={x} cy={y} r="8" fill="#D6B25E"/><text x={x} y={Number(y)+28} textAnchor="middle" fill="#07182E" fontSize="13" fontWeight="700">{label}</text></g>))}
                   </svg>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {MARKETS.map((m,i)=>(<button key={m.name} type="button" onClick={()=>setActiveMarket(i)} className={`rounded-full px-4 py-2 text-sm font-extrabold ring-1 ${activeMarket===i?"bg-gold text-brand-950 ring-gold":"bg-white/10 text-white ring-white/20 hover:bg-white/20"}`}>{m.name}</button>))}
+                    {MARKETS.map((m,i)=>(<button key={m.name} type="button" onClick={()=>setActiveMarket(i)} className={`rounded-full px-4 py-2 text-sm font-extrabold ring-1 ${activeMarket===i?"bg-gold text-brand-950 ring-gold":"bg-gold/10 text-brand-950 ring-gold/30 hover:bg-gold/20"}`}>{m.name}</button>))}
                   </div>
-                  <p className="mt-4 text-sm leading-6 text-slate-300">Selected market: <strong className="text-goldlight">{MARKETS[activeMarket].name}</strong> — {MARKETS[activeMarket].text}</p>
+                  <p className="mt-4 text-sm leading-6 text-slate-600">Selected market: <strong className="text-golddark">{MARKETS[activeMarket].name}</strong> — {MARKETS[activeMarket].text}</p>
                   <button type="button" onClick={openCountries} className="btn-gold mt-5 px-7">{t("viewAllCountries")} ({ALL_COUNTRIES_COUNT}) →</button>
                 </div>
               </article>
@@ -1199,7 +1199,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     <h3 className="text-2xl font-black text-brand-950">No open positions match your search.</h3>
                     <p className="mt-3 leading-7 text-slate-600">Try a different keyword, country or industry — or submit your profile and PRG will contact you when a matching demand arrives.</p>
                     <div className="mt-6 flex flex-wrap gap-3">
-                      <button type="button" onClick={() => { setJobSearch(""); setJobCountry("All"); setJobIndustry("All"); }} className="btn-navy px-7">Clear Filters</button>
+                      <button type="button" onClick={() => { setJobSearch(""); setJobCountry("All"); setJobIndustry("All"); }} className="btn-gold px-7">Clear Filters</button>
                       <a href={`${BASE_PATH}/#quick-apply`} className="btn-gold px-7">Apply in 1 Minute →</a>
                     </div>
                   </div>
@@ -1211,9 +1211,9 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {filtered.map((job) => <JobCard key={job.id} job={job} />)}
                   </div>
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-brand-950 p-6 text-white shadow-premium sm:px-8">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white p-6 text-brand-950 shadow-premium ring-1 ring-gold/30 sm:px-8">
                     <p className="text-lg font-black">Are you hiring?</p>
-                    <p className="max-w-xl text-sm leading-6 text-slate-300">Submit your manpower demand and PRG will source, screen and shortlist for you.</p>
+                    <p className="max-w-xl text-sm leading-6 text-slate-600">Submit your manpower demand and PRG will source, screen and shortlist for you.</p>
                     <a href={`${BASE_PATH}/employers`} className="btn-gold px-7">Submit a Demand →</a>
                   </div>
                 </>
@@ -1226,16 +1226,16 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
 
         {/* Vision, mission and values */}
         {page === "about" && (
-        <section id="vision" className="relative scroll-mt-32 overflow-hidden bg-brand-950 py-16 text-white lg:py-20">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_8%,rgba(176,141,87,.38),transparent_34%),radial-gradient(circle_at_92%_92%,rgba(176,141,87,.28),transparent_32%),linear-gradient(135deg,#07182E,#0B2440_55%,#0B2440)]" />
+        <section id="vision" className="relative scroll-mt-32 overflow-hidden bg-white py-16 text-brand-950 lg:py-20">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_8%,rgba(176,141,87,.25),transparent_34%),radial-gradient(circle_at_92%_92%,rgba(176,141,87,.18),transparent_32%),linear-gradient(135deg,#FFFFFF,#FBF8F1_55%,#FBF8F1)]" />
           <GlobalWallpaper subtle />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-4xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-goldlight">Our Vision</p>
+              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-golddark">Our Vision</p>
               <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 A trusted bridge between international employers and Pakistan’s skilled workforce.
               </h2>
-              <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-slate-200 sm:text-lg">
+              <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
                 To become a trusted bridge between international employers and Pakistan’s skilled workforce — known for transparency, professionalism and dependable manpower solutions.
               </p>
             </div>
@@ -1249,22 +1249,22 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               </figcaption>
             </figure>
             <div className="mt-8 grid gap-5 lg:grid-cols-3">
-              <article className="rounded-[2rem] border border-white/15 bg-white/[0.08] p-7 shadow-premium backdrop-blur">
+              <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-premium">
                 <span className="text-3xl" aria-hidden="true">🎯</span>
                 <h3 className="mt-4 text-xl font-black">Our Mission</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300">Connect employers with suitable skilled and general workers through a clear, technology-supported process from demand to deployment.</p>
+                <p className="mt-3 text-sm leading-7 text-slate-600">Connect employers with suitable skilled and general workers through a clear, technology-supported process from demand to deployment.</p>
               </article>
-              <article className="rounded-[2rem] border border-gold/50 bg-gradient-to-br from-gold/20 to-white/[0.07] p-7 shadow-premium backdrop-blur">
+              <article className="rounded-[2rem] border border-gold/50 bg-gradient-to-br from-gold/20 to-white p-7 shadow-premium">
                 <span className="text-3xl" aria-hidden="true">🌍</span>
                 <h3 className="mt-4 text-xl font-black">Our Vision</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-200">Employers choose PRG with confidence, and workers begin overseas employment through a professional, transparent and well-coordinated journey.</p>
+                <p className="mt-3 text-sm leading-7 text-slate-600">Employers choose PRG with confidence, and workers begin overseas employment through a professional, transparent and well-coordinated journey.</p>
               </article>
-              <article className="rounded-[2rem] border border-white/15 bg-white/[0.08] p-7 shadow-premium backdrop-blur">
+              <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-premium">
                 <span className="text-3xl" aria-hidden="true">🤝</span>
                 <h3 className="mt-4 text-xl font-black">Our Values</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {["Trust", "Transparency", "Professionalism", "Worker Welfare", "Long-Term Partnerships"].map((value) => (
-                    <li key={value} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold text-[#FBF8F1] ring-1 ring-white/15">{value}</li>
+                    <li key={value} className="rounded-full bg-gold/10 px-3 py-1.5 text-xs font-extrabold text-brand-950 ring-1 ring-gold/30">{value}</li>
                   ))}
                 </ul>
               </article>
@@ -1285,8 +1285,8 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="grid grid-cols-2 border-b border-slate-200 bg-slate-50 sm:grid-cols-3 xl:grid-cols-6" role="tablist" aria-label="Recruitment process stages">
               {PROCESS.map(([title], i) => (
                 <button key={title} type="button" role="tab" aria-selected={activeStage === i} onClick={() => setActiveStage(i)}
-                  className={`min-h-[76px] border-b border-r border-slate-200 px-3 py-3 text-left transition xl:border-b-0 ${activeStage === i ? "bg-brand-950 text-white" : "text-brand-950 hover:bg-[#FBF8F1]"}`}>
-                  <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-black ${activeStage === i ? "bg-gold text-brand-950" : "bg-white text-golddark ring-1 ring-slate-200"}`}>{i + 1}</span>
+                  className={`min-h-[76px] border-b border-r border-slate-200 px-3 py-3 text-left transition xl:border-b-0 ${activeStage === i ? "bg-gold text-brand-950" : "text-brand-950 hover:bg-[#FBF8F1]"}`}>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-black ${activeStage === i ? "bg-brand-950 text-gold" : "bg-white text-golddark ring-1 ring-slate-200"}`}>{i + 1}</span>
                   <span className="mt-2 block text-xs font-extrabold leading-4">{title}</span>
                 </button>
               ))}
@@ -1353,19 +1353,19 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <p className="mt-4 leading-7 text-slate-600">A dedicated recruitment team coordinating employers, candidates, documentation and deployment with professionalism and care.</p>
             </div>
 
-            <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-brand-950 shadow-premium ring-1 ring-slate-200">
+            <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
               {TEAM_GROUP_PHOTO ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={TEAM_GROUP_PHOTO} alt="Prime Recruitment Group team group photo" loading="lazy" decoding="async"
                   className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" />
               ) : (
                 <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden sm:aspect-[21/9]">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(176,141,87,.45),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(176,141,87,.35),transparent_34%),linear-gradient(135deg,#07182E,#0B2440_58%,#0B2440)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(176,141,87,.45),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(176,141,87,.35),transparent_34%),linear-gradient(135deg,#FFFFFF,#FBF8F1_58%,#FBF8F1)]" />
                   <GlobalWallpaper subtle />
-                  <div className="relative px-6 text-center text-white">
-                    <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 text-3xl ring-1 ring-white/25 backdrop-blur" aria-hidden="true">👥</span>
+                  <div className="relative px-6 text-center text-brand-950">
+                    <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gold/15 text-3xl ring-1 ring-gold/30" aria-hidden="true">👥</span>
                     <h3 className="mt-5 text-2xl font-black sm:text-3xl">Prime Recruitment Group Team</h3>
-                    <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">Our team photo will be featured here. Behind every demand is a coordinated team working from screening to deployment.</p>
+                    <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600">Our team photo will be featured here. Behind every demand is a coordinated team working from screening to deployment.</p>
                   </div>
                 </div>
               )}
@@ -1399,13 +1399,13 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         {page === "job-seekers" && (
         <section id="candidates" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-950 to-brand-900 p-7 text-white sm:p-10">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#FBF8F1] via-white to-white p-7 text-brand-950 sm:p-10">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_8%,rgba(214,178,94,.38),transparent_36%),radial-gradient(circle_at_92%_92%,rgba(176,141,87,.28),transparent_34%)]" />
               <GlobalWallpaper subtle />
               <div className="relative">
-                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Candidates</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">For Candidates</p>
                 <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Register your trade for overseas opportunities.</h2>
-                <p className="mt-4 leading-7 text-slate-300">Tell PRG your trade, experience, preferred country and passport status. Suitable candidates can be considered when a matching employer demand is reviewed.</p>
+                <p className="mt-4 leading-7 text-slate-600">Tell PRG your trade, experience, preferred country and passport status. Suitable candidates can be considered when a matching employer demand is reviewed.</p>
 
                 <ol className="mt-8 space-y-4">
                   {[
@@ -1414,16 +1414,16 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     ["Employer interview", "Shortlisted candidates meet the employer for selection."],
                     ["Medical to deployment", "Selected candidates receive stage-by-stage coordination."],
                   ].map(([title, text], i) => (
-                    <li key={title} className="flex gap-4 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+                    <li key={title} className="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold font-black text-brand-950">{i + 1}</span>
-                      <span><strong className="block">{title}</strong><span className="mt-1 block text-sm leading-6 text-slate-300">{text}</span></span>
+                      <span><strong className="block">{title}</strong><span className="mt-1 block text-sm leading-6 text-slate-600">{text}</span></span>
                     </li>
                   ))}
                 </ol>
 
-                <div className="mt-8 rounded-3xl border border-gold/50 bg-white/[0.08] p-5" role="note" aria-label="Candidate safety notice">
-                  <h3 className="flex items-center gap-2 font-black text-goldlight"><span aria-hidden="true">🛡️</span> Candidate safety notice</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-100">
+                <div className="mt-8 rounded-3xl border border-gold/50 bg-white p-5" role="note" aria-label="Candidate safety notice">
+                  <h3 className="flex items-center gap-2 font-black text-golddark"><span aria-hidden="true">🛡️</span> Candidate safety notice</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-700">
                     Apply only through official PRG channels. Before paying anyone or sharing original documents, verify the job details, employer, country, salary and contract terms through an official channel. Never share OTP codes.
                   </p>
                 </div>
@@ -1454,7 +1454,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 {["Valid passport or clear passport status", "Updated CV with trade experience", "CNIC and correct phone / WhatsApp", "Experience or trade certificates", "Recent photograph"].map((item) => {
                   const checked = readiness.includes(item);
                   return (
-                    <label key={item} className={`flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl p-4 text-sm font-bold normal-case tracking-normal ring-1 transition ${checked ? "bg-brand-950 text-white ring-gold" : "bg-mist text-brand-950 ring-slate-200 hover:border-gold/60"}`}>
+                    <label key={item} className={`flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl p-4 text-sm font-bold normal-case tracking-normal ring-1 transition ${checked ? "bg-gold text-brand-950 ring-gold" : "bg-mist text-brand-950 ring-slate-200 hover:border-gold/60"}`}>
                       <input type="checkbox" checked={checked} onChange={() => toggleReadiness(item)} className="h-5 w-5 shrink-0 accent-[#B08D57]" />
                       <span>{item}</span>
                     </label>
@@ -1481,7 +1481,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter resources by audience">
               {["All", "For Employers", "For Candidates", "Safety Guide"].map((filter) => (
                 <button key={filter} type="button" aria-pressed={resourceFilter === filter} onClick={() => setResourceFilter(filter)}
-                  className={`min-h-[44px] rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${resourceFilter === filter ? "bg-brand-950 text-white ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60"}`}>{filter}</button>
+                  className={`min-h-[44px] rounded-full px-5 py-2.5 text-sm font-extrabold ring-1 transition ${resourceFilter === filter ? "bg-gold text-brand-950 ring-gold" : "bg-white text-brand-950 ring-slate-200 hover:border-gold/60"}`}>{filter}</button>
               ))}
             </div>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -1525,27 +1525,27 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">Employers, candidates and staff — start in the right place.</h2>
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            <article className="rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium">
+            <article className="rounded-[2rem] bg-white p-7 text-brand-950 shadow-premium ring-1 ring-slate-200">
               <span className="text-4xl" aria-hidden="true">🏢</span>
               <h3 className="mt-5 text-2xl font-black">I am an Employer</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">Submit your company manpower demand with trade, quantity, salary and terms for PRG review.</p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">Submit your company manpower demand with trade, quantity, salary and terms for PRG review.</p>
               <a href={`${BASE_PATH}/employers`} className="btn-gold mt-6 w-full">{t("hireWorkforce")} →</a>
-              <a href={`${BASE_PATH}/employer-portal`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("employerLogin")} →</a>
+              <a href={`${BASE_PATH}/employer-portal`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-gold/10">{t("employerLogin")} →</a>
             </article>
-            <article className="rounded-[2rem] bg-brand-900 p-7 text-white shadow-premium ring-1 ring-gold/50">
+            <article className="rounded-[2rem] bg-white p-7 text-brand-950 shadow-premium ring-1 ring-gold/50">
               <span className="text-4xl" aria-hidden="true">👷</span>
               <h3 className="mt-5 text-2xl font-black">I am a Candidate</h3>
-              <p className="mt-3 text-sm leading-7 text-[#FBF8F1]">Register your trade, experience, preferred country and passport status for suitable opportunities.</p>
-              <a href={`${BASE_PATH}/job-seekers`} className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-950 shadow-sm hover:bg-[#FBF8F1]">Candidate Registration →</a>
-              <a href={`${BASE_PATH}/candidate-portal`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/30 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">{t("candidatePortal")} →</a>
+              <p className="mt-3 text-sm leading-7 text-slate-600">Register your trade, experience, preferred country and passport status for suitable opportunities.</p>
+              <a href={`${BASE_PATH}/job-seekers`} className="btn-gold mt-6 w-full">Candidate Registration →</a>
+              <a href={`${BASE_PATH}/candidate-portal`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-gold/10">{t("candidatePortal")} →</a>
             </article>
             <article className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-card">
               <span className="text-4xl" aria-hidden="true">🔐</span>
               <h3 className="mt-5 text-2xl font-black text-brand-950">PRG Staff</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">Authorized team members can securely access employers, candidates, pipeline, documents and reports.</p>
               {demoMode && onOpenDemo
-                ? <button onClick={onOpenDemo} className="btn-navy mt-6 w-full">Open Staff Demo →</button>
-                : <button onClick={openLogin} className="btn-navy mt-6 w-full">{t("staffLogin")} →</button>}
+                ? <button onClick={onOpenDemo} className="btn-gold mt-6 w-full">Open Staff Demo →</button>
+                : <button onClick={openLogin} className="btn-gold mt-6 w-full">{t("staffLogin")} →</button>}
             </article>
           </div>
           <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-[2rem] border border-emerald-200 bg-emerald-50 px-6 py-5 text-center sm:flex-row sm:text-left">
@@ -1572,7 +1572,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 <p className="text-sm font-semibold text-slate-600">Send PRG an email and our team will respond.</p>
               </div>
             </div>
-            <a href={EMAIL_URL} dir="ltr" className="btn-navy max-w-full shrink-0 break-all text-center">{EMAIL_DISPLAY}</a>
+            <a href={EMAIL_URL} dir="ltr" className="btn-gold max-w-full shrink-0 break-all text-center">{EMAIL_DISPLAY}</a>
           </div>
         </section>
         )}
@@ -1581,11 +1581,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         {/* Employer demand CTA */}
         {(page === "home" || page === "employers") && (
         <section className="mx-auto max-w-7xl bg-white px-4 pb-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2rem] bg-brand-950 p-8 text-center text-white shadow-premium sm:p-12">
+          <div className="relative overflow-hidden rounded-[2rem] bg-white p-8 text-center text-brand-950 shadow-premium ring-1 ring-gold/30 sm:p-12">
             <GlobalWallpaper subtle />
             <div className="relative mx-auto max-w-3xl">
               <h2 className="text-3xl font-black tracking-tight sm:text-4xl">{t("looking")}</h2>
-              <p className="mt-4 leading-7 text-slate-300">Tell us your workforce requirements. Our recruitment team will review your demand and contact you.</p>
+              <p className="mt-4 leading-7 text-slate-600">Tell us your workforce requirements. Our recruitment team will review your demand and contact you.</p>
               <a href={`${BASE_PATH}/employers`} className="btn-gold mt-7 px-8 py-3.5 text-base">SUBMIT YOUR MANPOWER REQUIREMENT →</a>
             </div>
           </div>
@@ -1596,21 +1596,21 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         {page === "employers" && (
         <section id="demand" className="mx-auto max-w-7xl bg-white scroll-mt-32 px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
           <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="relative overflow-hidden bg-brand-950 p-7 text-white sm:p-10">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#FBF8F1] via-white to-white p-7 text-brand-950 sm:p-10">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(176,141,87,.4),transparent_36%),radial-gradient(circle_at_90%_90%,rgba(176,141,87,.3),transparent_34%)]" />
               <GlobalWallpaper subtle />
               <div className="relative">
-                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">For Employers</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-golddark">For Employers</p>
                 <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Submit your manpower demand with confidence.</h2>
-                <p className="mt-4 leading-7 text-slate-300">Complete the short form with your company, trade, worker quantity and offered terms. PRG will review the requirement and coordinate the next step.</p>
+                <p className="mt-4 leading-7 text-slate-600">Complete the short form with your company, trade, worker quantity and offered terms. PRG will review the requirement and coordinate the next step.</p>
                 <ul className="mt-8 space-y-4 text-sm">
                   {["No complicated first step — just your requirement", "Screening and shortlisting against your job order", "Employer interview before final selection", "Clear tracking through medical, visa and deployment"].map((item) => (
-                    <li key={item} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold font-black text-brand-950">✓</span><span className="leading-6 text-slate-100">{item}</span></li>
+                    <li key={item} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold font-black text-brand-950">✓</span><span className="leading-6 text-slate-700">{item}</span></li>
                   ))}
                 </ul>
-                <div className="mt-10 border-t border-white/15 pt-6">
-                  <p className="text-sm text-slate-300">Already working with PRG?</p>
-                  <a href={`${BASE_PATH}/employer-portal`} className="mt-2 inline-block font-extrabold text-goldlight hover:text-white">{t("employerLogin")} →</a>
+                <div className="mt-10 border-t border-slate-200 pt-6">
+                  <p className="text-sm text-slate-600">Already working with PRG?</p>
+                  <a href={`${BASE_PATH}/employer-portal`} className="mt-2 inline-block font-extrabold text-golddark hover:text-brand-950">{t("employerLogin")} →</a>
                 </div>
               </div>
             </div>
@@ -1650,71 +1650,71 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       )}
       </main>
 
-      <footer className="bg-brand-950 text-slate-300">
+      <footer className="border-t border-slate-200 bg-white text-slate-600">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:px-8">
           <div>
-            <a href={`${BASE_PATH}/`} className="inline-block" aria-label="Prime Recruitment Group home"><Logo tone="light" /></a>
+            <a href={`${BASE_PATH}/`} className="inline-block" aria-label="Prime Recruitment Group home"><Logo /></a>
             <p className="mt-5 max-w-sm text-sm leading-7">Overseas manpower recruitment from Pakistan with a transparent process from demand to deployment.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={`${BASE_PATH}/employers`} className="btn-gold">{t("hireWorkforce")}</a>
-              <a href={`${BASE_PATH}/job-seekers`} className="inline-flex min-h-[44px] items-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-white/10">Candidate Registration</a>
+              <a href={`${BASE_PATH}/job-seekers`} className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-gold/10">Candidate Registration</a>
               <InstallAppButton className="inline-flex min-h-[44px] items-center rounded-xl bg-gold px-4 py-2.5 text-sm font-extrabold text-brand-950 transition hover:bg-goldlight" />
             </div>
           </div>
           <nav aria-label="Footer services">
-            <h3 className="font-black text-white">Services</h3>
+            <h3 className="font-black text-brand-950">Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((service, i) => (
-                <li key={service.id}><a href={`${BASE_PATH}/services`} className="hover:text-goldlight">{service.title}</a></li>
+                <li key={service.id}><a href={`${BASE_PATH}/services`} className="hover:text-golddark">{service.title}</a></li>
               ))}
             </ul>
           </nav>
           <nav aria-label="Footer sectors and countries">
-            <h3 className="font-black text-white">Sectors</h3>
+            <h3 className="font-black text-brand-950">Sectors</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {SECTORS.map((sector) => <li key={sector.title}><a href={`${BASE_PATH}/industries`} className="hover:text-goldlight">{sector.title}</a></li>)}
+              {SECTORS.map((sector) => <li key={sector.title}><a href={`${BASE_PATH}/industries`} className="hover:text-golddark">{sector.title}</a></li>)}
             </ul>
-            <h3 className="mt-7 font-black text-white">Countries</h3>
+            <h3 className="mt-7 font-black text-brand-950">Countries</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {MARKETS.map((market) => <li key={market.name}><a href={`${BASE_PATH}/countries`} className="hover:text-goldlight">{market.name}</a></li>)}
-              <li><button type="button" onClick={openCountries} className="font-extrabold text-goldlight hover:text-white">{t("viewAllCountries")} →</button></li>
+              {MARKETS.map((market) => <li key={market.name}><a href={`${BASE_PATH}/countries`} className="hover:text-golddark">{market.name}</a></li>)}
+              <li><button type="button" onClick={openCountries} className="font-extrabold text-golddark hover:text-brand-950">{t("viewAllCountries")} →</button></li>
             </ul>
           </nav>
           <nav aria-label="Footer resources">
-            <h3 className="font-black text-white">Resources</h3>
+            <h3 className="font-black text-brand-950">Resources</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a href={`${BASE_PATH}/resources`} className="hover:text-goldlight">Employer demand checklist</a></li>
-              <li><a href={`${BASE_PATH}/resources`} className="hover:text-goldlight">Candidate document checklist</a></li>
-              <li><a href={`${BASE_PATH}/resources`} className="hover:text-goldlight">Interview preparation</a></li>
-              <li><a href={`${BASE_PATH}/resources`} className="hover:text-goldlight">Avoid recruitment scams</a></li>
-              <li><a href={`${BASE_PATH}/services`} className="hover:text-goldlight">Recruitment process</a></li>
+              <li><a href={`${BASE_PATH}/resources`} className="hover:text-golddark">Employer demand checklist</a></li>
+              <li><a href={`${BASE_PATH}/resources`} className="hover:text-golddark">Candidate document checklist</a></li>
+              <li><a href={`${BASE_PATH}/resources`} className="hover:text-golddark">Interview preparation</a></li>
+              <li><a href={`${BASE_PATH}/resources`} className="hover:text-golddark">Avoid recruitment scams</a></li>
+              <li><a href={`${BASE_PATH}/services`} className="hover:text-golddark">Recruitment process</a></li>
             </ul>
           </nav>
           <nav aria-label="Footer company and staff">
-            <h3 className="font-black text-white">Company</h3>
+            <h3 className="font-black text-brand-950">Company</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Vision, Mission & Values</a></li>
-              <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Why PRG</a></li>
-              <li><a href={`${BASE_PATH}/about`} className="hover:text-goldlight">Our Team</a></li>
-              <li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-goldlight">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-goldlight" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-goldlight hover:text-white">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-goldlight hover:text-white">{n.display}</a></span>))}</li><li><span className="flex items-center gap-2"><span>Follow us:</span><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-gold hover:text-brand-950"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-gold hover:text-brand-950"><InstagramIcon className="h-5 w-5" /></a></span></li>
+              <li><a href={`${BASE_PATH}/about`} className="hover:text-golddark">Vision, Mission & Values</a></li>
+              <li><a href={`${BASE_PATH}/about`} className="hover:text-golddark">Why PRG</a></li>
+              <li><a href={`${BASE_PATH}/about`} className="hover:text-golddark">Our Team</a></li>
+              <li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-golddark" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-golddark hover:text-brand-950">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-golddark hover:text-brand-950">{n.display}</a></span>))}</li><li><span className="flex items-center gap-2"><span>Follow us:</span><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><InstagramIcon className="h-5 w-5" /></a></span></li>
             </ul>
-            <h3 className="mt-7 font-black text-white">Portals & Staff</h3>
+            <h3 className="mt-7 font-black text-brand-950">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a href={`${BASE_PATH}/employer-portal`} className="hover:text-goldlight">{t("employerLogin")}</a></li>
-              <li><a href={`${BASE_PATH}/candidate-portal`} className="hover:text-goldlight">{t("candidatePortal")}</a></li>
+              <li><a href={`${BASE_PATH}/employer-portal`} className="hover:text-golddark">{t("employerLogin")}</a></li>
+              <li><a href={`${BASE_PATH}/candidate-portal`} className="hover:text-golddark">{t("candidatePortal")}</a></li>
               <li>{demoMode && onOpenDemo
-                ? <button onClick={onOpenDemo} className="font-extrabold text-goldlight hover:text-white">Open Staff Demo →</button>
-                : <button onClick={openLogin} className="font-extrabold text-goldlight hover:text-white">{t("staffLogin")} →</button>}</li>
+                ? <button onClick={onOpenDemo} className="font-extrabold text-golddark hover:text-brand-950">Open Staff Demo →</button>
+                : <button onClick={openLogin} className="font-extrabold text-golddark hover:text-brand-950">{t("staffLogin")} →</button>}</li>
             </ul>
           </nav>
         </div>
-        <div className="border-t border-white/10 px-4 py-5 text-center text-xs leading-5 text-slate-400">
+        <div className="bg-brand-950 px-4 py-5 text-center text-xs leading-5 text-slate-400">
           © Prime Recruitment Group (PRG). Employer and candidate information is handled securely. Verify job details through official PRG channels.
         </div>
       </footer>
 
       {!loginOpen && (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-brand-950/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(6,26,48,0.28)] backdrop-blur lg:hidden" aria-label="Quick actions">
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(6,26,48,0.28)] backdrop-blur lg:hidden" aria-label="Quick actions">
           <div className="mx-auto grid max-w-xl grid-cols-2 gap-2">
             <a href={`${BASE_PATH}/employers`} className="btn-gold w-full px-2 text-[13px] leading-5">{t("hireWorkforce")}</a>
             <a href={`${BASE_PATH}/job-seekers`} className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-900 px-2 py-2.5 text-center text-[13px] font-extrabold leading-5 text-white shadow-sm hover:bg-gold">Register as Candidate</a>
@@ -1792,7 +1792,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   </ul>
                 </section>
               ))}
-              <div className="rounded-3xl bg-brand-950 p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5">
+              <div className="rounded-3xl bg-white p-5 text-brand-950 ring-1 ring-gold/30 sm:flex sm:items-center sm:justify-between sm:gap-5">
                 <p className="font-bold leading-6">Your country is not listed, or you have a specific demand?</p>
                 <a href={`${BASE_PATH}/employers`} onClick={() => setCountriesOpen(false)} className="btn-gold mt-4 shrink-0 px-6 sm:mt-0">Submit Manpower Demand →</a>
               </div>
@@ -1823,8 +1823,8 @@ function GlobalWallpaper({ subtle = false }: { subtle?: boolean }) {
           <stop offset="1" stopColor="#B08D57" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="prgSkyline" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0B2440" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#020b18" stopOpacity="0.92" />
+          <stop offset="0" stopColor="#B08D57" stopOpacity="0.10" />
+          <stop offset="1" stopColor="#B08D57" stopOpacity="0.28" />
         </linearGradient>
       </defs>
       <g fill="none" stroke="url(#prgArc)" strokeWidth="2">
@@ -1844,7 +1844,7 @@ function GlobalWallpaper({ subtle = false }: { subtle?: boolean }) {
       <g fill="url(#prgSkyline)">
         <path d="M0 760 V650 H90 V590 H155 V670 H235 V545 H320 V635 H405 V575 H470 V680 H560 V520 H650 V645 H735 V585 H820 V675 H905 V555 H990 V640 H1075 V600 H1150 V690 H1240 V565 H1325 V650 H1440 V760 Z" />
       </g>
-      <g stroke="#020b18" strokeOpacity="0.75" strokeWidth="7" strokeLinecap="round">
+      <g stroke="#B08D57" strokeOpacity="0.35" strokeWidth="7" strokeLinecap="round">
         <path d="M585 520 V390 M470 405 H760 M585 390 L700 405 M700 405 V455" fill="none" />
         <path d="M1175 600 V475 M1080 488 H1305 M1175 475 L1265 488 M1265 488 V530" fill="none" />
       </g>
@@ -2105,7 +2105,7 @@ function CandidateForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       {error && <div id="candidateFormStatus" role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</div>}
       {success && <div id="candidateFormStatus" role="status" className="mt-6 rounded-2xl border border-gold/40 bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950">{success}</div>}
 
-      <button disabled={busy} aria-busy={busy} className="btn-primary mt-7 w-full px-7 text-base sm:w-auto">
+      <button disabled={busy} aria-busy={busy} className="btn-gold mt-7 w-full px-7 text-base sm:w-auto">
         {busy ? "Submitting registration…" : "Register as Candidate →"}
       </button>
       <p className="mt-4 text-xs leading-5 text-slate-500">Registration does not guarantee a job or selection. Suitable candidates are considered against confirmed employer demands and employer interviews.</p>
@@ -2181,10 +2181,10 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
     <div className="p-6 sm:p-10" role="status">
       <p className="eyebrow">Demand Submitted</p>
       <h3 className="mt-2 text-3xl font-black text-brand-950">Thank you. Your manpower demand has been received.</h3>
-      <div className="mt-6 rounded-3xl bg-brand-950 p-6 text-white">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-goldlight">Demand Reference Number</p>
+      <div className="mt-6 rounded-3xl bg-white p-6 text-brand-950 ring-1 ring-gold/30">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-golddark">Demand Reference Number</p>
         <p className="mt-2 text-2xl font-black tracking-wide">{reference}</p>
-        <p className="mt-3 text-sm leading-6 text-slate-300">Please keep this reference for follow-up. PRG will review your requirement and contact your company about the next step.</p>
+        <p className="mt-3 text-sm leading-6 text-slate-600">Please keep this reference for follow-up. PRG will review your requirement and contact your company about the next step.</p>
       </div>
       {error && <p className="mt-4 rounded-2xl bg-[#FBF8F1] p-4 text-sm font-semibold text-brand-950 ring-1 ring-gold/30">{error}</p>}
       <button type="button" className="btn-outline mt-6" onClick={() => { setReference(""); setStep(0); setPositions([blankPosition()]); }}>Submit Another Demand</button>
@@ -2199,7 +2199,7 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       <ol className="mt-6 grid grid-cols-5 gap-1" aria-label="Demand form progress">
         {steps.map((label, i) => (
           <li key={label}><button type="button" disabled={i > step} onClick={() => i < step && setStep(i)} aria-current={step === i ? "step" : undefined} aria-label={`Step ${i + 1}: ${label}`}
-            className={`min-h-[52px] w-full rounded-xl px-1 py-2 text-[10px] font-extrabold leading-3 ring-1 sm:text-xs ${step === i ? "bg-brand-950 text-white ring-gold" : i < step ? "bg-[#FBF8F1] text-brand-950 ring-gold/40" : "bg-mist text-slate-500 ring-slate-200"}`}><span className="hidden sm:inline">{i + 1}. {label}</span><span className="sm:hidden" aria-hidden="true">{i + 1}</span></button></li>
+            className={`min-h-[52px] w-full rounded-xl px-1 py-2 text-[10px] font-extrabold leading-3 ring-1 sm:text-xs ${step === i ? "bg-gold text-brand-950 ring-gold" : i < step ? "bg-[#FBF8F1] text-brand-950 ring-gold/40" : "bg-mist text-slate-500 ring-slate-200"}`}><span className="hidden sm:inline">{i + 1}. {label}</span><span className="sm:hidden" aria-hidden="true">{i + 1}</span></button></li>
         ))}
       </ol>
 
@@ -2277,8 +2277,8 @@ function DemandForm({ sb, demoMode }: { sb: any; demoMode: boolean }) {
       <div className="mt-7 flex flex-wrap gap-3">
         {step > 0 && <button type="button" className="btn-outline" onClick={() => { setError(""); setStep(step - 1); }}>← Back</button>}
         {step < 4
-          ? <button type="button" className="btn-primary px-7" onClick={next}>Continue →</button>
-          : <button disabled={busy} aria-busy={busy} className="btn-primary px-7 text-base">{busy ? "Submitting demand…" : "Submit Manpower Demand →"}</button>}
+          ? <button type="button" className="btn-gold px-7" onClick={next}>Continue →</button>
+          : <button disabled={busy} aria-busy={busy} className="btn-gold px-7 text-base">{busy ? "Submitting demand…" : "Submit Manpower Demand →"}</button>}
       </div>
     </form>
   );

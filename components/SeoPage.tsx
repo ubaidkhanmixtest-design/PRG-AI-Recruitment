@@ -36,7 +36,7 @@ export default function SeoPage({
 }) {
   return (
     <main className="min-h-screen bg-white text-[#17202A]">
-      <header className="bg-[#07182E] text-white">
+      <header className="border-b border-[#E5E9EE] bg-white text-[#07182E]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <a href={`${BASE_PATH}/`} className="text-lg font-black tracking-tight">prime <span className="text-[#D6B25E]">PRG</span></a>
           <nav className="flex flex-wrap gap-4 text-sm font-semibold">
@@ -53,14 +53,14 @@ export default function SeoPage({
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-8">
           {flag && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={flag} alt="" loading="lazy" className="h-10 w-16 rounded-md object-cover ring-1 ring-white/30" />
+            <img src={flag} alt="" loading="lazy" className="h-10 w-16 rounded-md object-cover ring-1 ring-[#E5E9EE]" />
           )}
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#D6B25E]">{eyebrow}</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">{title}</h1>
-          <p className="mt-4 max-w-2xl text-base text-white/80">{intro}</p>
+          <p className="mt-4 max-w-2xl text-base text-[#3D4852]">{intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={`${BASE_PATH}/employers`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</a>
-            <WhatsAppChooser triggerClassName="rounded-full border border-white/40 px-6 py-3 text-sm font-bold hover:border-[#D6B25E] hover:text-[#D6B25E]">WhatsApp PRG</WhatsAppChooser>
+            <WhatsAppChooser triggerClassName="rounded-full border border-[#07182E]/30 px-6 py-3 text-sm font-bold text-[#07182E] hover:border-[#B08D57] hover:text-[#8C6A2F]">WhatsApp PRG</WhatsAppChooser>
           </div>
         </div>
       </header>
@@ -100,7 +100,7 @@ export default function SeoPage({
             </div>
           ))}
         </div>
-        <p className="mt-8 rounded-2xl bg-[#07182E] p-6 text-white">
+        <p className="mt-8 rounded-2xl bg-[#FBF8F1] p-6 text-[#07182E] ring-1 ring-[#B08D57]/40">
           <span className="font-bold">Important:</span> All recruitment is subject to a genuine employer demand, destination-country rules and the official recruitment process. PRG never guarantees a job or a visa, and candidates should never pay any unauthorised person.
         </p>
       </section>
@@ -118,9 +118,9 @@ export default function SeoPage({
         </section>
       )}
 
-      <footer className="bg-[#07182E] py-8 text-center text-sm text-white/70">
-        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-white/90 underline hover:text-[#D6B25E]">{n.display}</a></span>))} · info@prg.com.pk · <CookieSettingsLink className="font-bold text-white/90 underline hover:text-[#D6B25E]" />
-        <span className="mt-4 flex items-center justify-center gap-2 text-white"><span>Follow us:</span><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#D6B25E] hover:text-[#07182E]"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#D6B25E] hover:text-[#07182E]"><InstagramIcon className="h-5 w-5" /></a></span>
+      <footer className="border-t border-[#E5E9EE] bg-white py-8 text-center text-sm text-[#3D4852]">
+        Prime Recruitment Group (PRG) — Overseas Manpower Recruitment from Pakistan · WhatsApp {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-[#07182E] underline hover:text-[#8C6A2F]">{n.display}</a></span>))} · info@prg.com.pk · <CookieSettingsLink className="font-bold text-[#07182E] underline hover:text-[#8C6A2F]" />
+        <span className="mt-4 flex items-center justify-center gap-2 text-[#07182E]"><span>Follow us:</span><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#B08D57]/10 text-[#07182E] transition hover:bg-[#D6B25E] hover:text-[#07182E]"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#B08D57]/10 text-[#07182E] transition hover:bg-[#D6B25E] hover:text-[#07182E]"><InstagramIcon className="h-5 w-5" /></a></span>
       </footer>
 
       <CookieConsent />
