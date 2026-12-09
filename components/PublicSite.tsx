@@ -454,6 +454,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
   const [resourceFilter, setResourceFilter] = useState("All");
   const [readiness, setReadiness] = useState<string[]>([]);
   const [countriesOpen, setCountriesOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
   const [lang, setLang] = useState("en");
   const [detectedLang, setDetectedLang] = useState<string | null>(null);
   const t = (key: DictKey) => translate(lang, key);
@@ -1723,11 +1724,21 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
 
 
       <div className="fixed bottom-24 end-4 z-40 flex flex-col items-center gap-3 lg:bottom-6 lg:end-6">
+        {emailCopied && (
+          <div role="status" className="max-w-[230px] rounded-2xl bg-brand-950 px-4 py-2.5 text-center text-xs font-bold leading-5 text-white shadow-premium ring-1 ring-gold/50">
+            Email copied: <span dir="ltr">{EMAIL_DISPLAY}</span>
+          </div>
+        )}
         <a href={`${BASE_PATH}/#quick-apply`} aria-label="Apply now — quick candidate form" title="Apply Now"
           className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-brand-950 shadow-[0_14px_35px_rgba(176,141,87,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
           <ApplyIcon className="h-6 w-6" />
         </a>
         <a href={EMAIL_URL} aria-label="Email PRG" title="Email PRG"
+          onClick={() => {
+            try { navigator.clipboard.writeText(EMAIL_DISPLAY); } catch {}
+            setEmailCopied(true);
+            window.setTimeout(() => setEmailCopied(false), 3000);
+          }}
           className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-950 text-goldlight shadow-[0_14px_35px_rgba(7,24,46,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
           <MailIcon className="h-6 w-6" />
         </a>
