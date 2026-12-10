@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { BASE_PATH } from "@/lib/basePath";
 
 type LogoProps = {
   tone?: "dark" | "light";
@@ -10,10 +11,9 @@ type LogoProps = {
 };
 
 /**
- * Temporary PRG logo — Concept 2 "Prime Wordmark".
- * Clean lowercase "prime" with an original flowing navy-to-antique-gold
- * wing/swoosh at the upper right. Kept in one component so the owner can
- * swap the final logo later without touching every screen.
+ * PRG final logo (refined second logo, supplied by the owner 2026-12-11)
+ * on light surfaces. On dark surfaces the navy "PRG" letters would blend
+ * into the background, so the light text wordmark is kept there instead.
  */
 export default function Logo({
   tone = "dark",
@@ -23,6 +23,19 @@ export default function Logo({
 }: LogoProps) {
   const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const light = tone === "light";
+
+  if (!light) {
+    const imgHeight =
+      size === "compact" ? "h-12 sm:h-14" : size === "large" ? "h-20" : "h-14 sm:h-16";
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`${BASE_PATH}/prg-logo.svg`}
+        alt="Prime Recruitment Group (PRG)"
+        className={`${imgHeight} w-auto max-w-full ${className}`}
+      />
+    );
+  }
 
   const sizes = {
     compact: {

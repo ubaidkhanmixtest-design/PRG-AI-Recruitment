@@ -13,6 +13,8 @@ import jobsData from "@/lib/jobs.json";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
 import { TIKTOK_URL, INSTAGRAM_URL, TikTokIcon, InstagramIcon } from "@/components/SocialIcons";
 import CookieConsent, { CookieSettingsLink } from "@/components/CookieConsent";
+import HeroPhotos from "@/components/HeroPhotos";
+import { HERO_CITY_FULL, HERO_VARIANT } from "@/lib/heroImages";
 
 const EMAIL_DISPLAY = "info@prg.com.pk";
 const EMAIL_URL = "mailto:info@prg.com.pk";
@@ -156,7 +158,26 @@ const SECTORS = [
     roles: ["Driver", "Plumber", "Painter", "HVAC Technician", "General Worker", "Helper"],
     focus: "Verified experience, adaptability, document readiness and employer requirements.",
   },
+  {
+    icon: "⬡",
+    title: "Transportation & Logistics",
+    text: "Drivers, heavy-vehicle operators and warehouse staff for transport, logistics and cargo operations.",
+    roles: ["Truck and Bus Drivers", "Heavy Vehicle Operators", "Forklift Operators", "Crane Operators", "Excavator and Loader Operators", "Warehouse and Logistics Workers", "Cargo and Container Handling Staff"],
+    focus: "Valid driving licences, heavy-vehicle experience, safety compliance and warehouse readiness.",
+  },
 ] as const;
+
+/** Slugs for the five sectors featured in the homepage Industries preview. */
+const PREVIEW_SLUGS: Record<string, string> = {
+  Construction: "construction",
+  Manufacturing: "manufacturing",
+  Hospitality: "hospitality",
+  Engineering: "engineering",
+  "Transportation & Logistics": "transportation-logistics",
+};
+
+/** The five featured sectors, in homepage order. The /industries page keeps all 8 cards. */
+const PREVIEW_SECTORS = SECTORS.filter((s) => s.title in PREVIEW_SLUGS);
 
 const MARKETS = [
   { name: "Saudi Arabia", region: "Gulf employer market", text: "Manpower demand coordination for construction, operations, hospitality and general workforce roles." },
@@ -527,7 +548,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       links: SECTORS.map((sector) => ({ label: sector.title, href: `${BASE_PATH}/industries`, text: sector.text })),
     },
     {
-      key: "countries", label: "Countries", heading: "Employer markets",
+      key: "countries", label: "Global Network", heading: "Employer markets",
       intro: "Gulf, Europe, Asia & Pacific, Africa, the Americas and other international markets — subject to employer demand and the official process.",
       links: [
         { label: "View All Countries", href: `${BASE_PATH}/countries`, text: `See all ${ALL_COUNTRIES_COUNT} countries grouped by region.`, action: "countries" as const },
@@ -559,6 +580,15 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
     },
   ];
 
+  // Demo-style header: gold underline under the current page in the nav row.
+  const menuPage: Record<string, PublicPage> = { services: "services", sectors: "industries", countries: "countries", resources: "resources", jobseekers: "job-seekers" };
+  const isMenuActive = (key: string) => page === menuPage[key];
+  // Redesign hero headline: "Connecting Global Talent with" white /
+  // "Leading Employers" gold, on two lines.
+  const heroTitle = t("heroTitle");
+  const heroGoldWord = "Leading Employers";
+  const heroGoldIdx = heroTitle.indexOf(heroGoldWord);
+
   return (
     <div id="top" className="min-h-screen bg-mist pb-[76px] text-slate-800 lg:pb-0">
       <AutoTranslate lang={lang} />
@@ -581,37 +611,34 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         <div className="relative border-b border-slate-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <a href={`${BASE_PATH}/`} className="shrink-0" aria-label="Prime Recruitment Group home"><Logo size="compact" /></a>
-            <div className="flex shrink-0 items-center gap-2">
-              <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-slate-100 2xl:inline-flex">{t("employerLogin")}</a>
-              <a href={`${BASE_PATH}/employers`} className="btn-gold hidden sm:inline-flex">{t("submitDemand")}</a>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <a href={`${BASE_PATH}/candidate-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-slate-100 xl:inline-flex">{t("candidateLogin")}</a>
+              <a href={`${BASE_PATH}/employer-portal`} className="hidden min-h-[44px] items-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-extrabold text-brand-950 hover:bg-slate-100 xl:inline-flex">{t("employerLogin")}</a>
+              {demoMode && onOpenDemo
+                ? <button onClick={onOpenDemo} className="hidden font-extrabold text-brand-950 hover:text-golddark sm:inline-flex">Staff Demo</button>
+                : <button onClick={openLogin} className="hidden font-extrabold text-brand-950 hover:text-golddark sm:inline-flex">{t("staffLogin")}</button>}
+              <a href={`${BASE_PATH}/#quick-apply`} className="btn-gold hidden !rounded-full sm:inline-flex">Apply Now</a>
               <InstallAppButton className="hidden min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-gold px-2.5 text-xs font-extrabold text-brand-950 transition hover:bg-goldlight sm:inline-flex sm:px-3 sm:text-sm xl:hidden" />
               <button className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-xl border border-slate-300 px-2.5 text-sm font-bold text-brand-950 sm:px-3 xl:hidden"
                 onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Toggle menu">☰ {t("menu")}</button>
             </div>
           </div>
 
+          {/* Redesign nav: Home, About PRG, Industries, Services, Global Network, Careers, Contact.
+              Resources and Job Seekers pages stay live (footer + portals) but are no longer main-nav items. */}
           <nav className="mx-auto hidden max-w-7xl items-center justify-center gap-1 border-t border-slate-200 px-4 py-1.5 sm:px-6 lg:px-8 xl:flex" aria-label="Main navigation">
-            <a className="nav-link" href={`${BASE_PATH}/`} onMouseEnter={() => setOpenMenu(null)}>{t("home")}</a>
-            <a className="nav-link" href={`${BASE_PATH}/about`} onMouseEnter={() => setOpenMenu(null)}>{t("about")}</a>
-            {menus.filter((menu) => menu.key !== "jobseekers").map((menu) => (
-              <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
-                onMouseEnter={() => setOpenMenu(menu.key)}
-                onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
-                className={`nav-link ${openMenu === menu.key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
-                {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
+            <a className={`nav-link ${page === "home" ? "nav-link-active" : ""}`} href={`${BASE_PATH}/`} onMouseEnter={() => setOpenMenu(null)} aria-current={page === "home" ? "page" : undefined}>{t("home")}</a>
+            <a className={`nav-link ${page === "about" ? "nav-link-active" : ""}`} href={`${BASE_PATH}/about`} onMouseEnter={() => setOpenMenu(null)} aria-current={page === "about" ? "page" : undefined}>{t("aboutPrg")}</a>
+            {(["sectors", "services", "countries"] as const).map((key) => (
+              <button key={key} type="button" aria-expanded={openMenu === key} aria-haspopup="true"
+                onMouseEnter={() => setOpenMenu(key)}
+                onClick={() => setOpenMenu(openMenu === key ? null : key)}
+                className={`nav-link ${isMenuActive(key) ? "nav-link-active" : ""} ${openMenu === key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
+                {t(key === "sectors" ? "industries" : key === "services" ? "servicesNav" : "globalNetwork")} <span aria-hidden="true">⌄</span>
               </button>
             ))}
-            <a className="nav-link" href={`${BASE_PATH}/employers`} onMouseEnter={() => setOpenMenu(null)}>{t("employers")}</a>
-            {menus.filter((menu) => menu.key === "jobseekers").map((menu) => (
-              <button key={menu.key} type="button" aria-expanded={openMenu === menu.key} aria-haspopup="true"
-                onMouseEnter={() => setOpenMenu(menu.key)}
-                onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
-                className={`nav-link ${openMenu === menu.key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
-                {t(menu.key === "sectors" ? "industries" : menu.key === "jobseekers" ? "jobSeekers" : menu.key)} <span aria-hidden="true">⌄</span>
-              </button>
-            ))}
-            <a className="nav-link" href={`${BASE_PATH}/jobs`} onMouseEnter={() => setOpenMenu(null)}>{t("openJobs")}</a>
-            <a className="nav-link" href={`${BASE_PATH}/contact`} onMouseEnter={() => setOpenMenu(null)}>{t("contact")}</a>
+            <a className={`nav-link ${page === "jobs" ? "nav-link-active" : ""}`} href={`${BASE_PATH}/jobs`} onMouseEnter={() => setOpenMenu(null)} aria-current={page === "jobs" ? "page" : undefined}>{t("careers")}</a>
+            <a className={`nav-link ${page === "contact" ? "nav-link-active" : ""}`} href={`${BASE_PATH}/contact`} onMouseEnter={() => setOpenMenu(null)} aria-current={page === "contact" ? "page" : undefined}>{t("contactNav")}</a>
           </nav>
 
           {openMenu && (
@@ -642,7 +669,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           {mobileOpen && (
             <nav className="max-h-[calc(100vh-120px)] overflow-y-auto border-t border-slate-200 px-4 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
               <div className="grid gap-2">
-                {menus.map((menu) => (
+                {menus.filter((menu) => ["services", "sectors", "countries"].includes(menu.key)).map((menu) => (
                   <details key={menu.key} className="group rounded-2xl border border-slate-200 bg-slate-50">
                     <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 py-3 font-extrabold text-brand-950">
                       {menu.label}<span aria-hidden="true" className="transition group-open:rotate-180">⌄</span>
@@ -656,7 +683,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     </div>
                   </details>
                 ))}
-                {[["Home", `${BASE_PATH}/`], ["About Us", `${BASE_PATH}/about`], ["Open Jobs", `${BASE_PATH}/jobs`], ["Employers", `${BASE_PATH}/employers`], ["Vision & Mission", `${BASE_PATH}/about`], ["Our Process", `${BASE_PATH}/services`], ["Why PRG", `${BASE_PATH}/about`], ["Our Team", `${BASE_PATH}/about`], ["Contact Us", `${BASE_PATH}/contact`]].map(([label, href]) => (
+                {[["Home", `${BASE_PATH}/`], ["About PRG", `${BASE_PATH}/about`], ["Careers", `${BASE_PATH}/jobs`], ["Contact", `${BASE_PATH}/contact`]].map(([label, href]) => (
                   <a key={href} href={href} onClick={closeMenus} className="rounded-2xl border border-slate-200 px-4 py-3 font-extrabold text-brand-950 hover:bg-gold/10">{label}</a>
                 ))}
                 <div className="mt-2 grid grid-cols-2 gap-2">
@@ -690,24 +717,95 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           </div>
         </section>
         )}
-        {/* Hero: clear employer and candidate paths */}
+        {/* Hero: redesign — navy, globe, city skyline, four worker photos.
+            Variant "full" (alternative preview): the complete city background
+            image is the hero background and the four separate cards are not
+            shown, so the hero still has exactly four unique faces. */}
         {page === "home" && (
-        <section className="relative overflow-hidden bg-white text-brand-950">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE_PATH}/images/business-meeting.webp`} alt="Business professionals discussing international manpower requirements in a meeting" loading="eager" fetchPriority="high" width={1920} height={1280} decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-20" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(176,141,87,0.30),transparent_34%),radial-gradient(circle_at_88%_10%,rgba(176,141,87,0.22),transparent_30%),linear-gradient(100deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.90)_48%,rgba(255,255,255,0.72)_100%)]" />
-          <GlobalWallpaper />
-          <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+        <section className={`relative overflow-hidden bg-[#001B35] text-white ${HERO_VARIANT === "full" ? "lg:min-h-[640px]" : ""}`}>
+          {HERO_VARIANT === "full" ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={HERO_CITY_FULL.src} alt={HERO_CITY_FULL.alt} loading="eager" fetchPriority="high" width={1672} height={941} decoding="async"
+                style={{ objectPosition: HERO_CITY_FULL.position }}
+                className="absolute inset-0 hidden h-full w-full object-cover lg:block" />
+              {/* Dark gradient on the left only, so the headline stays readable over the image */}
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-[#001B35]/90 via-[#001B35]/45 to-[#001B35]/5 lg:block" />
+            </>
+          ) : (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${BASE_PATH}/hero-globe.svg`} alt="Planet Earth at night with city lights" loading="eager" fetchPriority="high" width={1400} height={1400} decoding="async"
+                className="absolute -top-[8%] right-0 h-[116%] w-full object-cover object-center opacity-90 lg:w-[66%] lg:-right-[26%]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#001B35] via-[#001B35]/45 to-[#001B35]/10" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_50%,rgba(245,181,27,0.18),transparent_45%)]" />
+              <HeroPhotos />
+            </>
+          )}
+          <div className={`relative mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8 lg:pt-20 ${HERO_VARIANT === "full" ? "pb-10 lg:pb-16" : "pb-48 sm:pb-48 lg:pb-52"}`}>
+            <div className="max-w-3xl">
+              <p className="mb-4 text-xs font-black uppercase tracking-[0.3em] text-[#F5B51B] sm:text-sm">{t("heroTagline")}</p>
+              <h1 className="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-[46px]">
+                {heroGoldIdx >= 0 ? (
+                  <>
+                    <span className="block">{heroTitle.slice(0, heroGoldIdx).trimEnd()}</span>
+                    <span className="block text-[#F5B51B]">{heroGoldWord}</span>
+                  </>
+                ) : (
+                  heroTitle
+                )}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">{t("heroDescription")}</p>
+              <p className="mt-5 text-base font-bold tracking-wide text-slate-200 sm:text-lg">Construction • Manufacturing • Hospitality • Engineering</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={`${BASE_PATH}/employers`} className="inline-flex rounded-full bg-gradient-to-b from-[#FFC926] via-[#F5B51B] to-[#E8A90C] px-8 py-3.5 text-base font-extrabold text-[#001B35] shadow-[0_10px_25px_rgba(245,181,27,0.35)] transition hover:brightness-110">{t("requestManpower")}</a>
+                <a href={`${BASE_PATH}/job-seekers`} className="inline-flex rounded-full border-2 border-white/80 bg-white/10 px-8 py-3.5 text-base font-extrabold text-white backdrop-blur transition hover:bg-white hover:text-[#001B35]">{t("registerCandidate")}</a>
+              </div>
+            </div>
+          </div>
+          {HERO_VARIANT === "full" && (
+            /* Mobile/tablet: the complete city background as a full-width band below the text, so all four faces stay visible. */
+            <div className="relative lg:hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={HERO_CITY_FULL.src} alt={HERO_CITY_FULL.alt} loading="lazy" decoding="async" className="w-full" />
+            </div>
+          )}
+        </section>
+        )}
+
+        {/* Industries preview — homepage (5 featured sectors; /industries page keeps all 8 cards) */}
+        {page === "home" && (
+        <section id="industries-preview" className="bg-mist py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="inline-flex rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-golddark">
-                  Pakistan → International Employers
-                </p>
-                <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                  {t("heroTitle")}
-                </h1>
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                <p className="eyebrow">{t("industries")}</p>
+                <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">{t("industriesPreviewTitle")}</h2>
+                <p className="mt-3 max-w-2xl leading-7 text-slate-600">{t("industriesPreviewIntro")}</p>
+              </div>
+              <a href={`${BASE_PATH}/industries`} className="text-sm font-extrabold text-golddark hover:underline">View all industries →</a>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {PREVIEW_SECTORS.map((sector) => (
+                <a key={sector.title} href={`${BASE_PATH}/industries/${PREVIEW_SLUGS[sector.title]}`} className="group rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-premium">
+                  <span className="text-2xl text-golddark" aria-hidden="true">{sector.icon}</span>
+                  <span className="mt-3 block text-lg font-black text-brand-950">{sector.title}</span>
+                  <span className="mt-2 block text-sm leading-6 text-slate-600">{sector.text}</span>
+                  <span className="mt-4 block text-sm font-extrabold text-golddark group-hover:underline">View industry details →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* Employer and candidate paths — moved below the demo hero */}
+        {page === "home" && (
+        <section className="bg-white py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-start gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+              <div>
+                <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
                   {t("heroSub")}
                 </p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">

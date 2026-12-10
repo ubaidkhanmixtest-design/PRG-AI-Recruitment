@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import SeoPage, { pageMeta } from "@/components/SeoPage";
 import data from "@/lib/seoData.json";
+import { INDUSTRY_IMAGES } from "@/lib/industryImages";
 type I = (typeof data.industries)[number];
 export function generateStaticParams() { return data.industries.map((s) => ({ slug: s.slug })); }
 function find(slug: string): I { return data.industries.find((s) => s.slug === slug) as I; }
@@ -14,6 +15,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   const combos = data.combos.filter((x) => x.industrySlug === i.slug).slice(0, 12);
   return (
     <SeoPage eyebrow="Industries We Serve" title={`${i.name} Manpower from Pakistan`} intro={`PRG recruits and prepares ${i.name.toLowerCase()} workforce from Pakistan for international employers, matched role by role to the confirmed job order.`}
+      banner={INDUSTRY_IMAGES[i.slug]}
       bulletsTitle={`Roles PRG Recruits — ${i.name}`} bullets={i.roles}
       body={[`Screening focus for ${i.name.toLowerCase()}: ${i.focus}`, "Candidates are sourced from across Pakistan, screened and shortlisted against the employer's criteria, and prepared through medical, documentation and deployment steps."]}
       faq={[

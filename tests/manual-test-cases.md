@@ -9,7 +9,7 @@ Live site: https://ubaidkhanmixtest-design.github.io/PRG-AI-Recruitment/
 
 | ID | Module | Test case | Steps | Expected result | Test account needed |
 |---|---|---|---|---|---|
-| TC-001 | Homepage | Homepage loads | Open live site URL | Homepage loads, hero heading "Your Trusted Global Manpower Recruitment Partner" visible, no blank/Loading screen stuck | No |
+| TC-001 | Homepage | Homepage loads | Open live site URL | Homepage loads, hero heading "Connecting Global Talent with Leading Employers" visible (redesign headline 2026-12-11), tagline "GLOBAL WORKFORCE SOLUTIONS" above it, four worker photo slots + city skyline + globe in the hero, no blank/Loading screen stuck | No |
 | TC-002 | Homepage | Main navigation | Click Home, About Us, Our Services, Industries, Employers, Job Seekers, Contact Us | Each link scrolls/opens correct section, no broken link | No |
 | TC-003 | Homepage | Hero CTAs | Click "SUBMIT MANPOWER DEMAND", then back; click "EXPLORE OUR SERVICES" | Demand form section opens; services section opens | No |
 | TC-004 | Homepage | Images | Scroll full homepage | Hero, sectors, vision/mission and workforce photos load, no broken image icons | No |

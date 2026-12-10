@@ -29,16 +29,20 @@ export const PROCESS = [
 type Related = { label: string; href: string };
 
 export default function SeoPage({
-  eyebrow, title, intro, bulletsTitle, bullets, body, related, faq, flag,
+  eyebrow, title, intro, bulletsTitle, bullets, body, related, faq, flag, banner,
 }: {
   eyebrow: string; title: string; intro: string; bulletsTitle: string; bullets: string[];
   body: string[]; related: Related[]; faq: [string, string][]; flag?: string;
+  banner?: { src: string; alt: string; position?: string };
 }) {
   return (
     <main className="min-h-screen bg-white text-[#17202A]">
       <header className="border-b border-[#E5E9EE] bg-white text-[#07182E]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <a href={`${BASE_PATH}/`} className="text-lg font-black tracking-tight">prime <span className="text-[#D6B25E]">PRG</span></a>
+          <a href={`${BASE_PATH}/`} aria-label="Prime Recruitment Group home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${BASE_PATH}/prg-logo.svg`} alt="Prime Recruitment Group" className="h-11 w-auto" />
+          </a>
           <nav className="flex flex-wrap gap-4 text-sm font-semibold">
             <a href={`${BASE_PATH}/`} className="hover:text-[#D6B25E]">Home</a>
             <a href={`${BASE_PATH}/countries/`} className="hover:text-[#D6B25E]">Countries</a>
@@ -62,6 +66,10 @@ export default function SeoPage({
             <a href={`${BASE_PATH}/employers`} className="rounded-full bg-[#B08D57] px-6 py-3 text-sm font-bold text-white hover:bg-[#8C6A2F]">Submit Manpower Demand</a>
             <WhatsAppChooser triggerClassName="rounded-full border border-[#07182E]/30 px-6 py-3 text-sm font-bold text-[#07182E] hover:border-[#B08D57] hover:text-[#8C6A2F]">WhatsApp PRG</WhatsAppChooser>
           </div>
+          {banner && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={banner.src} alt={banner.alt} loading="lazy" decoding="async" style={{ objectPosition: banner.position ?? "center" }} className="mt-8 h-56 w-full rounded-3xl object-cover ring-1 ring-[#E5E9EE] sm:h-72" />
+          )}
         </div>
       </header>
 

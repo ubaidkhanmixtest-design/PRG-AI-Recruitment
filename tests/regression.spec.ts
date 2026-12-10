@@ -30,22 +30,19 @@ async function dismissCookieBanner(page: Page) {
   }
 }
 
-test("TC-002 header nav: all 10 items visible at desktop width", async ({ page }) => {
+test("TC-002 header nav: all 7 items visible at desktop width (redesign 2026-12-11)", async ({ page }) => {
   await page.goto("./");
   await dismissCookieBanner(page);
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   await expect(nav).toBeVisible();
   for (const item of [
     "Home",
-    "About Us",
-    "Our Services",
+    "About PRG",
     "Industries",
-    "Countries",
-    "Resources",
-    "Employers",
-    "Job Seekers",
-    "Open Jobs",
-    "Contact Us",
+    "Services",
+    "Global Network",
+    "Careers",
+    "Contact",
   ]) {
     // Non-exact: dropdown buttons render the label plus a "⌄" arrow.
     await expect(nav.getByText(item).first()).toBeVisible();
@@ -224,7 +221,7 @@ test("TC-046 mobile 390px: no horizontal scroll, hamburger menu opens", async ({
   // same link labels, so an unscoped lookup would match the hidden one.
   const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(mobileNav.getByText("Home", { exact: true })).toBeVisible();
-  await expect(mobileNav.getByText("Contact Us", { exact: true })).toBeVisible();
+  await expect(mobileNav.getByText("Contact", { exact: true })).toBeVisible();
 });
 
 test("TC-005 footer: official email and policy links present, floating buttons do not overlap", async ({ page }) => {

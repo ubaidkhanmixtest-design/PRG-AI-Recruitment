@@ -58,16 +58,25 @@ export type DictKey =
   | "staffLogin" | "installApp" | "forCandidates" | "hireWorkforce"
   | "viewAllCountries" | "looking" | "whyChoose" | "process" | "ourTeam"
   | "privacy" | "terms" | "registerCandidate" | "language" | "menu"
-  | "openJobs";
+  | "openJobs" | "aboutPrg" | "globalNetwork" | "careers" | "candidateLogin"
+  | "requestManpower" | "heroTagline" | "heroDescription" | "servicesNav" | "contactNav"
+  | "industriesPreviewTitle" | "industriesPreviewIntro";
 
 const EN: Record<DictKey, string> = {
   home: "Home", about: "About Us", services: "Our Services", industries: "Industries",
   employers: "Employers", jobSeekers: "Job Seekers", contact: "Contact Us",
   countries: "Countries", resources: "Resources",
-  heroTitle: "Your Trusted Global Manpower Recruitment Partner",
+  heroTitle: "Connecting Global Talent with Leading Employers",
+  heroTagline: "GLOBAL WORKFORCE SOLUTIONS",
+  heroDescription: "Building global workforce connections through professional recruitment solutions, industry expertise and technology-driven processes.",
   heroSub: "Connecting International Employers with Skilled, Qualified and Reliable Workforce from Pakistan.",
   submitDemand: "Submit Manpower Demand", exploreServices: "Explore Our Services",
   employerLogin: "Employer Login", candidatePortal: "Candidate Portal",
+  candidateLogin: "Candidate Login", requestManpower: "Request Manpower",
+  aboutPrg: "About PRG", globalNetwork: "Global Network", careers: "Careers",
+  servicesNav: "Services", contactNav: "Contact",
+  industriesPreviewTitle: "Industries we serve",
+  industriesPreviewIntro: "Skilled, semi-skilled and general workforce for the industries that build, produce and serve — screened role by role.",
   staffLogin: "Staff Login", installApp: "Install App", forCandidates: "For Candidates",
   hireWorkforce: "Hire Workforce", viewAllCountries: "View All Countries",
   looking: "Looking for Reliable Manpower?", whyChoose: "Why Companies Choose PRG",

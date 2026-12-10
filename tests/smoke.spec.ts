@@ -44,7 +44,8 @@ test("homepage loads with hero and no console errors", async ({ page }) => {
   await page.goto("./");
   await expect(
     page.getByRole("heading", {
-      name: /Your Trusted Global Manpower Recruitment Partner/i,
+      // Redesign headline (2026-12-11): "Connecting Global Talent with Leading Employers".
+      name: /Connecting Global Talent with Leading Employers/i,
     })
   ).toBeVisible();
   await expect(page.getByText("Employer Login").first()).toBeVisible();
@@ -68,7 +69,8 @@ test("language switch to Urdu and back to English (Main)", async ({ page }) => {
   await page.getByText("English (Main)").click();
   await expect(
     page.getByRole("heading", {
-      name: /Your Trusted Global Manpower Recruitment Partner/i,
+      // Redesign headline (2026-12-11): "Connecting Global Talent with Leading Employers".
+      name: /Connecting Global Talent with Leading Employers/i,
     })
   ).toBeVisible();
   await expect(page.locator("html")).not.toHaveAttribute("dir", "rtl");
@@ -113,5 +115,28 @@ test("candidate portal page loads with register/sign-in", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: /sign in|register/i }).first()
   ).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
+test("transportation & logistics industry page loads with its roles and banner", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("industries/transportation-logistics/");
+  await expect(page.getByRole("heading", { name: /Transportation & Logistics Manpower/i })).toBeVisible();
+  await expect(page.getByText("Truck and Bus Drivers")).toBeVisible();
+  await expect(page.getByText("Crane Operators")).toBeVisible();
+  await expect(page.getByText("Cargo and Container Handling Staff")).toBeVisible();
+  await expect(page.getByAltText(/Transportation and logistics workforce/i)).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
+test("homepage industries preview shows five featured sectors", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("");
+  const preview = page.locator("#industries-preview");
+  await expect(preview.getByRole("heading", { name: "Industries we serve" })).toBeVisible();
+  for (const slug of ["construction", "manufacturing", "hospitality", "engineering", "transportation-logistics"]) {
+    await expect(preview.locator(`a[href*="/industries/${slug}"]`)).toBeVisible();
+  }
+  await expect(preview.getByText("Transportation & Logistics")).toBeVisible();
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
