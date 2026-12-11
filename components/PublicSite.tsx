@@ -261,7 +261,6 @@ const COUNTRY_GROUPS: { region: string; note: string; countries: { name: string;
       { name: "Brunei", code: "bn", slug: "brunei" },
       { name: "China", code: "cn", slug: "china" },
       { name: "Georgia", code: "ge", slug: "georgia" },
-      { name: "India", code: "in", slug: "india" },
       { name: "Indonesia", code: "id", slug: "indonesia" },
       { name: "Iraq", code: "iq", slug: "iraq" },
       { name: "Japan", code: "jp", slug: "japan" },

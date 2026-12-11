@@ -78,9 +78,9 @@ test("language switch to Urdu and back to English (Main)", async ({ page }) => {
 
 test("View All Countries modal opens and search filters", async ({ page }) => {
   await page.goto("./");
-  // 90 countries live since Dec 2026 (was 55 when the test was written).
+  // 89 countries live since Dec 2026 (was 55 when the test was written; India removed Dec 2026 — PRG does not recruit for India).
   await expect(
-    page.getByRole("button", { name: /View All Countries \(90\)/ }).first()
+    page.getByRole("button", { name: /View All Countries \(89\)/ }).first()
   ).toBeVisible();
   await page
     .getByRole("button", { name: /View All Countries \(\d+\)/ })
