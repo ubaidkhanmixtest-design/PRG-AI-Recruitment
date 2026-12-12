@@ -101,6 +101,13 @@ export default function Portal({ kind }: { kind: PortalKind }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  // Switching between Sign In / Register / Forgot clears stale banners so an
+  // old error (e.g. "Invalid login credentials") never lingers on the next form.
+  function switchMode(next: "in" | "up" | "forgot") {
+    setError("");
+    setNotice("");
+    setMode(next);
+  }
   const [auth, setAuth] = useState({ name: "", company: "", phone: "", email: "", password: "" });
   const [demands, setDemands] = useState<PortalDemand[]>([]);
   const [applications, setApplications] = useState<CandidateApplication[]>([]);
@@ -532,14 +539,14 @@ export default function Portal({ kind }: { kind: PortalKind }) {
               {busy ? "Please wait…" : mode === "in" ? "Sign In" : mode === "up" ? "Create Account" : "Send Reset Email"}
             </button>
             {mode !== "up" && (
-              <button type="button" className={btnGhost} onClick={() => setMode("up")}>Register</button>
+              <button type="button" className={btnGhost} onClick={() => switchMode("up")}>Register</button>
             )}
             {mode !== "in" && (
-              <button type="button" className={btnGhost} onClick={() => setMode("in")}>Sign In</button>
+              <button type="button" className={btnGhost} onClick={() => switchMode("in")}>Sign In</button>
             )}
             {mode !== "forgot" && (
               <button type="button" className="text-sm font-bold text-golddark underline"
-                onClick={() => setMode("forgot")}>Forgot password?</button>
+                onClick={() => switchMode("forgot")}>Forgot password?</button>
             )}
           </div>
         </form>
