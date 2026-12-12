@@ -140,3 +140,22 @@ test("homepage industries preview shows five featured sectors", async ({ page })
   await expect(preview.getByText("Transportation & Logistics")).toBeVisible();
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
+
+test("homepage milestones section shows real dated milestones", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("");
+  const milestones = page.locator("#milestones");
+  await expect(milestones.getByRole("heading", { name: "Milestones so far" })).toBeVisible();
+  for (const title of [
+    "New Website Design Launched",
+    "Transportation & Logistics Added",
+    "Protector Stamp Guide Published",
+    "89 Destination Countries",
+    "Employer & Candidate Portals Live",
+  ]) {
+    await expect(milestones.getByText(title)).toBeVisible();
+  }
+  await expect(milestones.locator('a[href*="/resources/protector-stamp-pakistan/"]')).toBeVisible();
+  await expect(milestones.locator('a[href*="/countries"]')).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});

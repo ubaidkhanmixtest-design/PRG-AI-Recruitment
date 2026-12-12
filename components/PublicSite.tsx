@@ -311,6 +311,46 @@ const COUNTRY_GROUPS: { region: string; note: string; countries: { name: string;
 
 const ALL_COUNTRIES_COUNT = COUNTRY_GROUPS.reduce((total, group) => total + group.countries.length, 0);
 
+/** Homepage milestones — real, dated PRG progress only. No invented numbers,
+ *  no borrowed success stories, no licence claims. Newest first. */
+const MILESTONES = [
+  {
+    date: "11 December 2026",
+    title: "New Website Design Launched",
+    text: "A premium new design with the official PRG logo, professional workforce photography and clearer navigation for employers and candidates.",
+    href: "/about",
+    link: "About PRG →",
+  },
+  {
+    date: "11 December 2026",
+    title: "Transportation & Logistics Added",
+    text: "Our eighth industry: truck and bus drivers, heavy-vehicle operators, forklift and crane operators, warehouse and cargo staff.",
+    href: "/industries/transportation-logistics/",
+    link: "View the industry →",
+  },
+  {
+    date: "9 December 2026",
+    title: "Protector Stamp Guide Published",
+    text: "A free step-by-step guide to the Protector stamp process for Gulf jobs — the documents, fees and full procedure, explained plainly.",
+    href: "/resources/protector-stamp-pakistan/",
+    link: "Read the guide →",
+  },
+  {
+    date: "December 2026",
+    title: "89 Destination Countries",
+    text: "Employer markets across the Gulf, Europe, Asia & Pacific, Africa and the Americas — every requirement subject to employer demand and the official process.",
+    href: "/countries",
+    link: "See all countries →",
+  },
+  {
+    date: "December 2026",
+    title: "Employer & Candidate Portals Live",
+    text: "Secure portals for employers to submit manpower demands and for candidates to register, upload documents and track their application.",
+    href: "/employers",
+    link: "For employers →",
+  },
+] as const;
+
 // Public job listings — ONLY real, confirmed open demands (see lib/jobs.json).
 // The file starts empty on purpose: until PRG staff add a real demand, the
 // /jobs page shows an honest empty state. Never invent listings here.
@@ -961,6 +1001,29 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button type="button" onClick={openCountries} className="btn-gold px-7">View All Countries ({ALL_COUNTRIES_COUNT}) →</button>
               <a href={`${BASE_PATH}/countries`} className="btn-gold px-7">Open Countries Page →</a>
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* Milestones — real PRG progress, published as it happens */}
+        {page === "home" && (
+        <section id="milestones" className="bg-[#001B35] py-14 text-white lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold">PRG Milestones</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{t("milestonesTitle")}</h2>
+              <p className="mt-4 leading-7 text-slate-300">{t("milestonesIntro")}</p>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {MILESTONES.map((m) => (
+                <a key={m.title} href={`${BASE_PATH}${m.href}`} className="group rounded-3xl bg-white/5 p-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:bg-white/10 hover:ring-gold/50">
+                  <span className="inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-extrabold text-gold ring-1 ring-gold/40">{m.date}</span>
+                  <span className="mt-3 block text-lg font-black">{m.title}</span>
+                  <span className="mt-2 block text-sm leading-6 text-slate-300">{m.text}</span>
+                  <span className="mt-4 block text-sm font-extrabold text-gold group-hover:underline">{m.link}</span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
