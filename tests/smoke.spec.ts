@@ -129,6 +129,19 @@ test("transportation & logistics industry page loads with its roles and banner",
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
 
+test("oil & gas and healthcare industry pages load with roles and banners", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("industries/oil-gas/");
+  await expect(page.getByRole("heading", { name: /Oil & Gas Manpower/i })).toBeVisible();
+  await expect(page.getByText("Roustabouts and Roughnecks")).toBeVisible();
+  await expect(page.getByAltText(/Oil and gas workforce/i)).toBeVisible();
+  await page.goto("industries/healthcare/");
+  await expect(page.getByRole("heading", { name: /Healthcare Manpower/i })).toBeVisible();
+  await expect(page.getByText("Registered Nurses and Staff Nurses")).toBeVisible();
+  await expect(page.getByAltText(/Healthcare workforce/i)).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
 test("homepage industries preview shows five featured sectors", async ({ page }) => {
   const errors = collectConsoleErrors(page);
   await page.goto("");

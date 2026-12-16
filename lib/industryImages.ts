@@ -8,7 +8,8 @@
 // binary files — the site still loads them as normal images.
 // No AI-generated photographs are used here: slots hold PRG's own
 // uploaded photographs (currently a placeholder until the selected
-// photo arrives).
+// photo arrives). Oil & Gas and Healthcare banners were supplied by
+// Ubaid on 2026-12-16, generated via ChatGPT at his request.
 import { BASE_PATH } from "@/lib/basePath";
 
 export const INDUSTRY_IMAGES: Record<string, { src: string; alt: string; position: string }> = {
@@ -16,5 +17,15 @@ export const INDUSTRY_IMAGES: Record<string, { src: string; alt: string; positio
     src: `${BASE_PATH}/industries/transportation-logistics.svg`,
     alt: "Transportation and logistics workforce — trucks, heavy vehicles and warehouse operations",
     position: "center 10%",
+  },
+  "oil-gas": {
+    src: `${BASE_PATH}/industries/oil-gas.svg`,
+    alt: "Oil and gas workforce — refinery, pipelines and offshore operations",
+    position: "center 40%",
+  },
+  healthcare: {
+    src: `${BASE_PATH}/industries/healthcare.svg`,
+    alt: "Healthcare workforce — doctors, nurses and hospital support staff",
+    position: "center 30%",
   },
 };

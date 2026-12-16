@@ -165,6 +165,20 @@ const SECTORS = [
     roles: ["Truck and Bus Drivers", "Heavy Vehicle Operators", "Forklift Operators", "Crane Operators", "Excavator and Loader Operators", "Warehouse and Logistics Workers", "Cargo and Container Handling Staff"],
     focus: "Valid driving licences, heavy-vehicle experience, safety compliance and warehouse readiness.",
   },
+  {
+    icon: "⬢",
+    title: "Oil & Gas",
+    text: "Rig crews, plant operators and safety staff for refineries, pipelines and offshore operations.",
+    roles: ["Roustabouts and Roughnecks", "Drilling Crew and Derrickmen", "Rig Mechanics and Rig Electricians", "Pipe Fitters and Pipeline Welders", "Plant Operators and Process Technicians", "HSE and Safety Officers"],
+    focus: "Safety certification, site discipline, shift readiness and remote-site experience.",
+  },
+  {
+    icon: "✚",
+    title: "Healthcare",
+    text: "Nurses, technicians and hospital support staff for clinics and hospitals.",
+    roles: ["Registered Nurses and Staff Nurses", "Nursing Assistants and Caregivers", "Laboratory Technicians", "Radiology and X-Ray Technicians", "Pharmacists and Pharmacy Technicians", "Ambulance Drivers and Paramedics"],
+    focus: "Verified qualifications, destination licensing requirements and patient-care experience.",
+  },
 ] as const;
 
 /** Slugs for the five sectors featured in the homepage Industries preview. */
@@ -176,7 +190,7 @@ const PREVIEW_SLUGS: Record<string, string> = {
   "Transportation & Logistics": "transportation-logistics",
 };
 
-/** The five featured sectors, in homepage order. The /industries page keeps all 8 cards. */
+/** The five featured sectors, in homepage order. The /industries page keeps all 10 cards. */
 const PREVIEW_SECTORS = SECTORS.filter((s) => s.title in PREVIEW_SLUGS);
 
 const MARKETS = [

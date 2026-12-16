@@ -692,6 +692,36 @@
     "Cargo and Container Handling Staff"
    ],
    "focus": "Valid driving licences, heavy-vehicle experience, safety compliance and warehouse readiness."
+  },
+  {
+   "slug": "oil-gas",
+   "name": "Oil & Gas",
+   "roles": [
+    "Roustabouts and Roughnecks",
+    "Drilling Crew and Derrickmen",
+    "Rig Mechanics and Rig Electricians",
+    "Pipe Fitters and Pipeline Welders",
+    "Scaffolding Inspectors and Riggers",
+    "Plant Operators and Process Technicians",
+    "Instrument and Control Technicians",
+    "HSE and Safety Officers"
+   ],
+   "focus": "Safety certification, site discipline, shift readiness and remote-site experience."
+  },
+  {
+   "slug": "healthcare",
+   "name": "Healthcare",
+   "roles": [
+    "Registered Nurses and Staff Nurses",
+    "Nursing Assistants and Caregivers",
+    "Laboratory Technicians",
+    "Radiology and X-Ray Technicians",
+    "Pharmacists and Pharmacy Technicians",
+    "Physiotherapists",
+    "Medical Receptionists and Hospital Support Staff",
+    "Ambulance Drivers and Paramedics"
+   ],
+   "focus": "Verified qualifications, destination licensing requirements and patient-care experience."
   }
  ],
  "cities": [
