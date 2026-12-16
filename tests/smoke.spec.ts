@@ -202,3 +202,12 @@ test("Wafid medical guide page loads with booking, fees and result steps", async
   await expect(page.getByText(/valid for 60 days/).first()).toBeVisible();
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
+
+test("Gulf work visa guide page loads with country steps", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("resources/gulf-work-visa-process-pakistan/");
+  await expect(page.getByRole("heading", { name: /Gulf Work Visa Process from Pakistan/ })).toBeVisible();
+  await expect(page.getByText(/the employer applies, not you/).first()).toBeVisible();
+  await expect(page.getByText(/Tasheer/).first()).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});

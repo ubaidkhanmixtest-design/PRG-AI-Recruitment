@@ -519,6 +519,14 @@ const RESOURCES = [
     href: "/resources/wafid-gamca-medical-pakistan/",
   },
   {
+    audience: "For Candidates",
+    icon: "⬡",
+    title: "Gulf work visa process guide",
+    summary: "Saudi, UAE, Qatar, Kuwait, Oman and Bahrain — the real steps, in order.",
+    points: ["The employer applies for your visa — nobody can sell you one", "Saudi: Qiwa, E-number, Takamol test, Tasheer fingerprints, e-visa", "Qatar uses its own Visa Centre; UAE entry permit valid two months", "Verify your visa yourself, free, before paying anyone"],
+    href: "/resources/gulf-work-visa-process-pakistan/",
+  },
+  {
     audience: "Safety Guide",
     icon: "⬣",
     title: "Avoiding recruitment scams",
