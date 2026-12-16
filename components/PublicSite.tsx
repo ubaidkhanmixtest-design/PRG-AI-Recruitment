@@ -311,6 +311,35 @@ const COUNTRY_GROUPS: { region: string; note: string; countries: { name: string;
 
 const ALL_COUNTRIES_COUNT = COUNTRY_GROUPS.reduce((total, group) => total + group.countries.length, 0);
 
+/** Candidate journey — the real steps from application to deployment, in order.
+ *  Based on PRG's actual process. No guarantees, no licence claims. */
+const CANDIDATE_STEPS = [
+  {
+    title: "Register in 30 seconds",
+    text: "Name, phone, trade, country and experience — that is all PRG needs to start. No long form and no account needed.",
+  },
+  {
+    title: "Screening & interview",
+    text: "PRG checks your trade and experience against real employer demands. Shortlisted candidates are interviewed by the employer.",
+  },
+  {
+    title: "Trade test, where required",
+    text: "Some destinations and trades require a practical trade test before selection. PRG tells you in advance if yours does.",
+  },
+  {
+    title: "Medical examination",
+    text: "Selected candidates complete the medical examination required by the destination country, coordinated step by step.",
+  },
+  {
+    title: "Visa & Protector stamp",
+    text: "Visa processing and the Protector stamp are completed through the official process, with fees paid only through bank challan.",
+  },
+  {
+    title: "Ticket & deployment",
+    text: "Once every approval is complete, ticketing and departure are coordinated — and PRG follows up after you join.",
+  },
+];
+
 /** Homepage milestones — real, dated PRG progress only. No invented numbers,
  *  no borrowed success stories, no licence claims. Newest first. */
 const MILESTONES = [
@@ -1024,6 +1053,52 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                   <span className="mt-4 block text-sm font-extrabold text-gold group-hover:underline">{m.link}</span>
                 </a>
               ))}
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* Candidate help — how it works for job seekers, documents and safety */}
+        {page === "home" && (
+        <section id="candidate-help" className="bg-mist py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="eyebrow">For Job Seekers</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-brand-950 sm:text-4xl">{t("candidateHelpTitle")}</h2>
+              <p className="mt-4 leading-7 text-slate-600">{t("candidateHelpIntro")}</p>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {CANDIDATE_STEPS.map((step, i) => (
+                <div key={step.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold text-base font-black text-brand-950">{i + 1}</span>
+                  <span className="mt-4 block text-lg font-black text-brand-950">{step.title}</span>
+                  <span className="mt-2 block text-sm leading-6 text-slate-600">{step.text}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-4 lg:grid-cols-2">
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-7">
+                <h3 className="text-lg font-black text-brand-950">Documents to keep ready</h3>
+                <ul className="mt-4 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
+                  {["Valid passport", "CNIC (front and back)", "Recent photographs", "CV or experience proof", "Trade certificates, if any", "Family CNIC copy for Protector"].map((doc) => (
+                    <li key={doc} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-black text-brand-950">✓</span>{doc}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs leading-5 text-slate-500">Exact documents depend on the destination country and employer. PRG confirms your list before any step begins.</p>
+              </div>
+              <div className="rounded-3xl border border-gold/50 bg-gradient-to-br from-goldlight/40 via-white to-white p-6 shadow-card sm:p-7">
+                <h3 className="text-lg font-black text-brand-950">Stay safe — read this first</h3>
+                <ul className="mt-4 space-y-3 text-sm font-semibold leading-6 text-slate-700">
+                  <li className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-950 text-xs font-black text-gold">!</span>Never pay cash to any middleman. Official fees are paid only through bank challan.</li>
+                  <li className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-950 text-xs font-black text-gold">!</span>No one can guarantee a visa or a job. Anyone who promises one is not telling the truth.</li>
+                  <li className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-950 text-xs font-black text-gold">!</span>Keep your original passport with you until the official process requires it.</li>
+                </ul>
+                <a href={`${BASE_PATH}/resources/protector-stamp-pakistan/`} className="mt-5 inline-flex min-h-[48px] items-center rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-extrabold text-brand-950 hover:bg-gold/10">Read the free Protector stamp guide →</a>
+              </div>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#quick-apply" className="btn-gold px-7">Apply in 30 Seconds →</a>
+              <a href={`${BASE_PATH}/candidate-portal`} className="inline-flex min-h-[48px] items-center rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-extrabold text-brand-950 hover:bg-gold/10">Candidate Portal — upload your CV</a>
             </div>
           </div>
         </section>

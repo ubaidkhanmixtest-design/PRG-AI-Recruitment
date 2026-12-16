@@ -61,7 +61,8 @@ export type DictKey =
   | "openJobs" | "aboutPrg" | "globalNetwork" | "careers" | "candidateLogin"
   | "requestManpower" | "heroTagline" | "heroDescription" | "servicesNav" | "contactNav"
   | "industriesPreviewTitle" | "industriesPreviewIntro"
-  | "milestonesTitle" | "milestonesIntro";
+  | "milestonesTitle" | "milestonesIntro"
+  | "candidateHelpTitle" | "candidateHelpIntro";
 
 const EN: Record<DictKey, string> = {
   home: "Home", about: "About Us", services: "Our Services", industries: "Industries",
@@ -80,6 +81,8 @@ const EN: Record<DictKey, string> = {
   industriesPreviewIntro: "Skilled, semi-skilled and general workforce for the industries that build, produce and serve — screened role by role.",
   milestonesTitle: "Milestones so far",
   milestonesIntro: "Real progress, published as it happens. No invented numbers and no borrowed success stories — every entry below is work PRG has actually done.",
+  candidateHelpTitle: "How it works for job seekers",
+  candidateHelpIntro: "From your first application to your flight — the real steps, in order. No shortcuts and no false promises: selection always depends on employer demand and your trade.",
   staffLogin: "Staff Login", installApp: "Install App", forCandidates: "For Candidates",
   hireWorkforce: "Hire Workforce", viewAllCountries: "View All Countries",
   looking: "Looking for Reliable Manpower?", whyChoose: "Why Companies Choose PRG",

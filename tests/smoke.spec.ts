@@ -159,3 +159,24 @@ test("homepage milestones section shows real dated milestones", async ({ page })
   await expect(milestones.locator('a[href*="/countries"]')).toBeVisible();
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
+
+test("homepage candidate help section shows steps, documents and safety", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("");
+  const help = page.locator("#candidate-help");
+  await expect(help.getByRole("heading", { name: "How it works for job seekers" })).toBeVisible();
+  for (const title of [
+    "Register in 30 seconds",
+    "Screening & interview",
+    "Medical examination",
+    "Visa & Protector stamp",
+    "Ticket & deployment",
+    "Documents to keep ready",
+    "Stay safe — read this first",
+  ]) {
+    await expect(help.getByText(title, { exact: true })).toBeVisible();
+  }
+  await expect(help.locator('a[href*="/resources/protector-stamp-pakistan/"]')).toBeVisible();
+  await expect(help.locator('a[href="#quick-apply"]')).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
