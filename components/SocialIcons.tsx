@@ -1,8 +1,9 @@
-// Brand icons for PRG's social profiles (TikTok + Instagram).
+// Brand icons for PRG's social profiles (TikTok, Instagram, WhatsApp Channel).
 // Icon-only links: the profile URL lives in the link href, never as visible text.
 
 export const TIKTOK_URL = "https://www.tiktok.com/@primerecruitmentgroup";
 export const INSTAGRAM_URL = "https://www.instagram.com/prime_recruitmentgroup";
+export const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb6mAImE50UkJCPxxM3u";
 
 export function TikTokIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (

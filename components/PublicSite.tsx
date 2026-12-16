@@ -11,7 +11,7 @@ import { COUNTRY_LANGUAGE, LANGUAGES, languageByCode, translate, type DictKey } 
 import { WHATSAPP_NUMBERS } from "@/lib/whatsapp";
 import jobsData from "@/lib/jobs.json";
 import { WhatsAppChooser } from "@/components/WhatsAppChooser";
-import { TIKTOK_URL, INSTAGRAM_URL, TikTokIcon, InstagramIcon } from "@/components/SocialIcons";
+import { TIKTOK_URL, INSTAGRAM_URL, WHATSAPP_CHANNEL_URL, TikTokIcon, InstagramIcon } from "@/components/SocialIcons";
 import CookieConsent, { CookieSettingsLink } from "@/components/CookieConsent";
 import HeroPhotos from "@/components/HeroPhotos";
 import { HERO_CITY_FULL, HERO_VARIANT } from "@/lib/heroImages";
@@ -191,16 +191,18 @@ const SECTORS = [
   },
 ] as const;
 
-/** Slugs for the five sectors featured in the homepage Industries preview. */
+/** Slugs for the seven sectors featured in the homepage Industries preview. */
 const PREVIEW_SLUGS: Record<string, string> = {
   Construction: "construction",
   Manufacturing: "manufacturing",
   Hospitality: "hospitality",
   Engineering: "engineering",
   "Transportation & Logistics": "transportation-logistics",
+  "Oil & Gas": "oil-gas",
+  Healthcare: "healthcare",
 };
 
-/** The five featured sectors, in homepage order. The /industries page keeps all 10 cards. */
+/** The seven featured sectors, in homepage order. The /industries page keeps all 10 cards. */
 const PREVIEW_SECTORS = SECTORS.filter((s) => s.title in PREVIEW_SLUGS);
 
 const MARKETS = [
@@ -881,7 +883,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
         </section>
         )}
 
-        {/* Industries preview — homepage (5 featured sectors; /industries page keeps all 8 cards) */}
+        {/* Industries preview — homepage (7 featured sectors; /industries page keeps all 10 cards) */}
         {page === "home" && (
         <section id="industries-preview" className="bg-mist py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -893,7 +895,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               </div>
               <a href={`${BASE_PATH}/industries`} className="text-sm font-extrabold text-golddark hover:underline">View all industries →</a>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {PREVIEW_SECTORS.map((sector) => (
                 <a key={sector.title} href={`${BASE_PATH}/industries/${PREVIEW_SLUGS[sector.title]}`} className="group rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-premium">
                   <span className="text-2xl text-golddark" aria-hidden="true">{sector.icon}</span>
@@ -1192,6 +1194,24 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                     <h3 className="mt-4 font-black text-brand-950">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{x}</p>
                   </article>))}
               </div>
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* WhatsApp Channel follow band — homepage */}
+        {page === "home" && (
+        <section className="bg-mist py-12 lg:py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-brand-950 p-7 text-white shadow-premium sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-goldlight">PRG WhatsApp Channel</p>
+                <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Follow PRG on WhatsApp</h2>
+                <p className="mt-3 leading-7 text-white/80">Visa updates, new manpower demands and overseas job alerts — straight to your WhatsApp. One tap to follow, no spam.</p>
+              </div>
+              <a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#25D366] px-7 py-4 text-base font-extrabold text-brand-950 shadow-premium transition hover:-translate-y-0.5 hover:brightness-110">
+                <WhatsAppIcon className="h-6 w-6" /> Follow on WhatsApp
+              </a>
             </div>
           </div>
         </section>
@@ -1971,7 +1991,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <li><a href={`${BASE_PATH}/about`} className="hover:text-golddark">Vision, Mission & Values</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-golddark">Why PRG</a></li>
               <li><a href={`${BASE_PATH}/about`} className="hover:text-golddark">Our Team</a></li>
-              <li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-golddark" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-golddark hover:text-brand-950">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-golddark hover:text-brand-950">{n.display}</a></span>))}</li><li><span className="flex items-center gap-2"><span>Follow us:</span><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><InstagramIcon className="h-5 w-5" /></a></span></li>
+              <li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("contact")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("privacy")}</a></li><li><a href={`${BASE_PATH}/contact`} className="hover:text-golddark">{t("terms")}</a></li><li><CookieSettingsLink className="hover:text-golddark" /></li><li>Official email: <a href={EMAIL_URL} dir="ltr" className="font-bold text-golddark hover:text-brand-950">{EMAIL_DISPLAY}</a></li><li>WhatsApp: {WHATSAPP_NUMBERS.map((n, i) => (<span key={n.display}>{i > 0 && " · "}<a href={n.url} target="_blank" rel="noreferrer" dir="ltr" className="font-bold text-golddark hover:text-brand-950">{n.display}</a></span>))}</li><li><span className="flex items-center gap-2"><span>Follow us:</span><a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noreferrer" aria-label="PRG WhatsApp Channel" title="PRG WhatsApp Channel" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><WhatsAppIcon className="h-5 w-5" /></a><a href={TIKTOK_URL} target="_blank" rel="noreferrer" aria-label="PRG on TikTok" title="PRG on TikTok" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><TikTokIcon className="h-5 w-5" /></a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="PRG on Instagram" title="PRG on Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-brand-950 transition hover:bg-gold hover:text-brand-950"><InstagramIcon className="h-5 w-5" /></a></span></li>
             </ul>
             <h3 className="mt-7 font-black text-brand-950">Portals & Staff</h3>
             <ul className="mt-4 space-y-2.5 text-sm">

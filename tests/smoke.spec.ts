@@ -174,15 +174,27 @@ test("industries page cards open the industry detail page on tap", async ({ page
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
 
-test("homepage industries preview shows five featured sectors", async ({ page }) => {
+test("homepage WhatsApp Channel follow button and footer icon link to the channel", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("");
+  const follow = page.getByRole("link", { name: /Follow on WhatsApp/i });
+  await expect(follow).toBeVisible();
+  await expect(follow).toHaveAttribute("href", "https://whatsapp.com/channel/0029Vb6mAImE50UkJCPxxM3u");
+  await expect(page.getByRole("link", { name: "PRG WhatsApp Channel" })).toHaveAttribute("href", "https://whatsapp.com/channel/0029Vb6mAImE50UkJCPxxM3u");
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
+test("homepage industries preview shows seven featured sectors", async ({ page }) => {
   const errors = collectConsoleErrors(page);
   await page.goto("");
   const preview = page.locator("#industries-preview");
   await expect(preview.getByRole("heading", { name: "Industries we serve" })).toBeVisible();
-  for (const slug of ["construction", "manufacturing", "hospitality", "engineering", "transportation-logistics"]) {
+  for (const slug of ["construction", "manufacturing", "hospitality", "engineering", "transportation-logistics", "oil-gas", "healthcare"]) {
     await expect(preview.locator(`a[href*="/industries/${slug}"]`)).toBeVisible();
   }
   await expect(preview.getByText("Transportation & Logistics")).toBeVisible();
+  await expect(preview.getByText("Oil & Gas")).toBeVisible();
+  await expect(preview.getByText("Healthcare")).toBeVisible();
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
 
