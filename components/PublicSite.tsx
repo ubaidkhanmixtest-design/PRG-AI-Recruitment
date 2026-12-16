@@ -112,6 +112,7 @@ const SECTORS = [
   {
     icon: "◆",
     title: "Construction",
+    slug: "construction",
     text: "Site-ready trades and general workforce for building, infrastructure and project-based hiring.",
     roles: ["Mason", "Steel Fixer", "Carpenter", "Welder", "Electrician", "Helper"],
     focus: "Trade experience, site readiness, safety awareness and physical job fit.",
@@ -119,6 +120,7 @@ const SECTORS = [
   {
     icon: "⬢",
     title: "Manufacturing",
+    slug: "manufacturing",
     text: "Production, machine-operation and factory support workers screened for role fit and reliability.",
     roles: ["Machine Operator", "Production Worker", "Packer", "Quality Helper", "Technician", "Cleaner"],
     focus: "Machine familiarity, shift readiness, consistency and workplace discipline.",
@@ -126,6 +128,7 @@ const SECTORS = [
   {
     icon: "✦",
     title: "Hospitality",
+    slug: "hospitality",
     text: "Service-focused staff for hotels, restaurants and guest-facing operations.",
     roles: ["Waiter", "Cook", "Kitchen Helper", "Housekeeping", "Cleaner", "Service Staff"],
     focus: "Customer service, presentation, communication and service experience.",
@@ -133,6 +136,7 @@ const SECTORS = [
   {
     icon: "⬣",
     title: "Engineering",
+    slug: "engineering",
     text: "Engineering and technical-support manpower for infrastructure, industrial and project environments.",
     roles: ["Site Engineer", "Mechanical Technician", "Electrical Technician", "QA/QC Inspector", "Surveyor", "Draftsman"],
     focus: "Qualifications, technical experience, project exposure and employer specifications.",
@@ -140,6 +144,7 @@ const SECTORS = [
   {
     icon: "◆",
     title: "Technical Workforce",
+    slug: "technical-workforce",
     text: "Specialist trades and technicians screened for practical skills and workplace readiness.",
     roles: ["HVAC Technician", "Industrial Electrician", "Welder", "Fitter", "Plumber", "Maintenance Technician"],
     focus: "Trade testing readiness, tools knowledge, safety awareness and verified experience.",
@@ -147,6 +152,7 @@ const SECTORS = [
   {
     icon: "⬢",
     title: "Industrial Projects",
+    slug: "industrial-projects",
     text: "Workforce coordination for factories, plants, warehouses and large industrial or infrastructure projects.",
     roles: ["Plant Operator", "Forklift Operator", "Warehouse Worker", "Production Worker", "Rigger", "General Worker"],
     focus: "Shift readiness, safety discipline, physical job fit and project timelines.",
@@ -154,6 +160,7 @@ const SECTORS = [
   {
     icon: "✦",
     title: "Skilled & General Workforce",
+    slug: "general-workforce",
     text: "A broad candidate pool across trades, experience levels and employer requirements.",
     roles: ["Driver", "Plumber", "Painter", "HVAC Technician", "General Worker", "Helper"],
     focus: "Verified experience, adaptability, document readiness and employer requirements.",
@@ -161,6 +168,7 @@ const SECTORS = [
   {
     icon: "⬡",
     title: "Transportation & Logistics",
+    slug: "transportation-logistics",
     text: "Drivers, heavy-vehicle operators and warehouse staff for transport, logistics and cargo operations.",
     roles: ["Truck and Bus Drivers", "Heavy Vehicle Operators", "Forklift Operators", "Crane Operators", "Excavator and Loader Operators", "Warehouse and Logistics Workers", "Cargo and Container Handling Staff"],
     focus: "Valid driving licences, heavy-vehicle experience, safety compliance and warehouse readiness.",
@@ -168,6 +176,7 @@ const SECTORS = [
   {
     icon: "⬢",
     title: "Oil & Gas",
+    slug: "oil-gas",
     text: "Rig crews, plant operators and safety staff for refineries, pipelines and offshore operations.",
     roles: ["Roustabouts and Roughnecks", "Drilling Crew and Derrickmen", "Rig Mechanics and Rig Electricians", "Pipe Fitters and Pipeline Welders", "Plant Operators and Process Technicians", "HSE and Safety Officers"],
     focus: "Safety certification, site discipline, shift readiness and remote-site experience.",
@@ -175,6 +184,7 @@ const SECTORS = [
   {
     icon: "✚",
     title: "Healthcare",
+    slug: "healthcare",
     text: "Nurses, technicians and hospital support staff for clinics and hospitals.",
     roles: ["Registered Nurses and Staff Nurses", "Nursing Assistants and Caregivers", "Laboratory Technicians", "Radiology and X-Ray Technicians", "Pharmacists and Pharmacy Technicians", "Ambulance Drivers and Paramedics"],
     focus: "Verified qualifications, destination licensing requirements and patient-care experience.",
@@ -643,7 +653,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
     {
       key: "sectors", label: "Industries", heading: "Industries we serve",
       intro: "Focused screening for the industries PRG serves.",
-      links: SECTORS.map((sector) => ({ label: sector.title, href: `${BASE_PATH}/industries`, text: sector.text })),
+      links: SECTORS.map((sector) => ({ label: sector.title, href: `${BASE_PATH}/industries/${sector.slug}`, text: sector.text })),
     },
     {
       key: "countries", label: "Global Network", heading: "Employer markets",
@@ -1256,14 +1266,14 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
             </figure>
 
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {SECTORS.map((sector,i)=>(
-                <button key={sector.title} type="button" onClick={()=>setActiveSector(i)} aria-pressed={activeSector===i}
-                  className={`rounded-3xl p-6 text-left shadow-card ring-1 transition hover:-translate-y-1 ${activeSector===i?"bg-gold text-brand-950 ring-gold":"bg-white text-brand-950 ring-slate-200 hover:border-gold/60"}`}>
+              {SECTORS.map((sector)=>(
+                <a key={sector.title} href={`${BASE_PATH}/industries/${sector.slug}`}
+                  className="group block rounded-3xl bg-white p-6 text-left text-brand-950 shadow-card ring-1 ring-slate-200 transition hover:-translate-y-1 hover:ring-gold/60">
                   <span className="text-2xl text-golddark" aria-hidden="true">{sector.icon}</span>
                   <span className="mt-3 block text-lg font-black">{sector.title}</span>
-                  <span className={`mt-2 block text-sm leading-6 ${activeSector===i?"text-brand-900/70":"text-slate-600"}`}>{sector.text}</span>
-                  <span className="mt-4 block text-sm font-extrabold text-golddark">View industry details ↓</span>
-                </button>))}
+                  <span className="mt-2 block text-sm leading-6 text-slate-600">{sector.text}</span>
+                  <span className="mt-4 block text-sm font-extrabold text-golddark group-hover:underline">View industry details →</span>
+                </a>))}
             </div>
             <div className="mt-9 overflow-hidden rounded-[2rem] bg-white shadow-premium ring-1 ring-slate-200">
               <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
@@ -1937,7 +1947,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
           <nav aria-label="Footer sectors and countries">
             <h3 className="font-black text-brand-950">Sectors</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {SECTORS.map((sector) => <li key={sector.title}><a href={`${BASE_PATH}/industries`} className="hover:text-golddark">{sector.title}</a></li>)}
+              {SECTORS.map((sector) => <li key={sector.title}><a href={`${BASE_PATH}/industries/${sector.slug}`} className="hover:text-golddark">{sector.title}</a></li>)}
             </ul>
             <h3 className="mt-7 font-black text-brand-950">Countries</h3>
             <ul className="mt-4 space-y-2.5 text-sm">

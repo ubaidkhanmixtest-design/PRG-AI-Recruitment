@@ -160,6 +160,20 @@ test("all seven remaining industry pages load with banners", async ({ page }) =>
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
 
+test("industries page cards open the industry detail page on tap", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("industries/");
+  await page.getByRole("link", { name: /Construction Site-ready trades/ }).click();
+  await expect(page).toHaveURL(/industries\/construction\/?$/);
+  await expect(page.getByRole("heading", { name: /Construction Manpower/i })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("industries/");
+  await page.getByRole("link", { name: /Healthcare Nurses, technicians/ }).click();
+  await expect(page).toHaveURL(/industries\/healthcare\/?$/);
+  await expect(page.getByRole("heading", { name: /Healthcare Manpower/i })).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
 test("homepage industries preview shows five featured sectors", async ({ page }) => {
   const errors = collectConsoleErrors(page);
   await page.goto("");
