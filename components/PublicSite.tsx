@@ -497,6 +497,14 @@ const RESOURCES = [
     href: "/resources/protector-stamp-pakistan/",
   },
   {
+    audience: "For Candidates",
+    icon: "⬡",
+    title: "Wafid (GAMCA) medical guide for Gulf jobs",
+    summary: "Booking, centre fees, tests and how to check your fit/unfit result.",
+    points: ["Book online only on wafid.com — the system assigns your centre", "Centre fee in Pakistan: Rs 24,000 to Rs 28,000, always take a receipt", "Blood tests, urine test, chest X-ray and general examination", "Fit report valid 60 days — check your result free on wafid.com"],
+    href: "/resources/wafid-gamca-medical-pakistan/",
+  },
+  {
     audience: "Safety Guide",
     icon: "⬣",
     title: "Avoiding recruitment scams",

@@ -180,3 +180,12 @@ test("homepage candidate help section shows steps, documents and safety", async 
   await expect(help.locator('a[href="#quick-apply"]')).toBeVisible();
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
+
+test("Wafid medical guide page loads with booking, fees and result steps", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  await page.goto("resources/wafid-gamca-medical-pakistan/");
+  await expect(page.getByRole("heading", { name: /Wafid \(GAMCA\) Medical for Gulf Jobs/ })).toBeVisible();
+  await expect(page.getByText(/Rs 24,000 to Rs 28,000/).first()).toBeVisible();
+  await expect(page.getByText(/valid for 60 days/).first()).toBeVisible();
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
