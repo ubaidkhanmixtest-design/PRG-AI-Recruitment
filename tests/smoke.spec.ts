@@ -142,6 +142,24 @@ test("oil & gas and healthcare industry pages load with roles and banners", asyn
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
 
+test("all seven remaining industry pages load with banners", async ({ page }) => {
+  const errors = collectConsoleErrors(page);
+  const banners: Array<[string, RegExp]> = [
+    ["construction", /Construction workforce/i],
+    ["manufacturing", /Manufacturing workforce/i],
+    ["hospitality", /Hospitality workforce/i],
+    ["engineering", /Engineering workforce/i],
+    ["technical-workforce", /Technical workforce/i],
+    ["industrial-projects", /Industrial projects workforce/i],
+    ["general-workforce", /Skilled and general workforce/i],
+  ];
+  for (const [slug, alt] of banners) {
+    await page.goto(`industries/${slug}/`);
+    await expect(page.getByAltText(alt)).toBeVisible();
+  }
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
 test("homepage industries preview shows five featured sectors", async ({ page }) => {
   const errors = collectConsoleErrors(page);
   await page.goto("");
