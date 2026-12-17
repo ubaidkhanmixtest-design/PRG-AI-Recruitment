@@ -743,8 +743,9 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
               <button key={key} type="button" aria-expanded={openMenu === key} aria-haspopup="true"
                 onMouseEnter={() => setOpenMenu(key)}
                 onClick={() => setOpenMenu(openMenu === key ? null : key)}
-                className={`nav-link ${isMenuActive(key) ? "nav-link-active" : ""} ${openMenu === key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
-                {t(key === "sectors" ? "industries" : key === "services" ? "servicesNav" : "globalNetwork")} <span aria-hidden="true">⌄</span>
+                className={`nav-link inline-flex items-center gap-1.5 ${isMenuActive(key) ? "nav-link-active" : ""} ${openMenu === key ? "bg-gold/15 !text-golddark hover:bg-gold/20" : ""}`}>
+                {t(key === "sectors" ? "industries" : key === "services" ? "servicesNav" : "globalNetwork")}
+                <svg aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 transition ${openMenu === key ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
               </button>
             ))}
             <a className={`nav-link ${page === "jobs" ? "nav-link-active" : ""}`} href={`${BASE_PATH}/jobs`} onMouseEnter={() => setOpenMenu(null)} aria-current={page === "jobs" ? "page" : undefined}>{t("careers")}</a>
@@ -782,7 +783,7 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
                 {menus.filter((menu) => ["services", "sectors", "countries"].includes(menu.key)).map((menu) => (
                   <details key={menu.key} className="group rounded-2xl border border-slate-200 bg-slate-50">
                     <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 py-3 font-extrabold text-brand-950">
-                      {menu.label}<span aria-hidden="true" className="transition group-open:rotate-180">⌄</span>
+                      {menu.label}<svg aria-hidden="true" className="h-4 w-4 shrink-0 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                     </summary>
                     <div className="grid gap-1 px-2 pb-3">
                       {menu.links.map((link) => (

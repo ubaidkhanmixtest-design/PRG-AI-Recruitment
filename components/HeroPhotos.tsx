@@ -13,12 +13,13 @@ import { HERO_CITY, HERO_VARIANT, HERO_WORKERS } from "@/lib/heroImages";
 
 export default function HeroPhotos() {
   if (HERO_VARIANT === "full") return null;
-  // Card heights and ribbon offsets, rising left to right towards the globe.
+  // All four cards equal height, aligned on one baseline in the middle
+  // of the hero, standing along the gold ribbon.
   const cardSize = [
-    "mb-[22px] h-[105px] lg:mb-[55px] lg:h-[160px]",
-    "mb-[30px] h-[120px] lg:mb-[80px] lg:h-[180px]",
-    "mb-[38px] h-[135px] lg:mb-[105px] lg:h-[200px]",
-    "mb-[46px] h-[150px] lg:mb-[130px] lg:h-[220px]",
+    "mb-[64px] h-[135px] lg:mb-[92px] lg:h-[205px]",
+    "mb-[64px] h-[135px] lg:mb-[92px] lg:h-[205px]",
+    "mb-[64px] h-[135px] lg:mb-[92px] lg:h-[205px]",
+    "mb-[64px] h-[135px] lg:mb-[92px] lg:h-[205px]",
   ];
 
   return (
@@ -71,8 +72,8 @@ export default function HeroPhotos() {
         <path d="M-10,265 C 120,250 260,230 400,210" fill="none" stroke="#FFF3C4" strokeWidth="4" opacity="0.75" />
       </svg>
 
-      {/* Four professional worker photographs, rising along the ribbon */}
-      <div className="absolute bottom-0 left-[60%] z-10 flex w-[94%] max-w-[600px] -translate-x-1/2 items-end gap-1.5 sm:gap-2.5">
+      {/* Four professional worker photographs, aligned in the middle along the ribbon */}
+      <div className="absolute bottom-0 left-[63%] z-10 flex w-[94%] max-w-[580px] -translate-x-1/2 items-end gap-1.5 sm:gap-2.5">
         {HERO_WORKERS.map((worker, i) => (
           <div key={worker.label} className={`flex-1 ${cardSize[i]}`} title={worker.label}>
             <img
