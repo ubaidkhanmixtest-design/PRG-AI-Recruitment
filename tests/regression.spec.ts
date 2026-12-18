@@ -229,7 +229,7 @@ test("TC-005 footer: official email and policy links present, floating buttons d
   await dismissCookieBanner(page);
   await expect(page.getByText("info@prg.com.pk").first()).toBeVisible();
   await expect(page.getByText("Privacy Policy").first()).toBeVisible();
-  const apply = page.getByLabel("Apply now — quick candidate form");
+  const apply = page.getByLabel("Apply here — quick candidate form");
   const email = page.getByLabel("Email PRG");
   const whatsapp = page.getByLabel("Chat with PRG on WhatsApp");
   await expect(apply).toBeVisible();

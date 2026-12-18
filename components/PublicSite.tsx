@@ -2019,10 +2019,11 @@ export default function PublicSite({ sb, demoMode = false, onOpenDemo, page = "h
       )}
 
 
-      <div className="fixed bottom-24 end-4 z-40 flex flex-col items-center gap-3 lg:bottom-6 lg:end-6">
-        <a href={`${BASE_PATH}/#quick-apply`} aria-label="Apply now — quick candidate form" title="Apply Now"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-brand-950 shadow-[0_14px_35px_rgba(176,141,87,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
+      <div className="fixed bottom-24 end-4 z-50 flex flex-col items-end gap-3 lg:bottom-6 lg:end-6">
+        <a href={`${BASE_PATH}/#quick-apply`} aria-label="Apply here — quick candidate form" title="Apply Here"
+          className="flex items-center gap-2 rounded-full bg-gold py-3 pe-5 ps-4 text-base font-extrabold text-brand-950 shadow-[0_14px_35px_rgba(176,141,87,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
           <ApplyIcon className="h-6 w-6" />
+          Apply Here
         </a>
         <a href={GMAIL_COMPOSE_URL} target="_blank" rel="noreferrer" aria-label="Email PRG" title="Email PRG"
           className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-950 text-goldlight shadow-[0_14px_35px_rgba(7,24,46,0.45)] ring-2 ring-white transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gold/50">
